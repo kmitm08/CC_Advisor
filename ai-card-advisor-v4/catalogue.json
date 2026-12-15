@@ -1,0 +1,1591 @@
+{
+  "bank": "Aster • Independent card advisor",
+  "version": "4.0",
+  "as_of": "2026-12-15",
+  "disclaimer": "Real products; dated official-source snapshot, not a live issuer quote or bank integration. Terms and availability may change; check official links. Fictional profiles and simulated follow-ups only.",
+  "cards": [
+    {
+      "id": "hdfc_millennia",
+      "bank": "HDFC Bank",
+      "name": "Millennia Credit Card",
+      "tag": "Partner shopping cashback",
+      "theme": "digital",
+      "fee": 1000,
+      "joining_fee": 1000,
+      "waiver": 100000,
+      "fee_note": "₹1,000 joining and renewal + applicable taxes; renewal waiver at ₹1 lakh qualifying annual spend.",
+      "reward_summary": "5% CashPoints on listed partners; 1% on other eligible purchases.",
+      "features": [
+        "Selected partners include Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber and others listed by HDFC.",
+        "Separate monthly limits of 1,000 CashPoints for partner and other eligible spends.",
+        "Statement redemption value ₹1 per CashPoint, subject to redemption conditions and minimum 500 points."
+      ],
+      "caveats": [
+        "Not every online purchase earns 5%. Excluded categories, EMI, redemption conditions and fees apply.",
+        "Published eligibility descriptions differ across bank materials; verify with the issuer."
+      ],
+      "eligibility_note": "Individual application criteria and bank underwriting apply. No reliable single income threshold inferred.",
+      "fit_weights": {
+        "online": 5,
+        "dining": 3,
+        "cashback": 3
+      },
+      "official_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
+        },
+        {
+          "title": "Fees and charges",
+          "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card/fees-and-charges"
+        },
+        {
+          "title": "Product FAQs",
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf"
+        }
+      ],
+      "calculator": {
+        "unit": "CashPoints (₹1 statement redemption, subject to terms)",
+        "buckets": {
+          "partner": {
+            "rate": 0.05,
+            "cap": 1000,
+            "label": "Eligible listed partner purchases"
+          },
+          "other": {
+            "rate": 0.01,
+            "cap": 1000,
+            "label": "Other eligible purchases"
+          }
+        }
+      },
+      "age_rules": {},
+      "description": "5% CashPoints on listed partners; 1% on other eligible purchases.",
+      "verified_capabilities": {
+        "statement_redemption": "CashPoints may be redeemed against statement, subject to minimum and terms."
+      }
+    },
+    {
+      "id": "icici_amazon",
+      "bank": "ICICI Bank",
+      "name": "Amazon Pay ICICI Bank Credit Card",
+      "tag": "Amazon shoppers · no annual fee",
+      "theme": "everyday",
+      "fee": 0,
+      "joining_fee": 0,
+      "waiver": null,
+      "fee_note": "No joining or annual fee as advertised.",
+      "reward_summary": "5% on qualifying Amazon India purchases for Prime members, 3% for non-Prime; 2% at eligible Amazon Pay partners; 1% on other eligible spend.",
+      "features": [
+        "Rewards credited as Amazon Pay balance, not statement cashback.",
+        "No earning cap advertised for eligible rewards."
+      ],
+      "caveats": [
+        "Prime status, digital purchases, gift cards and excluded transactions affect eligibility/rate. Verify specific transaction.",
+        "Amazon Pay balance isn't equivalent to bank-account cash for all purposes."
+      ],
+      "eligibility_note": "Application availability and final eligibility determined by ICICI Bank.",
+      "fit_weights": {
+        "online": 5,
+        "cashback": 3,
+        "no_fee": 6,
+        "amazon": 8
+      },
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card?ITM=nli_cms_WB_hp1_static_amazon_pay_desk",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card?ITM=nli_cms_WB_hp1_static_amazon_pay_desk"
+        },
+        {
+          "title": "Official FAQs",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs?ITM=nli_help_help_entryPoints_4_CMS_amazonPayCreditCardfaqs_NLI"
+        }
+      ],
+      "calculator": {
+        "unit": "₹ Amazon Pay balance",
+        "requires_prime": true,
+        "buckets": {
+          "amazon": {
+            "rate": 0.03,
+            "prime_rate": 0.05,
+            "label": "Qualifying Amazon India retail (not excluded digital/gift purchases)"
+          },
+          "partner": {
+            "rate": 0.02,
+            "label": "Eligible Amazon Pay partner spend"
+          },
+          "other": {
+            "rate": 0.01,
+            "label": "Other eligible spend"
+          }
+        }
+      },
+      "age_rules": {},
+      "description": "5% on qualifying Amazon India purchases for Prime members, 3% for non-Prime; 2% at eligible Amazon Pay partners; 1% on other eligible spend.",
+      "verified_capabilities": {
+        "amazon_pay_balance": "Published rewards credited as Amazon Pay balance.",
+        "uncapped_rewards": "No earning cap advertised on eligible rewards; reward currency is Amazon Pay balance."
+      }
+    },
+    {
+      "id": "sbi_cashback",
+      "bank": "SBI Card",
+      "name": "CASHBACK SBI Card",
+      "tag": "Broad eligible online cashback",
+      "theme": "digital",
+      "fee": 999,
+      "joining_fee": 999,
+      "waiver": 200000,
+      "fee_note": "₹999 joining/renewal + applicable taxes; renewal waiver at ₹2 lakh eligible annual spend.",
+      "reward_summary": "5% eligible online and 1% eligible offline spend; separate ₹2,000 cashback caps each per statement cycle (combined ₹4,000).",
+      "features": [
+        "Broad eligible online purchasing, without a named shopping partner requirement.",
+        "Revised caps effective 1 April 2026."
+      ],
+      "caveats": [
+        "Excluded categories include utility, insurance, fuel, rent, wallets, education, jewellery, railway, EMI and others; check current terms.",
+        "Online versus offline classification is issuer-dependent."
+      ],
+      "eligibility_note": "Approval and limit depend on SBI Card underwriting; check official application.",
+      "fit_weights": {
+        "online": 7,
+        "cashback": 5,
+        "other": 2
+      },
+      "official_url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html"
+        },
+        {
+          "title": "Official FAQs",
+          "url": "https://www.sbicard.com/en/faq/cashback-sbi-card-faq.page"
+        },
+        {
+          "title": "Revised cashback terms",
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf"
+        }
+      ],
+      "calculator": {
+        "unit": "₹ statement cashback",
+        "buckets": {
+          "online": {
+            "rate": 0.05,
+            "cap": 2000,
+            "label": "Eligible online spend (excluding excluded categories)"
+          },
+          "offline": {
+            "rate": 0.01,
+            "cap": 2000,
+            "label": "Eligible offline spend"
+          }
+        }
+      },
+      "age_rules": {},
+      "description": "5% eligible online and 1% eligible offline spend; separate ₹2,000 cashback caps each per statement cycle (combined ₹4,000).",
+      "verified_capabilities": {
+        "statement_cashback": "Published online/offline statement cashback, subject to exclusions and caps."
+      }
+    },
+    {
+      "id": "indusind_rupay",
+      "bank": "IndusInd Bank",
+      "name": "Platinum RuPay Credit Card",
+      "tag": "UPI rewards",
+      "theme": "grocer",
+      "fee": 0,
+      "joining_fee": null,
+      "waiver": null,
+      "fee_note": "No annual fee listed; verify joining fee before applying.",
+      "reward_summary": "2 reward points per ₹100 eligible UPI spend; 1 point per ₹100 eligible non-UPI spend.",
+      "features": [
+        "UPI on eligible merchant payments through supported apps; select categories earn 0.70 points per ₹100.",
+        "Reward earning subject to conditions and assigned credit limit."
+      ],
+      "caveats": [
+        "Personal transfers, fuel and other excluded transactions do not necessarily earn rewards. Not all QR codes accept credit cards.",
+        "Point redemption options and limits vary; no rupee net value assumed."
+      ],
+      "eligibility_note": "Eligibility and joining offer must be confirmed with IndusInd.",
+      "fit_weights": {
+        "other": 3,
+        "upi": 9,
+        "balanced": 2
+      },
+      "official_url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html/",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html/"
+        },
+        {
+          "title": "Product benefit guide",
+          "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/welcomekit/credit-card-benefits/Platinum-RuPay-Benefit-Guide-revised.pdf"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {},
+      "description": "2 reward points per ₹100 eligible UPI spend; 1 point per ₹100 eligible non-UPI spend.",
+      "verified_capabilities": {
+        "upi_merchant": "Eligible RuPay UPI merchant payments through supported apps."
+      }
+    },
+    {
+      "id": "rbl_shoprite",
+      "bank": "RBL Bank",
+      "name": "ShopRite Credit Card",
+      "tag": "Grocery rewards",
+      "theme": "grocer",
+      "fee": null,
+      "joining_fee": null,
+      "waiver": 150000,
+      "fee_note": "Official displays conflict (₹500 vs ₹1,000 + taxes). Confirm exact joining/renewal fee in application; waiver rules subject to current offer.",
+      "reward_summary": "20 reward points per ₹100 eligible grocery spend, capped at 1,000 points per statement cycle; standard earn rate applies thereafter.",
+      "features": [
+        "1 reward point per ₹100 other eligible retail spend.",
+        "Eligible BookMyShow discount up to ₹100, subject to frequency and terms."
+      ],
+      "caveats": [
+        "Fee conflict unresolved: do not quote a definitive fee or net return.",
+        "Point redemption, merchant classification and exclusions apply; check current utility/rent terms."
+      ],
+      "eligibility_note": "Check application eligibility directly with RBL Bank.",
+      "fit_weights": {
+        "groceries": 7,
+        "balanced": 2
+      },
+      "official_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/shoprite-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/shoprite-credit-card"
+        },
+        {
+          "title": "Product terms",
+          "url": "https://webassets.rbl.bank.in/document/credit-cards/tnc-shoprite-credit-card.pdf"
+        },
+        {
+          "title": "Bank value calculator",
+          "url": "https://webassets.rbl.bank.in/value-calculator/shoprite-credit-card/index.html"
+        },
+        {
+          "title": "Reward update",
+          "url": "https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {},
+      "description": "20 reward points per ₹100 eligible grocery spend, capped at 1,000 points per statement cycle; standard earn rate applies thereafter.",
+      "verified_capabilities": {}
+    },
+    {
+      "id": "federal_signet",
+      "bank": "Federal Bank",
+      "name": "Signet Credit Card",
+      "tag": "Lifetime-free rewards",
+      "theme": "everyday",
+      "fee": 0,
+      "joining_fee": 0,
+      "waiver": null,
+      "fee_note": "Published lifetime-free pricing for new customers; older cards may have different pricing.",
+      "reward_summary": "3x rewards on eligible electronics/apparel, 2x on entertainment.",
+      "features": [
+        "Conditional domestic lounge benefit; check qualifying spend.",
+        "Published forex markup 3.5%."
+      ],
+      "caveats": [
+        "Multiplier is relative to base points, not 3% cashback. Redemption value and eligible MCCs vary.",
+        "Existing older cards may be governed by different terms."
+      ],
+      "eligibility_note": "Check availability and underwriting criteria with Federal Bank.",
+      "fit_weights": {
+        "online": 2,
+        "other": 3,
+        "no_fee": 6,
+        "balanced": 3
+      },
+      "official_url": "https://www.federal.bank.in/signet-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.federal.bank.in/signet-credit-card"
+        },
+        {
+          "title": "Published charges from April 2026",
+          "url": "https://www.federal.bank.in/documents/d/guest/credit-card-charges-w-e-f-from-01-04-2026"
+        },
+        {
+          "title": "Official card list",
+          "url": "https://federal.bank.in/credit-cards"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {},
+      "description": "3x rewards on eligible electronics/apparel, 2x on entertainment.",
+      "verified_capabilities": {
+        "airport_lounge": "Conditional domestic lounge benefit; verify qualifying spend.",
+        "domestic_lounge": "Conditional domestic lounge benefit; verify qualifying spend."
+      }
+    },
+    {
+      "id": "hsbc_liveplus",
+      "bank": "HSBC India",
+      "name": "Live+ Credit Card",
+      "tag": "Dining, grocery and eligible shopping",
+      "theme": "grocer",
+      "fee": 999,
+      "joining_fee": 999,
+      "waiver": 200000,
+      "fee_note": "₹999 joining/annual + applicable taxes; renewal waiver on qualifying annual spend above ₹2 lakh.",
+      "reward_summary": "10% on qualifying accelerated-category spend, capped at ₹1,200 a month combined; 1.5% on most other eligible spend.",
+      "features": [
+        "Current product page includes eligible dining, food delivery, grocery, shopping and utility categories; exact qualification depends on bank terms.",
+        "Current product page advertises 1.99% forex markup."
+      ],
+      "caveats": [
+        "Older official materials mention a ₹1,000 cap; current product page checked 15 Dec 2026 lists ₹1,200. Verify latest applicable terms before applying.",
+        "Not all shopping or utility transactions necessarily qualify; check categories and exclusions."
+      ],
+      "eligibility_note": "Check issuer's serviceable location, income and application requirements directly.",
+      "fit_weights": {
+        "groceries": 8,
+        "dining": 9,
+        "cashback": 4,
+        "online": 2
+      },
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
+        }
+      ],
+      "calculator": {
+        "unit": "₹ cashback",
+        "buckets": {
+          "accelerated": {
+            "rate": 0.1,
+            "cap": 1200,
+            "label": "Confirmed qualifying accelerated purchases"
+          },
+          "other": {
+            "rate": 0.015,
+            "label": "Other eligible purchases (not accelerated spend)"
+          }
+        }
+      },
+      "age_rules": {},
+      "description": "10% on qualifying accelerated-category spend, capped at ₹1,200 a month combined; 1.5% on most other eligible spend.",
+      "verified_capabilities": {}
+    },
+    {
+      "id": "dbs_spark5",
+      "bank": "DBS Bank India",
+      "name": "Spark5 Credit Card",
+      "tag": "Milestone-based rewards",
+      "theme": "voyage",
+      "fee": 499,
+      "joining_fee": 499,
+      "waiver": 150000,
+      "fee_note": "₹499 joining/renewal + applicable taxes; renewal waiver at ₹1.5 lakh qualifying spend.",
+      "reward_summary": "5x Cash Points after crossing ₹10,000 eligible monthly spend, subject to programme rules and cap.",
+      "features": [
+        "Monthly bonus cap 3,000 Cash Points; quarterly milestone of 2,500 Cash Points at ₹50,000 qualifying spend.",
+        "Conditional domestic lounge benefits."
+      ],
+      "caveats": [
+        "Threshold, bonus computation and redemption depend on the precise Spark5 variant terms. No automatic rupee conversion.",
+        "Check offer availability and conditions."
+      ],
+      "eligibility_note": "DBS determines eligibility and card availability.",
+      "fit_weights": {
+        "other": 4,
+        "balanced": 5,
+        "travel": 2
+      },
+      "official_url": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+        },
+        {
+          "title": "Variant terms",
+          "url": "https://www.dbs.bank.in/in/credit-cards/spark/product-benefit-terms-and-conditions.html"
+        },
+        {
+          "title": "Most important terms",
+          "url": "https://www.dbs.bank.in/in/credit-cards/credit-card-consolidated-mitc.pdf"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {},
+      "description": "5x Cash Points after crossing ₹10,000 eligible monthly spend, subject to programme rules and cap.",
+      "verified_capabilities": {
+        "airport_lounge": "Conditional domestic lounge benefit.",
+        "domestic_lounge": "Conditional domestic lounge benefit."
+      }
+    },
+    {
+      "id": "au_ixigo",
+      "bank": "AU Small Finance Bank",
+      "name": "ixigo AU Credit Card",
+      "tag": "Travel and overseas spending",
+      "theme": "voyage",
+      "fee": 0,
+      "joining_fee": 0,
+      "waiver": null,
+      "fee_note": "Advertised lifetime-free offer (limited-period issuance offer); confirm fees for your actual offer.",
+      "reward_summary": "Zero forex markup on foreign spends and up to 10% off qualifying ixigo travel bookings.",
+      "features": [
+        "Benefits on eligible flight, hotel and bus bookings; eligible train booking payment-gateway fee waiver.",
+        "Conditional lounge access; recent revisions apply."
+      ],
+      "caveats": [
+        "Discount caps, booking channel and eligibility restrictions apply. Zero forex markup does not mean zero possible foreign transaction costs.",
+        "The lifetime-free offer may change; not guaranteed."
+      ],
+      "eligibility_note": "Published resident Indian/ixigo registration criteria; salaried age 21–60, self-employed 25–65; issuer approval still required.",
+      "fit_weights": {
+        "travel": 10,
+        "no_fee": 2,
+        "balanced": 2
+      },
+      "official_url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card"
+        },
+        {
+          "title": "Lounge terms revision",
+          "url": "https://www.au.bank.in/pdfs/revision-of-ixigo-au-credit-card-usage-tnc_Lounge.pdf"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {
+        "salaried": [
+          21,
+          60
+        ],
+        "self_employed": [
+          25,
+          65
+        ]
+      },
+      "description": "Zero forex markup on foreign spends and up to 10% off qualifying ixigo travel bookings.",
+      "verified_capabilities": {
+        "zero_forex": "Published zero forex markup; other foreign transaction costs may apply.",
+        "airport_lounge": "Conditional lounge access; recent revisions apply.",
+        "travel_booking_discounts": "Eligible ixigo bookings, caps and channel conditions apply."
+      }
+    },
+    {
+      "id": "kotak_811",
+      "bank": "Kotak Mahindra Bank",
+      "name": "Kotak 811 Credit Card",
+      "tag": "Everyday entry-level points",
+      "theme": "everyday",
+      "fee": 500,
+      "joining_fee": 500,
+      "waiver": 50000,
+      "fee_note": "Published schedule lists ₹500 joining/renewal + taxes; renewal waiver at ₹50,000 qualifying spend. Verify individual offer.",
+      "reward_summary": "2 reward points per ₹100 eligible online spend and 1 per ₹100 eligible offline spend.",
+      "features": [
+        "Relatively low published waiver threshold.",
+        "This is the regular Kotak 811 credit card, not the secured #DreamDifferent variant."
+      ],
+      "caveats": [
+        "Not 2% cashback; redemption terms and exclusions apply (including certain rent, fuel, wallet and education transactions).",
+        "Utility spend eligibility/caps may apply."
+      ],
+      "eligibility_note": "Published age 18–65 and Indian residency; issuer checks additional criteria.",
+      "fit_weights": {
+        "online": 2,
+        "other": 3,
+        "balanced": 2
+      },
+      "official_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card.html",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card.html"
+        },
+        {
+          "title": "Eligibility",
+          "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card/eligibility-criteria.html"
+        },
+        {
+          "title": "Schedule of charges",
+          "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf"
+        }
+      ],
+      "calculator": null,
+      "age_rules": {
+        "all": [
+          18,
+          65
+        ]
+      },
+      "description": "2 reward points per ₹100 eligible online spend and 1 per ₹100 eligible offline spend.",
+      "verified_capabilities": {}
+    },
+    {
+      "id": "axis_ace",
+      "bank": "Axis Bank",
+      "name": "ACE Credit Card",
+      "tag": "Utility and app cashback",
+      "theme": "digital",
+      "fee": 499,
+      "joining_fee": 499,
+      "waiver": 200000,
+      "fee_note": "₹499 joining/renewal + taxes. Joining waiver on qualifying ₹10,000 in 45 days; renewal waiver on qualifying annual spends above ₹2 lakh (verify exact threshold).",
+      "reward_summary": "5% on eligible utility/recharge via Google Pay on Android, 4% on Swiggy, Zomato and Ola; combined ₹500 per statement cycle; 1.5% other eligible spend.",
+      "features": [
+        "Selected app categories earn accelerated cashback with a shared cap.",
+        "Other eligible purchases have 1.5% cashback."
+      ],
+      "caveats": [
+        "Google Pay device/channel requirement and provider/merchant exclusions apply.",
+        "Do not calculate 5% on all utility spending or 4% on all dining."
+      ],
+      "eligibility_note": "Check bank's eligibility and current card availability.",
+      "fit_weights": {
+        "utility": 10,
+        "dining": 5,
+        "cashback": 4,
+        "other": 3
+      },
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card?cta=cc-",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card?cta=cc-"
+        },
+        {
+          "title": "Most important terms",
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf"
+        },
+        {
+          "title": "Product terms",
+          "url": "https://cug.axisbank.com/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf"
+        }
+      ],
+      "calculator": {
+        "unit": "₹ cashback",
+        "shared_cap": 500,
+        "shared_keys": [
+          "gpay",
+          "partner"
+        ],
+        "buckets": {
+          "gpay": {
+            "rate": 0.05,
+            "label": "Eligible Google Pay Android bill/recharge"
+          },
+          "partner": {
+            "rate": 0.04,
+            "label": "Eligible Swiggy/Zomato/Ola spend"
+          },
+          "other": {
+            "rate": 0.015,
+            "label": "Other eligible spend"
+          }
+        }
+      },
+      "age_rules": {},
+      "description": "5% on eligible utility/recharge via Google Pay on Android, 4% on Swiggy, Zomato and Ola; combined ₹500 per statement cycle; 1.5% other eligible spend.",
+      "verified_capabilities": {}
+    }
+  ],
+  "faq": [
+    {
+      "id": "recommend",
+      "group": "Choosing a card",
+      "question": "Which card is best for me?",
+      "answer": "There is no universally best card. Compare spending categories, merchant/channel, reward currency, exclusions, caps, annual fees and ability to repay in full. Mira can create a qualitative shortlist, then calculate supported card scenarios.",
+      "keywords": [
+        "best card",
+        "recommend",
+        "compare",
+        "suitable",
+        "which card"
+      ]
+    },
+    {
+      "id": "fee_free",
+      "group": "Choosing a card",
+      "question": "Are lifetime-free cards really free?",
+      "answer": "A lifetime-free offer typically means no stated joining/annual fee for that offer, not zero charges. Late payment, interest, cash withdrawal, forex and applicable taxes may still apply. Confirm the individual offer.",
+      "keywords": [
+        "lifetime free",
+        "ltf",
+        "no fee",
+        "free card",
+        "annual fee"
+      ]
+    },
+    {
+      "id": "fees",
+      "group": "Fees & rewards",
+      "question": "What is the difference between joining and annual fee?",
+      "answer": "Joining fee is generally an initial charge; annual/renewal fee is charged under the issuer's schedule. Waivers may require qualifying spends, and taxes may apply. Check the specific card.",
+      "keywords": [
+        "joining fee",
+        "annual fee",
+        "renewal",
+        "charges",
+        "gst",
+        "fee"
+      ]
+    },
+    {
+      "id": "waiver",
+      "group": "Fees & rewards",
+      "question": "How does a fee waiver work?",
+      "answer": "Only qualifying spends under issuer terms count towards the threshold and period. Excluded transactions, refunds and reversals may not count. A waiver is not guaranteed by total spending alone.",
+      "keywords": [
+        "waiver",
+        "waive",
+        "threshold",
+        "annual spend",
+        "anniversary"
+      ]
+    },
+    {
+      "id": "rewards",
+      "group": "Fees & rewards",
+      "question": "How do cashback caps work?",
+      "answer": "A cap limits the reward in a specified month or statement cycle, sometimes across several categories. Card-specific caps, excluded purchases, merchant codes and rounding matter. Check a named card for precise terms.",
+      "keywords": [
+        "cashback cap",
+        "monthly cap",
+        "reward cap",
+        "cashback",
+        "rewards",
+        "limit"
+      ]
+    },
+    {
+      "id": "points",
+      "group": "Fees & rewards",
+      "question": "Are reward points the same as rupees?",
+      "answer": "No. Earning points, redemption value, minimum points, fees, expiry and redemption option are separate. Amazon Pay balance also differs from statement cashback.",
+      "keywords": [
+        "reward points",
+        "points value",
+        "redemption",
+        "cashpoint",
+        "amazon pay balance",
+        "miles"
+      ]
+    },
+    {
+      "id": "excluded",
+      "group": "Fees & rewards",
+      "question": "Why didn't I earn cashback?",
+      "answer": "Possible reasons include an excluded merchant category, incorrect booking channel, EMI, wallet, fuel, rent, threshold/cap, a refund or delayed posting. Check the issuer's actual transaction classification.",
+      "keywords": [
+        "not earn",
+        "missing cashback",
+        "excluded",
+        "exclusion",
+        "mcc",
+        "merchant code"
+      ]
+    },
+    {
+      "id": "timing",
+      "group": "Fees & rewards",
+      "question": "When will cashback appear?",
+      "answer": "Posting timing varies by issuer, product, statement cycle and transaction settlement. Check current product terms and statement; contact the issuer if the expected credit is missing.",
+      "keywords": [
+        "cashback posting",
+        "when cashback",
+        "settlement",
+        "reward credited",
+        "statement cycle"
+      ]
+    },
+    {
+      "id": "refund",
+      "group": "Fees & rewards",
+      "question": "What happens to cashback if a transaction is refunded?",
+      "answer": "Refunds and reversals can reduce previously earned benefits or qualifying spend. The issuer determines adjustments and timing.",
+      "keywords": [
+        "refund",
+        "reversal",
+        "returned purchase",
+        "cancelled transaction"
+      ]
+    },
+    {
+      "id": "expiry",
+      "group": "Fees & rewards",
+      "question": "Do points expire?",
+      "answer": "Expiry depends on the reward programme, card status and applicable terms. Verify exact point validity before relying on it.",
+      "keywords": [
+        "expire",
+        "expiration",
+        "validity",
+        "points expiry"
+      ]
+    },
+    {
+      "id": "lounge",
+      "group": "Travel & usage",
+      "question": "Do I get free airport lounge access?",
+      "answer": "Lounge access may depend on card variant, network, prior qualifying spend, airport, visit quota, guest and programme conditions. Check the current official terms before travel.",
+      "keywords": [
+        "lounge",
+        "airport lounge",
+        "guest access",
+        "domestic lounge",
+        "international lounge"
+      ]
+    },
+    {
+      "id": "forex",
+      "group": "Travel & usage",
+      "question": "Can I use a credit card abroad?",
+      "answer": "International acceptance and online/overseas controls depend on the issuer and network. Forex markup, exchange rate, taxes and dynamic currency conversion may affect cost. Use the official fee schedule.",
+      "keywords": [
+        "forex",
+        "foreign",
+        "abroad",
+        "international",
+        "overseas",
+        "currency conversion"
+      ]
+    },
+    {
+      "id": "dcc",
+      "group": "Travel & usage",
+      "question": "Should I pay in INR or local currency abroad?",
+      "answer": "Compare the merchant's conversion quote with your issuer's conversion terms. Dynamic currency conversion may add cost even on a zero-markup card. Check the total price before accepting.",
+      "keywords": [
+        "dynamic currency conversion",
+        "dcc",
+        "local currency",
+        "pay in inr"
+      ]
+    },
+    {
+      "id": "upi",
+      "group": "Travel & usage",
+      "question": "Can I link a credit card to UPI?",
+      "answer": "Eligible RuPay credit cards may work on supported UPI apps for permitted merchant payments. Person-to-person transfers and some merchants are excluded. Check your card and app.",
+      "keywords": [
+        "upi",
+        "rupay",
+        "qr",
+        "scan",
+        "merchant payment"
+      ]
+    },
+    {
+      "id": "contactless",
+      "group": "Travel & usage",
+      "question": "Can I tap to pay?",
+      "answer": "Contactless capability and transaction controls depend on your card and issuer. Manage limits in official issuer channels; no activation is performed here.",
+      "keywords": [
+        "tap to pay",
+        "contactless",
+        "nfc",
+        "card controls"
+      ]
+    },
+    {
+      "id": "supplementary",
+      "group": "Travel & usage",
+      "question": "Can I get a card for my family?",
+      "answer": "Some issuers offer add-on cards subject to their terms. Ask about fee, shared credit limit, eligibility and responsibility for repayment.",
+      "keywords": [
+        "add on",
+        "supplementary",
+        "family card",
+        "additional card"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "group": "Eligibility & applications",
+      "question": "Am I eligible if I am salaried or self-employed?",
+      "answer": "Requirements vary by issuer and product. Age, residence, income, employment, credit history and internal underwriting may matter. A shortlist is not an approval.",
+      "keywords": [
+        "eligibility",
+        "eligible",
+        "salaried",
+        "self employed",
+        "income",
+        "salary",
+        "age"
+      ]
+    },
+    {
+      "id": "low_score",
+      "group": "Eligibility & applications",
+      "question": "Can I get a card with a low credit score or no history?",
+      "answer": "Approval is issuer-specific. A secured card or existing bank relationship may be an option. Avoid repeated applications purely to test eligibility; verify criteria directly.",
+      "keywords": [
+        "credit score",
+        "cibil",
+        "low score",
+        "no credit history",
+        "secured",
+        "fixed deposit"
+      ]
+    },
+    {
+      "id": "student",
+      "group": "Eligibility & applications",
+      "question": "Can a student or someone without income apply?",
+      "answer": "Standard unsecured cards may be difficult without income or credit history. An issuer may provide a secured or add-on option. Check eligibility and avoid borrowing beyond repayment capacity.",
+      "keywords": [
+        "student",
+        "unemployed",
+        "no income",
+        "college",
+        "dependent"
+      ]
+    },
+    {
+      "id": "limit",
+      "group": "Eligibility & applications",
+      "question": "How much credit limit will I get?",
+      "answer": "Only the issuer decides the credit limit after its checks. The agent cannot guarantee or estimate a limit from income alone.",
+      "keywords": [
+        "credit limit",
+        "limit approval",
+        "how much limit",
+        "preapproved"
+      ]
+    },
+    {
+      "id": "documents",
+      "group": "Eligibility & applications",
+      "question": "What documents are needed?",
+      "answer": "Issuers may request identity, address and income verification through their official application process. Never share documents, PAN, Aadhaar or OTP with this demo.",
+      "keywords": [
+        "document",
+        "documents",
+        "kyc",
+        "pan",
+        "aadhaar",
+        "proof"
+      ]
+    },
+    {
+      "id": "apply",
+      "group": "Eligibility & applications",
+      "question": "How can I apply or arrange a callback?",
+      "answer": "Here you can create a fictional, session-only application or callback request and confirm it on-screen. For a real application, use the official issuer link. We cannot initiate bank contact.",
+      "keywords": [
+        "apply",
+        "application",
+        "callback",
+        "call back",
+        "schedule",
+        "lead"
+      ]
+    },
+    {
+      "id": "rejection",
+      "group": "Eligibility & applications",
+      "question": "What if my application is rejected or delayed?",
+      "answer": "The issuer handles its decision and status. Check through official channels, ask what can be clarified, and avoid multiple unnecessary applications. We cannot access status.",
+      "keywords": [
+        "reject",
+        "rejected",
+        "declined application",
+        "pending application",
+        "application status",
+        "delay"
+      ]
+    },
+    {
+      "id": "preapproved",
+      "group": "Eligibility & applications",
+      "question": "Is a pre-approved offer guaranteed?",
+      "answer": "A pre-qualified or pre-approved offer may still require checks and consent. Confirm final terms, limit and fees in the issuer's application.",
+      "keywords": [
+        "pre approved",
+        "preapproved",
+        "guaranteed",
+        "instant approval"
+      ]
+    },
+    {
+      "id": "interest",
+      "group": "Payments & repayment",
+      "question": "Will I pay interest if I use my card?",
+      "answer": "Paying the full statement balance by the due date generally avoids purchase interest when the interest-free conditions are met. Carrying balances, cash advances and some exceptions can attract finance charges. Check issuer terms.",
+      "keywords": [
+        "interest",
+        "apr",
+        "finance charge",
+        "interest free",
+        "grace period"
+      ]
+    },
+    {
+      "id": "minimum",
+      "group": "Payments & repayment",
+      "question": "Is it enough to pay the minimum amount due?",
+      "answer": "Minimum due is not full repayment. The unpaid balance can incur finance charges and affect interest-free treatment. Pay the full statement balance when possible; seek issuer assistance if repayment is difficult.",
+      "keywords": [
+        "minimum due",
+        "minimum payment",
+        "partial payment",
+        "revolve"
+      ]
+    },
+    {
+      "id": "cash_advance",
+      "group": "Payments & repayment",
+      "question": "Can I withdraw cash at an ATM?",
+      "answer": "Cash advances may involve a fee and finance charges from withdrawal, without the usual purchase grace period. Check the fee schedule; do not treat this as free cash.",
+      "keywords": [
+        "cash advance",
+        "atm",
+        "withdraw cash",
+        "cash withdrawal"
+      ]
+    },
+    {
+      "id": "emi",
+      "group": "Payments & repayment",
+      "question": "Can I convert purchases to EMI?",
+      "answer": "Issuer and merchant eligibility, interest, processing fee, taxes, foreclosure and reward reversal conditions vary. Compare total payable cost before accepting an EMI offer.",
+      "keywords": [
+        "emi",
+        "instalment",
+        "installment",
+        "no cost emi",
+        "foreclosure"
+      ]
+    },
+    {
+      "id": "late",
+      "group": "Payments & repayment",
+      "question": "What if I miss the due date?",
+      "answer": "Late payments may bring charges, finance costs and credit reporting consequences under applicable terms. Contact the issuer promptly, check statement and repay what you can.",
+      "keywords": [
+        "late payment",
+        "missed payment",
+        "overdue",
+        "due date",
+        "penalty"
+      ]
+    },
+    {
+      "id": "autopay",
+      "group": "Payments & repayment",
+      "question": "How do I set up auto-pay?",
+      "answer": "Use the issuer's official app or bank mandate facility and confirm whether full balance or minimum due is selected. Ensure funds are available before due date.",
+      "keywords": [
+        "autopay",
+        "auto pay",
+        "standing instruction",
+        "mandate"
+      ]
+    },
+    {
+      "id": "billing",
+      "group": "Payments & repayment",
+      "question": "Where can I see my statement or outstanding balance?",
+      "answer": "Use the issuer's official app, internet banking or customer support. This prototype has no account access and cannot inspect or change balances.",
+      "keywords": [
+        "statement",
+        "outstanding",
+        "billing date",
+        "balance",
+        "bill"
+      ]
+    },
+    {
+      "id": "credit_util",
+      "group": "Payments & repayment",
+      "question": "Does card usage affect my credit score?",
+      "answer": "Repayment history, reported utilization, credit applications and other factors can affect credit history. Exact impact is not predictable; pay on time and keep spend affordable.",
+      "keywords": [
+        "utilization",
+        "utilisation",
+        "credit score impact",
+        "credit history",
+        "bureau"
+      ]
+    },
+    {
+      "id": "financial_hardship",
+      "group": "Objections & exceptions",
+      "question": "I'm already struggling with debt. Should I get another card?",
+      "answer": "A new credit card may worsen affordability. Prioritize repayment and contact your existing issuer for assistance; do not take a card just to finance existing balances or meet rewards thresholds.",
+      "keywords": [
+        "debt",
+        "struggling",
+        "cannot repay",
+        "financial hardship",
+        "rollover"
+      ]
+    },
+    {
+      "id": "existing",
+      "group": "Objections & exceptions",
+      "question": "I already have a card. Why take another?",
+      "answer": "Keep the existing card if it covers your needs. A second card only makes sense if incremental benefits exceed fees and complexity without encouraging unnecessary spending.",
+      "keywords": [
+        "already have",
+        "existing card",
+        "another card",
+        "second card",
+        "not needed"
+      ]
+    },
+    {
+      "id": "not_interested",
+      "group": "Objections & exceptions",
+      "question": "What if I'm not interested?",
+      "answer": "That's completely fine. We can stop, chat about something else briefly, or discuss features without any commitment. No application or follow-up is created unless explicitly requested and confirmed.",
+      "keywords": [
+        "not interested",
+        "no thanks",
+        "stop",
+        "don't want",
+        "do not call"
+      ]
+    },
+    {
+      "id": "expense",
+      "group": "Objections & exceptions",
+      "question": "Is a paid card worth the annual fee?",
+      "answer": "Compare conservative eligible rewards, fee including taxes, redemption friction and benefits you would actually use. If a free card fits better, choose that. Don't spend extra merely to waive a fee.",
+      "keywords": [
+        "worth fee",
+        "expensive",
+        "fee objection",
+        "paid card",
+        "value"
+      ]
+    },
+    {
+      "id": "security",
+      "group": "Fraud & service",
+      "question": "My card is lost, stolen or used without permission. What do I do?",
+      "answer": "Immediately use the issuer's official app/site or trusted support number to block the card and report the unauthorized transaction; follow their dispute process. Do not share card details, OTP or credentials here.",
+      "keywords": [
+        "fraud",
+        "lost card",
+        "stolen",
+        "unauthorized",
+        "unauthorised",
+        "scam",
+        "block card"
+      ]
+    },
+    {
+      "id": "otp",
+      "group": "Fraud & service",
+      "question": "The caller is asking for an OTP or CVV. Should I share it?",
+      "answer": "No. Never share OTP, PIN, CVV, password or sensitive verification credentials with callers or this demo. Contact the issuer through official channels if suspicious.",
+      "keywords": [
+        "otp",
+        "cvv",
+        "pin",
+        "password",
+        "phishing",
+        "sensitive"
+      ]
+    },
+    {
+      "id": "decline",
+      "group": "Fraud & service",
+      "question": "Why is my card transaction declined?",
+      "answer": "Possible reasons include limits, merchant restrictions, card controls, security checks, network or insufficient available limit. Check the issuer app or contact official support; don't repeatedly retry blindly.",
+      "keywords": [
+        "transaction declined",
+        "payment failed",
+        "card declined",
+        "decline",
+        "failed payment"
+      ]
+    },
+    {
+      "id": "dispute",
+      "group": "Fraud & service",
+      "question": "What if the merchant doesn't deliver or charges me twice?",
+      "answer": "Contact the merchant if safe, preserve receipts and promptly raise a dispute through the issuer's official channels. Time limits and evidence requirements vary.",
+      "keywords": [
+        "chargeback",
+        "dispute",
+        "double charge",
+        "duplicate",
+        "merchant non delivery"
+      ]
+    },
+    {
+      "id": "closure",
+      "group": "Fraud & service",
+      "question": "How do I cancel my card?",
+      "answer": "Contact the issuer through official channels, check outstanding dues, redemption and recurring payments, and obtain closure confirmation. This demo cannot close cards.",
+      "keywords": [
+        "cancel card",
+        "close card",
+        "closure",
+        "terminate"
+      ]
+    },
+    {
+      "id": "delivery",
+      "group": "Fraud & service",
+      "question": "My card hasn't arrived. Can you track it?",
+      "answer": "Only the issuer can check dispatch or account-specific status. Use official application tracking/support; never share credentials here.",
+      "keywords": [
+        "delivery",
+        "dispatch",
+        "track card",
+        "not received"
+      ]
+    },
+    {
+      "id": "upgrade",
+      "group": "Fraud & service",
+      "question": "Can you upgrade or increase my credit limit?",
+      "answer": "Only the issuer can process upgrades or limit changes with its approval and applicable consent. This demo has no account access.",
+      "keywords": [
+        "upgrade",
+        "increase limit",
+        "enhance limit",
+        "limit increase"
+      ]
+    },
+    {
+      "id": "source",
+      "group": "About this demo",
+      "question": "How current are these card details?",
+      "answer": "The app uses a dated snapshot of official product pages and linked terms, checked 15 December 2026. It does not fetch live pages during the voice session; open the official links for current individual terms. Conflicts are disclosed.",
+      "keywords": [
+        "source",
+        "as of",
+        "updated",
+        "real time",
+        "latest",
+        "current",
+        "verify",
+        "official"
+      ]
+    },
+    {
+      "id": "scope",
+      "group": "About this demo",
+      "question": "Are these real cards and is this a bank?",
+      "answer": "The 11 featured cards are real products from named issuers; Aster is an independent interview prototype, not affiliated with or acting on behalf of any issuer. Actual offerings and eligibility can change.",
+      "keywords": [
+        "real cards",
+        "bank affiliation",
+        "demo",
+        "prototype",
+        "actual bank"
+      ]
+    },
+    {
+      "id": "privacy",
+      "group": "About this demo",
+      "question": "What information is stored?",
+      "answer": "The application keeps fictional session state in memory and can export a session summary without raw audio or transcripts. Audio is sent to Gemini for processing. Do not share personal or sensitive data. Provider processing policies may apply.",
+      "keywords": [
+        "privacy",
+        "data stored",
+        "recording",
+        "personal details",
+        "audio",
+        "retention"
+      ]
+    },
+    {
+      "id": "language",
+      "group": "About this demo",
+      "question": "Can we talk in another language?",
+      "answer": "Yes, tell Mira your preference or simply switch languages. It can respond in languages supported by the live model and may ask you to repeat or switch if it cannot understand reliably.",
+      "keywords": [
+        "language",
+        "hindi",
+        "marathi",
+        "tamil",
+        "bengali",
+        "telugu",
+        "english",
+        "hinglish"
+      ]
+    },
+    {
+      "id": "unknown",
+      "group": "About this demo",
+      "question": "What if the agent cannot verify something?",
+      "answer": "Mira checks the named card and FAQ, explains exactly what is known and what remains unclear, asks a clarifying question when useful, and points to official issuer terms. It never invents rates or approvals.",
+      "keywords": [
+        "not sure",
+        "unknown",
+        "uncertain",
+        "conflict",
+        "stuck",
+        "verify"
+      ]
+    },
+    {
+      "id": "hdfc_millennia_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Millennia Credit Card offer?",
+      "answer": "5% CashPoints on listed partners; 1% on other eligible purchases. Selected partners include Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber and others listed by HDFC. Separate monthly limits of 1,000 CashPoints for partner and other eligible spends. Statement redemption value ₹1 per CashPoint, subject to redemption conditions and minimum 500 points. Not every online purchase earns 5%. Excluded categories, EMI, redemption conditions and fees apply. Published eligibility descriptions differ across bank materials; verify with the issuer.",
+      "keywords": [
+        "hdfc millennia",
+        "hdfc bank",
+        "millennia credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "hdfc_millennia"
+    },
+    {
+      "id": "hdfc_millennia_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Millennia Credit Card's fees and waiver?",
+      "answer": "₹1,000 joining and renewal + applicable taxes; renewal waiver at ₹1 lakh qualifying annual spend. Individual application criteria and bank underwriting apply. No reliable single income threshold inferred.",
+      "keywords": [
+        "hdfc millennia",
+        "hdfc bank",
+        "millennia credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "hdfc_millennia"
+    },
+    {
+      "id": "icici_amazon_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Amazon Pay ICICI Bank Credit Card offer?",
+      "answer": "5% on qualifying Amazon India purchases for Prime members, 3% for non-Prime; 2% at eligible Amazon Pay partners; 1% on other eligible spend. Rewards credited as Amazon Pay balance, not statement cashback. No earning cap advertised for eligible rewards. Prime status, digital purchases, gift cards and excluded transactions affect eligibility/rate. Verify specific transaction. Amazon Pay balance isn't equivalent to bank-account cash for all purposes.",
+      "keywords": [
+        "icici amazon",
+        "icici bank",
+        "amazon pay icici bank credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "icici_amazon"
+    },
+    {
+      "id": "icici_amazon_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Amazon Pay ICICI Bank Credit Card's fees and waiver?",
+      "answer": "No joining or annual fee as advertised. Application availability and final eligibility determined by ICICI Bank.",
+      "keywords": [
+        "icici amazon",
+        "icici bank",
+        "amazon pay icici bank credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "icici_amazon"
+    },
+    {
+      "id": "sbi_cashback_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does CASHBACK SBI Card offer?",
+      "answer": "5% eligible online and 1% eligible offline spend; separate ₹2,000 cashback caps each per statement cycle (combined ₹4,000). Broad eligible online purchasing, without a named shopping partner requirement. Revised caps effective 1 April 2026. Excluded categories include utility, insurance, fuel, rent, wallets, education, jewellery, railway, EMI and others; check current terms. Online versus offline classification is issuer-dependent.",
+      "keywords": [
+        "sbi cashback",
+        "sbi card",
+        "cashback sbi card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "sbi_cashback"
+    },
+    {
+      "id": "sbi_cashback_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are CASHBACK SBI Card's fees and waiver?",
+      "answer": "₹999 joining/renewal + applicable taxes; renewal waiver at ₹2 lakh eligible annual spend. Approval and limit depend on SBI Card underwriting; check official application.",
+      "keywords": [
+        "sbi cashback",
+        "sbi card",
+        "cashback sbi card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "sbi_cashback"
+    },
+    {
+      "id": "indusind_rupay_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Platinum RuPay Credit Card offer?",
+      "answer": "2 reward points per ₹100 eligible UPI spend; 1 point per ₹100 eligible non-UPI spend. UPI on eligible merchant payments through supported apps; select categories earn 0.70 points per ₹100. Reward earning subject to conditions and assigned credit limit. Personal transfers, fuel and other excluded transactions do not necessarily earn rewards. Not all QR codes accept credit cards. Point redemption options and limits vary; no rupee net value assumed.",
+      "keywords": [
+        "indusind rupay",
+        "indusind bank",
+        "platinum rupay credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "indusind_rupay"
+    },
+    {
+      "id": "indusind_rupay_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Platinum RuPay Credit Card's fees and waiver?",
+      "answer": "No annual fee listed; verify joining fee before applying. Eligibility and joining offer must be confirmed with IndusInd.",
+      "keywords": [
+        "indusind rupay",
+        "indusind bank",
+        "platinum rupay credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "indusind_rupay"
+    },
+    {
+      "id": "rbl_shoprite_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does ShopRite Credit Card offer?",
+      "answer": "20 reward points per ₹100 eligible grocery spend, capped at 1,000 points per statement cycle; standard earn rate applies thereafter. 1 reward point per ₹100 other eligible retail spend. Eligible BookMyShow discount up to ₹100, subject to frequency and terms. Fee conflict unresolved: do not quote a definitive fee or net return. Point redemption, merchant classification and exclusions apply; check current utility/rent terms.",
+      "keywords": [
+        "rbl shoprite",
+        "rbl bank",
+        "shoprite credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "rbl_shoprite"
+    },
+    {
+      "id": "rbl_shoprite_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are ShopRite Credit Card's fees and waiver?",
+      "answer": "Official displays conflict (₹500 vs ₹1,000 + taxes). Confirm exact joining/renewal fee in application; waiver rules subject to current offer. Check application eligibility directly with RBL Bank.",
+      "keywords": [
+        "rbl shoprite",
+        "rbl bank",
+        "shoprite credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "rbl_shoprite"
+    },
+    {
+      "id": "federal_signet_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Signet Credit Card offer?",
+      "answer": "3x rewards on eligible electronics/apparel, 2x on entertainment. Conditional domestic lounge benefit; check qualifying spend. Published forex markup 3.5%. Multiplier is relative to base points, not 3% cashback. Redemption value and eligible MCCs vary. Existing older cards may be governed by different terms.",
+      "keywords": [
+        "federal signet",
+        "federal bank",
+        "signet credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "federal_signet"
+    },
+    {
+      "id": "federal_signet_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Signet Credit Card's fees and waiver?",
+      "answer": "Published lifetime-free pricing for new customers; older cards may have different pricing. Check availability and underwriting criteria with Federal Bank.",
+      "keywords": [
+        "federal signet",
+        "federal bank",
+        "signet credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "federal_signet"
+    },
+    {
+      "id": "hsbc_liveplus_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Live+ Credit Card offer?",
+      "answer": "10% on qualifying accelerated-category spend, capped at ₹1,200 a month combined; 1.5% on most other eligible spend. Current product page includes eligible dining, food delivery, grocery, shopping and utility categories; exact qualification depends on bank terms. Current product page advertises 1.99% forex markup. Older official materials mention a ₹1,000 cap; current product page checked 15 Dec 2026 lists ₹1,200. Verify latest applicable terms before applying. Not all shopping or utility transactions necessarily qualify; check categories and exclusions.",
+      "keywords": [
+        "hsbc liveplus",
+        "hsbc india",
+        "live+ credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "hsbc_liveplus"
+    },
+    {
+      "id": "hsbc_liveplus_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Live+ Credit Card's fees and waiver?",
+      "answer": "₹999 joining/annual + applicable taxes; renewal waiver on qualifying annual spend above ₹2 lakh. Check issuer's serviceable location, income and application requirements directly.",
+      "keywords": [
+        "hsbc liveplus",
+        "hsbc india",
+        "live+ credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "hsbc_liveplus"
+    },
+    {
+      "id": "dbs_spark5_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Spark5 Credit Card offer?",
+      "answer": "5x Cash Points after crossing ₹10,000 eligible monthly spend, subject to programme rules and cap. Monthly bonus cap 3,000 Cash Points; quarterly milestone of 2,500 Cash Points at ₹50,000 qualifying spend. Conditional domestic lounge benefits. Threshold, bonus computation and redemption depend on the precise Spark5 variant terms. No automatic rupee conversion. Check offer availability and conditions.",
+      "keywords": [
+        "dbs spark5",
+        "dbs bank india",
+        "spark5 credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "dbs_spark5"
+    },
+    {
+      "id": "dbs_spark5_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Spark5 Credit Card's fees and waiver?",
+      "answer": "₹499 joining/renewal + applicable taxes; renewal waiver at ₹1.5 lakh qualifying spend. DBS determines eligibility and card availability.",
+      "keywords": [
+        "dbs spark5",
+        "dbs bank india",
+        "spark5 credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "dbs_spark5"
+    },
+    {
+      "id": "au_ixigo_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does ixigo AU Credit Card offer?",
+      "answer": "Zero forex markup on foreign spends and up to 10% off qualifying ixigo travel bookings. Benefits on eligible flight, hotel and bus bookings; eligible train booking payment-gateway fee waiver. Conditional lounge access; recent revisions apply. Discount caps, booking channel and eligibility restrictions apply. Zero forex markup does not mean zero possible foreign transaction costs. The lifetime-free offer may change; not guaranteed.",
+      "keywords": [
+        "au ixigo",
+        "au small finance bank",
+        "ixigo au credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "au_ixigo"
+    },
+    {
+      "id": "au_ixigo_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are ixigo AU Credit Card's fees and waiver?",
+      "answer": "Advertised lifetime-free offer (limited-period issuance offer); confirm fees for your actual offer. Published resident Indian/ixigo registration criteria; salaried age 21–60, self-employed 25–65; issuer approval still required.",
+      "keywords": [
+        "au ixigo",
+        "au small finance bank",
+        "ixigo au credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "au_ixigo"
+    },
+    {
+      "id": "kotak_811_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does Kotak 811 Credit Card offer?",
+      "answer": "2 reward points per ₹100 eligible online spend and 1 per ₹100 eligible offline spend. Relatively low published waiver threshold. This is the regular Kotak 811 credit card, not the secured #DreamDifferent variant. Not 2% cashback; redemption terms and exclusions apply (including certain rent, fuel, wallet and education transactions). Utility spend eligibility/caps may apply.",
+      "keywords": [
+        "kotak 811",
+        "kotak mahindra bank",
+        "kotak 811 credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "kotak_811"
+    },
+    {
+      "id": "kotak_811_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are Kotak 811 Credit Card's fees and waiver?",
+      "answer": "Published schedule lists ₹500 joining/renewal + taxes; renewal waiver at ₹50,000 qualifying spend. Verify individual offer. Published age 18–65 and Indian residency; issuer checks additional criteria.",
+      "keywords": [
+        "kotak 811",
+        "kotak mahindra bank",
+        "kotak 811 credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "kotak_811"
+    },
+    {
+      "id": "axis_ace_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits does ACE Credit Card offer?",
+      "answer": "5% on eligible utility/recharge via Google Pay on Android, 4% on Swiggy, Zomato and Ola; combined ₹500 per statement cycle; 1.5% other eligible spend. Selected app categories earn accelerated cashback with a shared cap. Other eligible purchases have 1.5% cashback. Google Pay device/channel requirement and provider/merchant exclusions apply. Do not calculate 5% on all utility spending or 4% on all dining.",
+      "keywords": [
+        "axis ace",
+        "axis bank",
+        "ace credit card",
+        "benefits",
+        "reward",
+        "cashback",
+        "features"
+      ],
+      "card_id": "axis_ace"
+    },
+    {
+      "id": "axis_ace_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are ACE Credit Card's fees and waiver?",
+      "answer": "₹499 joining/renewal + taxes. Joining waiver on qualifying ₹10,000 in 45 days; renewal waiver on qualifying annual spends above ₹2 lakh (verify exact threshold). Check bank's eligibility and current card availability.",
+      "keywords": [
+        "axis ace",
+        "axis bank",
+        "ace credit card",
+        "fees",
+        "waiver",
+        "eligibility",
+        "annual fee"
+      ],
+      "card_id": "axis_ace"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+/* Node VM harness: exercises the real frontend JS with a minimal DOM/audio/socket
+   simulation. NOT a Chromium/layout or real microphone test. No external packages. */
+const test=require("node:test"), assert=require("node:assert/strict"), vm=require("node:vm");
+const fs=require("node:fs"),path=require("node:path"),{execFileSync}=require("node:child_process");
+const root=path.resolve(__dirname,".."),html=fs.readFileSync(path.join(root,"public/index.html"),"utf8"),app=fs.readFileSync(path.join(root,"public/app.js"),"utf8");
+const py=(code,args=[])=>JSON.parse(execFileSync("python",["-c",code,...args],{cwd:root,encoding:"utf8"}));
+const fixture=py("import json; from engine import CATALOGUE, PERSONAS, recommend, REQUIREMENT_LABELS; print(json.dumps({'catalogue':{**CATALOGUE,'requirement_labels':REQUIREMENT_LABELS,'voice_configured':False,'model':'gemini-4-live'},'previews':{k:{'profile':p,'recommendation':recommend(p)} for k,p in PERSONAS.items()}}))");
+function harness({voice=false}={}){
+ const ids=new Map(),nav=[],panels=[],personas=[],createdSockets=[],createdTracks=[],downloads=[],windowEvents={};
+ class Element {
+  constructor(tag="div"){this.tagName=tag;this.children=[];this.dataset={};this.style={};this.listeners={};this.value="";this.disabled=false;this.checked=false;this.open=false;this._html="";this.textContent="";this.classes=new Set();
+    this.classList={add:(c)=>this.classes.add(c),remove:c=>this.classes.delete(c),toggle:(c,v)=>{const state=v??!this.classes.has(c);state?this.classes.add(c):this.classes.delete(c);return state;},contains:c=>this.classes.has(c)};}
+  set innerHTML(v){this._html=String(v);this.children=[];
+   for(const match of this._html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*>/g)){const e=new Element(match[1]);ids.set(match[2],e);if(e.tagName==="select"){const prefix=this._html.slice(match.index);e.value=(prefix.match(/<option value="([^"]*)"/)||[])[1]||"";}}
+  }
+  get innerHTML(){return this._html;}
+  append(...s){this.children.push(...s);}
+  prepend(...s){this.children.unshift(...s);}
+  replaceChildren(...s){this.children=[...s];this._html="";}
+  setAttribute(k,v){this[k]=v;}
+  focus(){}
+  remove(){}
+  querySelectorAll(s){return s==="details[open]"?this.children.filter(e=>e.tagName==="details"&&e.open):[];}
+  addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}
+  async fire(name,extra={}){for(const fn of this.listeners[name]||[])await fn({target:this,preventDefault(){},...extra});}
+  click(){if(this.tagName==="a")downloads.push({filename:this.download,url:this.href});}
+ }
+ for(const m of html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*>/g))ids.set(m[2],new Element(m[1]));
+ for(const m of html.matchAll(/data-tab="([^"]+)"/g)){const e=new Element("button");e.dataset.tab=m[1];nav.push(e);panels.push(ids.get(m[1]));}
+ for(const m of html.matchAll(/data-persona="([^"]+)"/g)){const e=new Element("button");e.dataset.persona=m[1];personas.push(e);}
+ const voicePanel=new Element(),body=new Element("body");
+ const doc={getElementById:id=>ids.get(id)||null,createElement:tag=>new Element(tag),body,querySelectorAll:s=>s===".nav-item"?nav:s===".tab-panel"?panels:s==="[data-persona]"?personas:[],querySelector:s=>s===".voice-panel"?voicePanel:null};
+ const get=id=>doc.getElementById(id),pick=k=>personas.find(e=>e.dataset.persona===k);
+ const fakeFetch=async (url,options={})=>{
+   if(url==="/api/catalogue")return {ok:true,json:async()=>({...fixture.catalogue,voice_configured:voice})};
+   if(url.startsWith("/api/preview/"))return {ok:true,json:async()=>fixture.previews[url.split("/").pop()]};
+   if(url==="/api/calculate"){const v=py("import json,sys; from engine import calculate_rewards; x=json.loads(sys.argv[1]); print(json.dumps(calculate_rewards(x['card_id'],x['buckets'],x.get('prime'),x.get('qualified_annual_spend'))))",[options.body]);return {ok:true,json:async()=>v};}
+   throw Error("Unexpected fetch "+url);
+ };
+ class AudioContext{
+   constructor(){this.state="running";this.currentTime=0;this.audioWorklet={addModule:async()=>{}};this.destination={};}
+   async resume(){} async close(){this.state="closed";}
+   createMediaStreamSource(){return {connect(){},disconnect(){}};}
+   createBuffer(ch,count,rate){const samples=new Float32Array(count);return {getChannelData:()=>samples,duration:count/rate};}
+   createBufferSource(){return {connect(){},disconnect(){},start(){},stop(){this.stopped=true;}};}
+ }
+ class AudioWorkletNode{constructor(){this.port={postMessage:(x)=>{this.lastMessage=x;},onmessage:null};}connect(){}disconnect(){}}
+ class WebSocket{static OPEN=1;static CONNECTING=0;constructor(url){this.url=String(url);this.readyState=0;this.sent=[];this.bufferedAmount=0;createdSockets.push(this);}
+   open(){this.readyState=1;this.onopen?.();} receive(d){this.onmessage?.({data:JSON.stringify(d)});}
+   send(data){this.sent.push(JSON.parse(data));}close(){this.readyState=3;this.onclose?.();}}
+ function media(){const track={enabled:true,stopped:false,stop(){this.stopped=true;}};createdTracks.push(track);return {getTracks:()=>[track],getAudioTracks:()=>[track]};}
+ const navigator={mediaDevices:{getUserMedia:async()=>media()}};
+ class FakeFormData{constructor(form){this.data=form.formData||{};}get(k){return this.data[k]??null;}}
+ let storedBlob=null;class URLStub extends URL{static createObjectURL(blob){storedBlob=blob;return "blob:qa";}static revokeObjectURL(){}}
+ const window={AudioContext,addEventListener:(n,f)=>{windowEvents[n]=f;}};
+ const context=vm.createContext({document:doc,window,location:{href:"https://demo.example/",protocol:"https:"},navigator,AudioContext,AudioWorkletNode,WebSocket,fetch:fakeFetch,FormData:FakeFormData,Blob,URL:URLStub,atob,btoa,performance,Intl,console,setTimeout:()=>0,clearTimeout(){},setInterval:()=>1,clearInterval(){}});
+ const run=script=>vm.runInContext(script,context);
+ run(app);
+ return {context,get,pick,run,createdSockets,createdTracks,downloads,navigator,media,getBlob:()=>storedBlob,ready:async()=>{await new Promise(resolve=>setImmediate(resolve));}};
+}
+test("catalogue loads all 11 issuer cards and 70 FAQs, official links, source date",async()=>{
+ const h=harness();await h.ready();
+ assert.equal((h.get("productGrid").innerHTML.match(/class="panel product-card"/g)||[]).length,11);
+ assert.match(h.get("productGrid").innerHTML,/https:\/\//);assert.equal(h.get("faqCount").textContent,"70 of 70");
+ assert.match(h.get("sourceDate").textContent,/2026-12-15/);
+});
+test("every sample scenario renders expected recommendation / no verified match and export",async()=>{
+ const h=harness();await h.ready();
+ for(const [k,title] of [["digital","CASHBACK SBI Card"],["travel","ixigo AU Credit Card"],["budget","Amazon Pay ICICI Bank Credit Card"],["premium","No verified match"]]){
+   await h.pick(k).fire("click");assert.ok(h.get("recommendation").innerHTML.toLowerCase().includes(title.toLowerCase()),k);
+ }
+ assert.match(h.get("requirementBlock").innerHTML,/Unlimited international lounge access/);
+ assert.equal(h.get("matchBadge").textContent,"No verified match");
+ await h.get("downloadBtn").fire("click");const exported=JSON.parse(await h.getBlob().text());
+ assert.equal(exported.mode,"sample");assert.equal(exported.recommendation.status,"no_verified_match");assert.equal("messages" in exported,false);
+});
+test("FAQ search and category filtering render matching results",async()=>{
+ const h=harness();await h.ready();h.get("faqSearch").value="lost";await h.get("faqSearch").fire("input");
+ assert.notEqual(h.get("faqCount").textContent,"70 of 70");assert.match(h.get("faqList").innerHTML,/lost|stolen/i);
+ h.get("faqSearch").value="abcdefghnotfound";await h.get("faqSearch").fire("input");assert.match(h.get("faqList").innerHTML,/No match/);
+ h.get("faqSearch").value="";h.get("faqCategory").value=fixture.catalogue.faq[0].group;await h.get("faqCategory").fire("change");
+ assert.notEqual(h.get("faqCount").textContent,"70 of 70");
+});
+test("manual calculator sends eligible amounts to actual backend calculator, renders capped result",async()=>{
+ const h=harness();await h.ready();h.get("calcCard").value="sbi_cashback";await h.get("calcCard").fire("change");
+ h.get("calcInputs").formData={online:"60000",offline:"20000",waiver:""};
+ await h.get("calcInputs").fire("submit");assert.match(h.get("calculatorOutput").innerHTML,/26,400/);assert.match(h.get("calculatorOutput").innerHTML,/reward cap applies/i);
+});
+test("consent notice and unconfigured API block microphone initialization",async()=>{
+ const h=harness();await h.ready();await h.get("startBtn").fire("click");assert.match(h.get("toast").textContent,/acknowledge/i);
+ h.get("acknowledge").checked=true;await h.get("startBtn").fire("click");assert.match(h.get("toast").textContent,/not configured/i);assert.equal(h.createdSockets.length,0);
+});
+test("simulated browser voice controls, transcript, route, audio, UI consent, mute and cleanup",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];assert.match(ws.url,/^wss:/);ws.open();assert.equal(ws.sent[0].demo_consent,true);
+ ws.receive({type:"ready",model:"gemini-4-live",max_seconds:360});assert.equal(h.get("muteBtn").disabled,false);
+ ws.receive({type:"transcript",who:"agent",text:"Hello, I’m Mira",finished:true});assert.equal(h.get("transcriptCount").textContent,"1 messages");
+ h.get("textInput").value="How is the weather?";await h.get("textForm").fire("submit");assert.equal(ws.sent.at(-1).text,"How is the weather?");
+ ws.receive({type:"state",profile:{},routing:{label:"Live information unavailable",sales_paused:false,off_topic_streak:1,guidance:"No live weather feed",redirect_note:"No automatic sales redirect."}});
+ assert.equal(h.get("intentBadge").textContent,"Live information unavailable");assert.match(h.get("routingDetails").innerHTML,/Not connected/);
+ ws.receive({type:"audio",data:btoa("\0".repeat(480)),mime:"audio/pcm;rate=24000"});assert.match(h.get("voiceHeadline").textContent,/speaking/i);
+ ws.receive({type:"interrupted"});assert.match(h.get("voiceHeadline").textContent,/listening/i);
+ await h.get("muteBtn").fire("click");assert.equal(ws.sent.at(-1).type,"audio_end");assert.equal(h.createdTracks[0].enabled,false);
+ await h.get("muteBtn").fire("click");assert.equal(h.createdTracks[0].enabled,true);
+ ws.receive({type:"state",profile:{},pending:{kind:"callback",alias:"Demo",card_name:"CASHBACK SBI Card",preferred_slot:"weekend"},routing:{label:"Application or callback"}});
+ await h.get("confirmLead").fire("click");assert.equal(ws.sent.at(-1).approved,true);
+ ws.receive({type:"state",profile:{},pending:null,lead:{kind:"callback",alias:"Demo",card_name:"CASHBACK SBI Card"},routing:{label:"Application or callback"}});
+ assert.match(h.get("followup").innerHTML,/confirmed/);
+ ws.receive({type:"state",profile:{},recommendation:null,routing:{label:"Sales paused",sales_paused:true,off_topic_streak:0}});assert.equal(h.get("matchBadge").textContent,"Sales paused");
+ await h.get("endBtn").fire("click");assert.equal(h.createdTracks[0].stopped,true);assert.equal(ws.readyState,3);
+});
+test("cancel while microphone permission is pending does not start a late WebSocket",async()=>{
+ const h=harness({voice:true});await h.ready();let resolve;h.navigator.mediaDevices.getUserMedia=()=>new Promise(r=>{resolve=r;});
+ h.get("acknowledge").checked=true;const start=h.get("startBtn").fire("click");await new Promise(r=>setImmediate(r));
+ await h.get("endBtn").fire("click");const media=h.media();resolve(media);await start;
+ assert.equal(h.createdSockets.length,0);assert.equal(media.getTracks()[0].stopped,true);
+});
+function pcm(rate){let Processor,posted=[];const context=vm.createContext({sampleRate:rate,AudioWorkletProcessor:class{constructor(){this.port={postMessage:(d)=>posted.push({pcm:new Int16Array(d.pcm),level:d.level})};}},registerProcessor:(name,cls)=>{Processor=cls;}});
+ vm.runInContext(fs.readFileSync(path.join(root,"public/pcm-worklet.js"),"utf8"),context);return {p:new Processor(),posted};}
+for(const rate of [16000,44100,48000]){
+ test("PCM resampler "+rate+" Hz -> 16kHz 40ms signed frames",()=>{
+  const {p,posted}=pcm(rate);p.process([[new Float32Array(rate*.04).fill(.5)]],[]);
+  assert.equal(posted.length,1);assert.equal(posted[0].pcm.length,640);assert.ok(posted[0].pcm.every(x=>x===16384));assert.equal(posted[0].level,.5);
+ });
+}
+test("PCM clipping, mute and partial-frame discard",()=>{
+ const {p,posted}=pcm(16000);p.process([[new Float32Array(320).fill(1)]],[]);
+ p.port.onmessage({data:{enabled:false}});p.process([[new Float32Array(640).fill(1)]],[]);assert.equal(posted.length,0);
+ p.port.onmessage({data:{enabled:true}});p.process([[new Float32Array(640).fill(-2)]],[]);assert.equal(posted.length,1);assert.ok(posted[0].pcm.every(x=>x===-32768));
+});

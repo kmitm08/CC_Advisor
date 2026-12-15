@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101f32">
+  <title>Aster • AI Card Advisor</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Aster Card Advisor home"><span class="brandmark">✳</span><span>aster<span class="brand-sub"> / CARD ADVISOR</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="conversation">Conversation</button>
+      <button class="nav-item" data-tab="products">Card catalogue</button>
+      <button class="nav-item" data-tab="evaluator">Evaluator</button>
+    </nav>
+    <div class="demo-pill"><span></span> INTERVIEW PROTOTYPE</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">INDEPENDENT ADVISOR · 11 INDIAN ISSUERS</p><h1>Find the card that fits you.</h1><p>Speak naturally with Mira. Compare real credit cards, check official terms and explore which fits your lifestyle.</p></div>
+      <div class="model-chip"><span class="connection-dot" id="modelDot"></span><div><b>Gemini Live</b><small id="modelLabel">Checking voice availability</small></div></div>
+    </section>
+    <section id="conversation" class="tab-panel">
+      <div class="workspace">
+        <div class="primary-column">
+          <section class="voice-panel">
+            <div class="voice-header"><div class="avatar">M<span></span></div><div><h2>Mira</h2><p>AI card advisor</p></div><span class="voice-state" id="voiceState"><i></i> Ready</span></div>
+            <div class="visualizer">
+              <div class="glow"></div><div class="orb"><span class="orb-inner">✳</span><i class="ring"></i><i class="ring ring2"></i></div>
+              <div class="wave" id="wave" aria-hidden="true"></div>
+              <h3 id="voiceHeadline">Start your conversation</h3><p id="voiceDetail">Use your microphone to speak naturally.</p>
+            </div>
+            <div class="controls">
+              <button class="circle-button" id="muteBtn" disabled aria-label="Mute microphone" title="Mute microphone">🎙</button>
+              <button id="startBtn" class="start-button">Start conversation <span>→</span></button>
+              <button id="endBtn" class="circle-button end-button" disabled aria-label="End conversation" title="End conversation">×</button>
+            </div>
+            <div class="voice-bottom"><label for="language">Language</label><select id="language"><option>Auto</option><option>English</option><option>Hindi</option><option>Hinglish</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option></select><span id="sessionTimer">00:00</span></div>
+          </section>
+          <div class="notice" id="demoNotice"><div class="notice-icon">i</div><div><b>Demo only. Use fictional details.</b><p>Audio is sent to Gemini. Do not share real contact details, ID numbers, card numbers, passwords or OTPs. No real application is submitted.</p><label class="consent"><input type="checkbox" id="acknowledge"> I understand and will use fictional information.</label></div></div>
+          <section class="panel transcript-panel">
+            <div class="section-header"><div><h2>Live transcript</h2><p>Conversation appears here as you speak.</p></div><span class="subtle-badge" id="transcriptCount">0 messages</span></div>
+            <div class="transcript" id="transcript" role="log" aria-live="polite"><div class="empty-transcript"><span>···</span><p>Your conversation will appear here.</p></div></div>
+            <form class="text-entry" id="textForm"><input id="textInput" placeholder="Or type a question during the live session…" maxlength="1000" disabled><button type="submit" id="sendBtn" disabled aria-label="Send message">↑</button></form>
+          </section>
+        </div>
+        <aside class="secondary-column">
+          <section class="panel recommendation-panel">
+            <div class="section-header"><div><p class="eyebrow">PERSONALISED MATCH</p><h2>Your recommendation</h2></div><span class="subtle-badge" id="matchBadge">Awaiting profile</span></div>
+            <div id="recommendation" class="recommendation-body"><div class="empty-card"><div class="card-placeholder"><span>✳ aster</span><span>••••  ••••  ••••  0421</span></div><h3>Let's get to know you</h3><p>Tell Mira what benefits matter and where you spend. Income is optional and should be fictional.</p></div></div>
+          </section>
+          <section class="panel profile-panel">
+            <div class="section-header"><div><h2>Customer profile</h2><p>Updates as Mira learns about you.</p></div><span class="subtle-badge" id="profileBadge">Not started</span></div>
+            <div class="profile-grid" id="profileGrid"></div>
+            <div class="spend-block" id="spendBlock"></div><div id="requirementBlock" class="requirement-block hidden"></div>
+          </section>
+          <section id="followupPanel" class="panel followup-panel hidden">
+            <div class="section-header"><h2>Next step</h2><span class="subtle-badge">Simulation</span></div>
+            <div id="followup"></div>
+          </section>
+          <section class="panel sample-panel">
+            <div class="section-header"><div><h2>Explore a sample profile</h2><p>Try the matching engine without using voice quota.</p></div></div>
+            <div class="persona-list"><button data-persona="digital"><span class="persona-icon">◈</span><span><b>Digital shopper</b><small>Online shopping & cashback</small></span><span>→</span></button><button data-persona="travel"><span class="persona-icon">✈</span><span><b>Frequent traveller</b><small>Travel and premium benefits</small></span><span>→</span></button><button data-persona="budget"><span class="persona-icon">₹</span><span><b>Fee-conscious customer</b><small>Low spend, no annual fee</small></span><span>→</span></button></div>
+            <div class="persona-list"><button data-persona="premium"><span class="persona-icon">↗</span><span><b>Premium traveller</b><small>Unlimited lounges and hotel loyalty — catalogue gap</small></span><span>→</span></button></div><p class="sample-note hidden" id="sampleNote">Sample mode: deterministic lifestyle matching only. No AI voice session is active.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="products" class="tab-panel hidden">
+      <div class="panel catalogue-heading"><div><p class="eyebrow">OFFICIAL-SOURCE KNOWLEDGE BASE</p><h2>11 banks. Real credit cards.</h2><p>One selected card per issuer. Published terms linked below; not a live issuer quote. Confirm current terms before applying.</p></div><span class="subtle-badge" id="sourceDate">Loading sources</span></div>
+      <div id="productGrid" class="product-grid"></div><section class="panel" id="manualCalculator"><div class="section-header"><div><h2>Illustrative rewards calculator</h2><p>Check the actual eligible spend buckets for a supported card. No AI quota required.</p></div></div><div id="calculatorForm"></div><div id="calculatorOutput"></div></section>
+      <section class="panel faq-panel"><div class="section-header"><div><h2>Frequently asked questions</h2><p>The agent searches this same curated knowledge base.</p></div></div><div class="faq-controls"><input id="faqSearch" type="search" placeholder="Search fees, UPI, fraud, card names…" aria-label="Search FAQs"><select id="faqCategory" aria-label="FAQ category"><option value="">All topics</option></select><span id="faqCount"></span></div><div id="faqList"></div></section>
+    </section>
+    <section id="evaluator" class="tab-panel hidden">
+      <div class="evaluator-header panel"><div><p class="eyebrow">TRANSPARENT EXECUTION</p><h2>Evaluator workspace</h2><p>Inspect actual tool outputs, decisions, and consent events. No private model reasoning is exposed.</p></div><button id="downloadBtn" class="secondary-btn">Export session summary ↓</button></div>
+      <div class="metrics" id="metrics"></div><section class="panel routing-panel"><div class="section-header"><div><h2>Conversation routing</h2><p>Latest intent and applied response policy.</p></div><span id="intentBadge" class="subtle-badge">Awaiting input</span></div><div id="routingDetails"><p class="placeholder">Start a live conversation to observe intent changes.</p></div></section>
+      <div class="eval-grid">
+        <section class="panel"><div class="section-header"><div><h2>Tool execution log</h2><p>Function calls and deterministic backend output.</p></div><span class="subtle-badge" id="logCount">0 events</span></div><div id="toolLog" class="tool-log"><div class="empty-transcript">Start a conversation or select a sample profile to see events.</div></div></section>
+        <section class="panel"><div class="section-header"><div><h2>System design</h2><p>One real-time model, bounded business tools.</p></div></div><div class="architecture"><div class="arch-box"><b>Browser</b><small>Microphone, PCM streaming, playback & transcript</small></div><i>↕</i><div class="arch-box accent"><b>Python / aiohttp backend</b><small>Secure relay, session limits, tool execution</small></div><i>↕</i><div class="arch-box"><b>Gemini Live</b><small>Native audio, natural dialogue, function calls</small></div><div class="arch-tools"><span>Intent policy</span><span>Must-have matching</span><span>JSON catalogue</span><span>Rewards calculator</span><span>Eligibility</span><span>Consent gate</span></div></div><div class="eval-notice"><b>Implementation boundary</b><p>Real-time audio and executed tools are genuine when connected to Gemini. Products are real and sourced as of the displayed date. Lead capture and callbacks are simulations. No live weather/news feeds, live issuer prices, actual credit approval or bank integration.</p></div></section>
+      </div>
+      <section class="panel"><div class="section-header"><div><h2>Session comparison</h2><p>Lifestyle fit, source links and published fees. No fabricated cross-card return ranking.</p></div></div><div class="table-wrap" id="evalComparison"><p class="placeholder">Share preferences or spending to see a shortlist.</p></div></section>
+    </section>
+    <footer><span>✳ Aster Card Advisor · Independent interview prototype</span><span>Real products · Dated source snapshot · No real financial transactions</span></footer>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

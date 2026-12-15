@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: aster-card-advisor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-live
+      - key: MAX_SESSION_SECONDS
+        value: "360"
+      - key: MAX_DAILY_SESSIONS
+        value: "30"
+      - key: MAX_CONCURRENT_SESSIONS
+        value: "2"
