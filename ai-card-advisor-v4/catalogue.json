@@ -1,6 +1,6 @@
 {
   "bank": "Aster • Independent card advisor",
-  "version": "6.5",
+  "version": "6.0",
   "as_of": "2026-12-16",
   "disclaimer": "Independent interview prototype. Selected real Indian card products and migration references, sourced snapshot as of 15 December 2026; not a live feed, issuer, broker, or approval. Conditions and availability can change. No real application or callback is sent. Individual issuer terms may change; specific sources checked 15–16 Dec 2026. This is not a live issuer feed.",
   "cards": [
@@ -2412,7 +2412,7 @@
       "id": "apply",
       "group": "Eligibility & applications",
       "question": "How can I apply or arrange a callback?",
-      "answer": "Mira can prepare an application or callback request. Share your first name and preferred callback time, then review and confirm the simulation on screen. No real bank contact is made.",
+      "answer": "Here you can create a fictional, session-only application or callback request and confirm it on-screen. For a real application, use the official issuer link. We cannot initiate bank contact.",
       "keywords": [
         "apply",
         "application",
@@ -2725,7 +2725,7 @@
       "id": "privacy",
       "group": "About this demo",
       "question": "What information is stored?",
-      "answer": "The application holds the first name and approximate profile details you choose to share in session memory. You can export a session summary without raw audio or transcripts. Audio is sent to Gemini for processing; provider policies may apply. Never share contact details, ID numbers or credentials.",
+      "answer": "The application keeps fictional session state in memory and can export a session summary without raw audio or transcripts. Audio is sent to Gemini for processing. Do not share personal or sensitive data. Provider processing policies may apply.",
       "keywords": [
         "privacy",
         "data stored",
@@ -4149,7 +4149,7 @@
       "id": "unresolved_callback",
       "group": "Exceptions & objections",
       "question": "What if Mira cannot answer my question or find a suitable card?",
-      "answer": "Mira explains the verified facts and specific gap, then offers a human-executive callback. She uses your first name and preferred callback window. Review and confirm the simulated request on screen; you may decline.",
+      "answer": "Mira should explain verified facts and the specific gap, then offer a human-executive callback. Choose an invented alias and time window, review and confirm the simulation. No real executive is contacted and you may decline.",
       "keywords": [
         "callback",
         "human",
@@ -4644,7 +4644,7 @@
     {
       "id": "approval_objection",
       "question": "Can you guarantee instant approval or a particular credit limit?",
-      "answer": "No. Mira can explain published eligibility and prepare an application simulation; approval, credit limit, pricing and decision time depend on issuer underwriting. She can offer a specialist callback request.",
+      "answer": "No. Mira can explain published eligibility and prepare a fictional application; approval, limit, individual pricing and decision time are determined by issuer underwriting. If you want specialist help, request a simulated callback.",
       "keywords": [
         "approval",
         "guarantee",
@@ -4722,7 +4722,7 @@
     {
       "id": "application_objection",
       "question": "What documents will I need and when will the card arrive?",
-      "answer": "Typical issuer checks may require identity, address and income documents. The issuer decides the actual checks and delivery time; do not share actual documents here. Mira can prepare an application or callback request for review.",
+      "answer": "Typical issuer KYC and income evidence may include identity/address and income documents. The issuer sets actual checks and delivery time; do not send any real documents or personal identifiers to this interview demo. A fictional application or callback can be prepared.",
       "keywords": [
         "documents",
         "kyc",
@@ -4735,7 +4735,7 @@
     {
       "id": "privacy_objection",
       "question": "Why do you need my number or PAN?",
-      "answer": "Mira does not need your phone number, PAN, Aadhaar, OTP, CVV or documents. For a callback she only asks for your first name and preferred time window. No real bank contact is made.",
+      "answer": "This prototype does not collect phone numbers, PAN, Aadhaar, OTP, CVV, or real documents. Use an invented alias and preferred callback window; approval and actual contact are outside the demo.",
       "keywords": [
         "privacy",
         "phone",

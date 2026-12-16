@@ -51,7 +51,6 @@ class DataQA(unittest.TestCase):
         s.tool("prepare_followup",{"kind":"callback","card_id":"sbi_cashback","alias":"Demo","preferred_slot":"weekend"},"l")
         s.tool("route_intent",{"intent":"card_discovery"},"r2")
         s.tool("set_requirements",{"must_have":["hotel_loyalty"]},"req")
-        s.tool("update_profile",{"income_declined":True},"income")
         self.assertIsNotNone(s.pending)
         self.assertEqual(s.tool("recommend_cards",{},"match")["status"],"recommended")
         self.assertTrue(s.decide(True)["consent"])
@@ -94,7 +93,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
             with patch.dict(os.environ,{"MAX_DAILY_SESSIONS":"1","MAX_CONCURRENT_SESSIONS":"1"}):
-                app=create_app(api_key="fake",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True)
+                app=create_app(api_key="fake",upstream_url=str(upstream.make_url("/live")))
             async with TestClient(TestServer(app)) as client:
                 for body in ({"type":"start","demo_consent":False},[]):
                     ws=await client.ws_connect("/ws");await ws.send_json(body)
@@ -112,7 +111,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
             await ws.send_json({"error":{"message":"PRIVATE-KEY in provider details"}});await ws.close();return ws
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
-            async with TestClient(TestServer(create_app(api_key="PRIVATE-KEY",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True))) as client:
+            async with TestClient(TestServer(create_app(api_key="PRIVATE-KEY",upstream_url=str(upstream.make_url("/live"))))) as client:
                 ws=await client.ws_connect("/ws");await ws.send_json({"type":"start","demo_consent":True})
                 result=await ws.receive_json();self.assertEqual(result["type"],"error");self.assertNotIn("PRIVATE-KEY",json.dumps(result));await ws.close()
     async def test_scripted_multiturn_and_audio_validation(self):
@@ -142,7 +141,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
                 if text=="Weather now?": calls=[call("route_intent",{"intent":"current_information"})]
                 elif text=="Tell a joke":calls=[call("route_intent",{"intent":"general_chat"})]
                 elif text=="Must have unlimited lounge and hotel status":
-                    calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["unlimited_international_lounge","hotel_loyalty"]}),call("update_profile",{"name":"Sam","income":310000,"age":35,"employment":"salaried"}),call("recommend_cards",{})]
+                    calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["unlimited_international_lounge","hotel_loyalty"]}),call("recommend_cards",{})]
                 elif text=="Replace requirements with zero forex":
                     calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["zero_forex"]}),call("recommend_cards",{})]
                 elif text=="Schedule a callback":
@@ -157,7 +156,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
             return ws
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
-            async with TestClient(TestServer(create_app(api_key="qa",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True))) as client:
+            async with TestClient(TestServer(create_app(api_key="qa",upstream_url=str(upstream.make_url("/live"))))) as client:
                 ws=await client.ws_connect("/ws");await ws.send_json({"type":"start","demo_consent":True,"language":"Marathi"})
                 async def turn(text=None):
                     if text is not None: await ws.send_json({"type":"text","text":text})

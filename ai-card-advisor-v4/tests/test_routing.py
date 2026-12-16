@@ -63,7 +63,6 @@ class RoutingAndConstraints(unittest.TestCase):
         self.s.tool("set_requirements",{"must_have":["unlimited_global_lounge","zero_forex"]},"m")
         self.assertEqual(self.s.tool("recommend_cards",{},"r")["status"],"no_verified_match")
         self.s.tool("set_requirements",{"must_have":["zero_forex"]},"m2")
-        self.s.tool("update_profile",{"income_declined":True},"income")
         self.assertEqual(self.s.tool("recommend_cards",{},"r2")["best_id"],"au_ixigo")
     def test_invalid_requirement_rejected(self):
         with self.assertRaises(ValueError):normalize_requirements({"must_have":["not_a_feature"]})

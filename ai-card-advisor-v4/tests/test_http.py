@@ -46,7 +46,7 @@ class HTTPTests(unittest.IsolatedAsyncioTestCase):
             return ws
         mock=web.Application();mock.router.add_get("/live",fake)
         async with TestServer(mock) as server:
-            async with TestClient(TestServer(create_app(api_key="test-key",upstream_url=str(server.make_url("/live")),allow_legacy_protocol=True))) as client:
+            async with TestClient(TestServer(create_app(api_key="test-key",upstream_url=str(server.make_url("/live"))))) as client:
                 ws=await client.ws_connect("/ws")
                 await ws.send_json({"type":"start","demo_consent":True,"language":"English"})
                 seen=[];pending=None

@@ -2,7 +2,6 @@
 import json
 import math
 import re
-import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -10,7 +9,7 @@ CATALOGUE = json.loads((Path(__file__).parent / "catalogue.json").read_text())
 CARDS = {c["id"]: c for c in CATALOGUE["cards"]}
 CATEGORIES = ("online", "groceries", "dining", "travel", "other", "utility")
 PREFERENCES = ("cashback", "travel", "no_fee", "balanced", "upi", "amazon", "utility", "fuel")
-PROFILE_FIELDS = ("name", "age", "age_range", "travel_focus", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "focus", "requirements")
+PROFILE_FIELDS = ("age", "income", "employment", "preference", "spend", "requirements")
 REQUIREMENT_LABELS = {
     "unlimited_international_lounge":"Unlimited international lounge access",
     "unlimited_domestic_lounge":"Unlimited domestic lounge access",
@@ -49,42 +48,16 @@ def number(value, field, upper):
     if isinstance(value, bool) or not isinstance(value, (float, int)) or not 0 <= value <= upper or not math.isfinite(value):
         raise ValueError(f"{field} must be a number between 0 and {upper}")
     return round(value, 2)
-def clean_name(value):
-    if not isinstance(value,str): raise ValueError("Enter a first name, not contact details.")
-    value=unicodedata.normalize("NFC",value.strip())
-    if not (1<=len(value)<=40 and value[0].isalpha() and all(c.isalpha() or unicodedata.category(c).startswith("M") or c in " .'-’" for c in value)):
-        raise ValueError("Enter a first name using letters, not contact details.")
-    return value
 def merge_profile(previous, update):
     if not isinstance(update, dict):
         raise ValueError("Profile must be an object")
     result = dict(previous)
-    if "declined_fields" in update:
-        fields=update["declined_fields"]
-        if not isinstance(fields,list) or any(f not in ("name","need","employment","age","income") for f in fields):
-            raise ValueError("Invalid declined profile field.")
-        result["declined_fields"]=list(dict.fromkeys([*result.get("declined_fields",[]),*fields]))
-    if update.get("name") is not None:
-        result["name"]=clean_name(update["name"])
-    if "income_declined" in update:
-        if not isinstance(update["income_declined"],bool): raise ValueError("Income declined must be true or false.")
-        if update["income_declined"] and "income" not in result:
-            result["income_declined"]=True
     for key in ("age", "income"):
         if key in update and update[key] is not None:
             v = number(update[key], key, 120 if key == "age" else 10_000_000)
             if key == "age" and v != int(v):
                 raise ValueError("Age must be a whole number")
             result[key] = int(v) if key == "age" else v
-            if key=="income": result.pop("income_declined",None)
-    if update.get("age") is not None:result.pop("age_range",None)
-    if "age_range" in update:
-        ar=update["age_range"]
-        if not isinstance(ar,list) or len(ar)!=2 or any(isinstance(v,bool) or not isinstance(v,int) for v in ar) or not 0<=ar[0]<=ar[1]<=120:raise ValueError("Invalid approximate age range.")
-        result["age_range"]=ar;result.pop("age",None)
-    if "travel_focus" in update:
-        if update["travel_focus"] not in ("miles","lounges","forex","hotel","domestic","international","general"):raise ValueError("Invalid travel priority.")
-        result["travel_focus"]=update["travel_focus"]
     if "employment" in update and update["employment"] is not None:
         if update["employment"] not in ("salaried", "self_employed", "student", "retired", "other"):
             raise ValueError("Invalid employment category")
@@ -93,9 +66,6 @@ def merge_profile(previous, update):
         if update["preference"] not in PREFERENCES:
             raise ValueError("Invalid card preference")
         result["preference"] = update["preference"]
-    if "focus" in update:
-        if not isinstance(update["focus"],list) or any(k not in CATEGORIES for k in update["focus"]):raise ValueError("Invalid spending focus.")
-        result["focus"]=list(dict.fromkeys(update["focus"]))
     if "spend" in update and update["spend"] is not None:
         if not isinstance(update["spend"], dict):
             raise ValueError("Spend must be an object")
@@ -104,8 +74,6 @@ def merge_profile(previous, update):
             if cat in update["spend"] and update["spend"][cat] is not None:
                 spend[cat] = number(update["spend"][cat], cat, 10_000_000)
         result["spend"] = spend
-    if "declined_fields" in result:
-        result["declined_fields"]=[f for f in result["declined_fields"] if not (f in result or (f=="need" and result.get("preference")))]
     return result
 def rounded(value):
     return float(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
@@ -146,16 +114,15 @@ def calculate_rewards(card_id, buckets, prime=None, qualified_annual_spend=None)
             "renewal_net_before_tax":rounded(annual-renewal) if renewal is not None else None,"note":note,"as_of":CATALOGUE["as_of"],"official_url":card["official_url"]}
 def eligibility(card, profile):
     age=profile.get("age"); rules=card.get("age_rules",{})
-    ar=profile.get("age_range")
-    if (age is not None and age<18) or (ar and ar[1]<18):
+    if age is not None and age<18:
         return {"status":"not_eligible","reasons":["Under 18; no standard primary card recommendation."]}
     rule=rules.get(profile.get("employment")) or rules.get("all")
-    if rule and ((age is not None and not rule[0]<=age<=rule[1]) or (ar and (ar[1]<rule[0] or ar[0]>rule[1]))):
+    if rule and age is not None and not rule[0]<=age<=rule[1]:
         return {"status":"not_eligible","reasons":["Outside published age range for the supplied profile."]}
     income=profile.get("income")
     ir=card.get("income_rules",{}).get(profile.get("employment"))
     if ir and income is not None and (income<=ir["monthly"] if ir.get("strict") else income<ir["monthly"]):
-        return {"status":"not_eligible","reasons":["Supplied approximate income is below the published indicative income criterion.",card["eligibility_note"]]}
+        return {"status":"not_eligible","reasons":["Supplied fictional income is below the published indicative income criterion.",card["eligibility_note"]]}
     return {"status":"unknown","reasons":[card["eligibility_note"],"No underwriting or credit bureau check performed."]}
 def normalize_requirements(args):
     """A full replacement of explicitly confirmed hard requirements.
@@ -221,14 +188,6 @@ def recommend(profile):
         fee_free=c["fee"]==0 and c["joining_fee"]==0 and c.get("fee_certainty")!="conditional"
         score=w.get(pref,0)*2
         if total: score+=sum(spend.get(k,0)/total*w.get(k,0) for k in CATEGORIES)*3
-        elif profile.get("focus"):
-            score+=3*sum(w.get(k,0) for k in profile["focus"])/len(profile["focus"])
-        if pref=="travel" and profile.get("travel_focus"):
-            priority=profile["travel_focus"]
-            caps=c.get("verified_capabilities",{})
-            categories={"miles":("airline_miles",),"lounges":("airport_lounge","domestic_lounge","international_lounge","unlimited_global_lounge","unlimited_domestic_lounge","unlimited_international_lounge"),"forex":("zero_forex",),"hotel":("hotel_loyalty",),"international":("zero_forex","international_lounge","unlimited_global_lounge","unlimited_international_lounge"),"domestic":("domestic_lounge","unlimited_global_lounge","unlimited_domestic_lounge","travel_booking_discounts")}
-            if any(k in caps for k in categories.get(priority,())):
-                score+=60 if priority!="lounges" or any(k in caps for k in ("domestic_lounge","international_lounge","unlimited_global_lounge","unlimited_domestic_lounge","unlimited_international_lounge")) else 15
         if pref=="no_fee" and fee_free: score+=10
         checks=check_requirements(c,requirements)
         verified=all(x["status"]=="matched" for x in checks)
@@ -259,7 +218,7 @@ def recommend(profile):
     if status=="no_verified_match":
         note+=" No featured card is verified to satisfy all your requirements together. This is a catalogue coverage gap, not a claim about the entire market. Do not pitch a near-match as suitable. Offer a human-executive callback simulation for the uncovered requirement; only relax a requirement if the customer chooses."
     return {"status":status,"best_id":best["card"]["id"] if best else None,"cards":rows,"requirements":requirements,
-            "unverified_research_ids":research,"note":note,"travel_focus":profile.get("travel_focus")}
+            "unverified_research_ids":research,"note":note}
 
 def search_faq(query,card_id=None):
     if not isinstance(query,str) or not query.strip(): raise ValueError("Question required.")
@@ -322,10 +281,6 @@ def product_answer(args, profile):
     query=args.get("product_query","")
     if cid is not None and (not isinstance(cid,str) or cid not in CARDS): raise ValueError("Unknown card ID.")
     if not isinstance(query,str) or len(query)>160: raise ValueError("Select a product name only.")
-    if cid and query:
-        detected=find_products(query)
-        if not detected or not any(c["id"]==cid for c in detected):
-            return {"status":"unresolved","reason":"product_not_covered","note":"The requested product and catalogue ID do not agree. Clarify or offer a callback; do not substitute another card."}
     if cid: matches=[CARDS[cid]]
     else: matches=find_products(query)
     if not matches:
@@ -378,19 +333,19 @@ def prepare_lead(args, profile, recommendation, handoff=None):
         c=CARDS[card_id]
         if c.get("availability")!="standard" or c.get("product_type")!="credit_card":
             raise ValueError("This product is not verified as open for new applications. Offer an eligibility callback instead.")
-        if recommendation and recommendation.get("status")=="recommended" and not any(r.get("shortlisted") and r["card"]["id"]==card_id for r in recommendation.get("cards",[])):
-            raise ValueError("Choose a matching card from the current verified shortlist.")
         if eligibility(c,profile)["status"]=="not_eligible": raise ValueError("Published criteria conflict with the supplied profile. Offer a general eligibility callback, not an application.")
         if any(x["status"]!="matched" for x in check_requirements(c,profile.get("requirements",{}))):
             raise ValueError("This card does not meet all verified must-haves. Offer a callback without a selected card.")
         if profile.get("preference")=="no_fee" and not (c["fee"]==0 and c["joining_fee"]==0 and c.get("fee_certainty")!="conditional"):
             raise ValueError("This card does not meet the confirmed no-fee preference.")
-    name=clean_name(args.get("name") or args.get("alias") or profile.get("name") or "")
+    alias=args.get("alias","")
+    if not isinstance(alias,str) or not re.fullmatch(r"[A-Za-z][A-Za-z .'-]{0,39}",alias.strip()):
+        raise ValueError("Use a fictional alphabetic alias, not contact details.")
     slot=args.get("preferred_slot")
     if kind=="callback" and slot not in SLOTS: raise ValueError("Select a valid callback time window.")
     reason=handoff.get("reason") if handoff else "customer_requested"
     return {"kind":kind,"card_id":card_id or None,"card_name":CARDS[card_id]["name"] if card_id else "General card / eligibility query",
-            "name":name,"alias":name,"preferred_slot":slot if kind=="callback" else None,"reason":reason,
+            "alias":alias.strip(),"preferred_slot":slot if kind=="callback" else None,"reason":reason,
             "reason_label":HANDOFF_REASONS.get(reason,HANDOFF_REASONS["customer_requested"]),"status":"awaiting_confirmation"}
 def confirm_lead(pending,approved):
     from datetime import datetime,timezone
