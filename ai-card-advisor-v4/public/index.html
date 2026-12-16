@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101f32">
   <title>Aster • AI Card Advisor</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=68">
+  <link rel="stylesheet" href="/assets/styles.css?v=69">
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,7 @@
     <section id="conversation" class="tab-panel">
       <div class="workspace">
         <div class="primary-column">
-          <section class="voice-panel">
+          <section class="voice-panel" id="callPanel">
             <div class="voice-header"><div class="avatar">M<span></span></div><div><h2>Mira</h2><p>AI card advisor</p></div><span class="voice-state" id="voiceState"><i></i> Ready</span></div>
             <div class="visualizer">
               <div class="glow"></div><div class="orb"><span class="orb-inner">✳</span><i class="ring"></i><i class="ring ring2"></i></div>
@@ -37,21 +37,27 @@
               <input id="firstName" type="text" autocomplete="given-name" maxlength="40" placeholder="What should Mira call you?" aria-describedby="nameHint" dir="auto">
               <small id="nameHint" aria-live="polite">Enter it here to skip the name question, or tell Mira when you start.</small>
             </div>
+          <section class="panel transcript-panel" id="callTranscript">
+            <div class="section-header"><div><h2>Live transcript</h2><p>Say “I’m done” or choose End call to finish.</p></div><span class="subtle-badge" id="transcriptCount">0 messages</span></div>
+            <div class="transcript" id="transcript" role="log" aria-live="polite"><div class="empty-transcript"><span>···</span><p>Your conversation will appear here.</p></div></div>
+            <form class="text-entry" id="textForm"><input id="textInput" placeholder="Or type a question during the live session…" maxlength="1000" disabled><button type="submit" id="sendBtn" disabled aria-label="Send message">↑</button></form>
+          </section>
+            <div class="call-dock">
             <div class="controls">
+              <button id="pauseCall" class="secondary-btn hidden" type="button" aria-pressed="false">Pause</button>
+              <button id="turnActionBtn" class="secondary-btn hidden" type="button">Finish speaking</button>
               <button class="circle-button" id="muteBtn" disabled aria-label="Mute microphone" title="Mute microphone">🎙</button>
               <button id="startBtn" class="start-button">Start conversation <span>→</span></button>
-              <button id="endBtn" class="circle-button end-button" disabled aria-label="End conversation" title="End conversation">×</button>
+              <button id="endBtn" class="circle-button end-button" disabled aria-label="End conversation" title="End conversation">End call</button>
             </div>
-            <div class="text-mode"><button id="textStartBtn" class="secondary-btn">Start without microphone</button> <button id="turnActionBtn" class="secondary-btn hidden" disabled>Finish speaking</button></div><div class="voice-bottom"><label for="language">Language</label><select id="language"><option value="Auto">Auto / switch naturally</option><option>English</option><option>Hindi</option><option>Hinglish</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option></select><span id="sessionTimer">00:00</span></div>
+            <div class="text-mode"><button id="textStartBtn" class="secondary-btn">Start without microphone</button></div><div class="voice-bottom"><label for="language">Language</label><select id="language"><option value="Auto">Auto / switch naturally</option><option>English</option><option>Hindi</option><option>Hinglish</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option></select><span id="sessionTimer">00:00</span></div>
+            <div class="call-guide" id="callGuide">Pause stops listening and playback. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.</div>
+            </div>
             <label class="voice-backup"><input type="checkbox" id="voiceBackup" checked> Use a local backup voice if Mira’s audio is unavailable</label>
           </section>
           <div class="notice" id="demoNotice"><div class="notice-icon">i</div><div><b>Privacy &amp; demo notice</b><p>Your first name, if provided, and conversation are shared with Gemini. Do not share real contact details, ID numbers, card numbers, passwords or OTPs. No real application or callback is sent.</p><label class="consent"><input type="checkbox" id="acknowledge"> I understand. I will not share contact or account details.</label></div></div>
           <section class="panel hidden" id="answerPanel"><div class="section-header"><div><h2>Verified product information</h2><p>Facts retrieved by Mira from the dated catalogue.</p></div></div><div id="answerFacts"></div></section>
-          <section class="panel transcript-panel">
-            <div class="section-header"><div><h2>Live transcript</h2><p>Conversation appears here as you speak.</p></div><span class="subtle-badge" id="transcriptCount">0 messages</span></div>
-            <div class="transcript" id="transcript" role="log" aria-live="polite"><div class="empty-transcript"><span>···</span><p>Your conversation will appear here.</p></div></div>
-            <form class="text-entry" id="textForm"><input id="textInput" placeholder="Or type a question during the live session…" maxlength="1000" disabled><button type="submit" id="sendBtn" disabled aria-label="Send message">↑</button></form>
-          </section>
+
         </div>
         <aside class="secondary-column">
           <section class="panel recommendation-panel">
@@ -92,6 +98,6 @@
     <footer><span>✳ Aster Card Advisor · Independent interview prototype</span><span>Real products · Dated source snapshot · No real financial transactions</span></footer>
   </main>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script type="module" src="/assets/app.js?v=68"></script>
+  <script type="module" src="/assets/app.js?v=69"></script>
 </body>
 </html>

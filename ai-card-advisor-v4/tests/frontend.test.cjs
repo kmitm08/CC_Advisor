@@ -280,3 +280,25 @@ test("local backup reads verified text once, suppresses echo, and releases the m
  h.run("spoken[0].onstart();spoken[0].onend()");assert.equal(h.run("synthSpeaking"),false);
  ws.receive({type:"verified_reply",allow_device:true,text:"आपका नाम क्या है?",lang:"hi-IN"});assert.equal(h.run("spoken.length"),1);
 });
+test("pause suspends input, queues replies, resumes the same call and suppresses idle prompts",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});ws.receive({type:"turn_complete"});
+ await h.get("pauseCall").fire("click");assert.equal(h.createdTracks[0].enabled,false);
+ h.run("listenSince=Date.now()-15000;checkSilence();for(let i=0;i<6;i++)micFrame({level:.2,pcm:new ArrayBuffer(1280)})");
+ assert.equal(ws.sent.length,1);assert.equal(h.get("pauseCall").textContent,"Resume");
+ ws.receive({type:"transcript",who:"agent",text:"Hello",finished:true});
+ assert.equal(h.run("messages.length"),0);
+ await h.get("pauseCall").fire("click");assert.equal(h.createdTracks[0].enabled,true);assert.equal(h.run("messages.length"),1);
+ assert.equal(h.createdSockets.length,1);assert.equal(h.get("pauseCall").textContent,"Pause");
+});
+test("spoken goodbye finishes playback then disconnects without asking for a callback",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"transcript",who:"agent",text:"ठीक है, मैं यहीं रुकती हूँ।",finished:true});
+ ws.receive({type:"audio",data:"AAAAAA==",mime:"audio/pcm;rate=24000"});
+ ws.receive({type:"turn_complete",end_call:true,pause_idle:true});
+ assert.equal(h.createdTracks[0].enabled,false);assert.equal(ws.readyState,1);
+ h.run("[...nextAudioSources][0].onended()");await h.ready();
+ assert.equal(ws.readyState,3);assert.equal(h.createdTracks[0].stopped,true);
+ assert.equal(h.run("messages.length"),1);assert.equal(h.get("startBtn").disabled,false);
+});

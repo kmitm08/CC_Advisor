@@ -54,3 +54,25 @@
 .intro p:not(.eyebrow){max-width:72ch;line-height:1.55}
 
 .voice-backup{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;font-size:12px;line-height:1.4;color:#c3d6df;cursor:pointer}.voice-backup input{accent-color:#77cdbd;flex-shrink:0}
+
+#callPanel .transcript-panel{color:var(--ink);margin:12px 0;padding:14px;text-align:left;scroll-margin-top:110px}
+#callPanel .transcript{height:clamp(150px,33dvh,350px);overscroll-behavior:contain;overflow-y:auto}
+#callPanel .message{flex-shrink:0}
+#callPanel .bubble{overflow-wrap:anywhere}
+#callPanel:not(.in-call) .transcript-panel:has(.empty-transcript),#callPanel:not(.in-call) .text-entry,#callPanel:not(.in-call) :is(#pauseCall,#muteBtn,#endBtn,.call-guide),#callPanel.in-call :is(#startBtn,.text-mode,.voice-backup,.glow,.orb,.wave),#callPanel.in-call + .notice{display:none}
+#callPanel.in-call .visualizer{min-height:0;padding:10px 0 0}
+#callPanel.in-call .visualizer h3{font-size:15px}
+#callPanel.in-call .visualizer p{display:none}
+#callPanel.in-call .voice-bottom{margin-top:10px;padding-top:9px}
+#callPanel .controls{flex-wrap:wrap;gap:8px}
+#callPanel .call-dock{background:#10263a;border-radius:12px;padding:8px 4px}
+#callPanel.in-call .call-dock{position:sticky;bottom:0;z-index:2}
+#callPanel.in-call{overflow:clip}
+#callPanel .controls button{font-size:13px;font-weight:650;border-radius:10px;width:auto;height:42px;padding:0 13px}
+#callPanel #endBtn{background:#ac303c;color:#fff;border:0}
+#callPanel #turnActionBtn{background:#ccf3e8;color:#104d46;border:0}
+#callPanel .call-guide{font-size:12px;line-height:1.45;color:#c8d9e3;text-align:center;margin:9px 4px 0}
+#callPanel .voice-bottom select{max-width:58%;min-width:0}
+@media(max-width:610px){#callPanel{padding:14px 10px}#callPanel .controls{gap:5px}#callPanel .controls button{padding:0 8px;font-size:12px}#callPanel .transcript-panel{padding:10px}#callPanel .section-header p{display:none}#callPanel .transcript{height:clamp(135px,30dvh,295px)}}
+
+#callPanel{scroll-margin-top:110px}#callPanel .transcript-panel h2{color:var(--ink)}#callPanel .transcript-panel .text-entry input{color:var(--ink)}

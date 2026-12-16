@@ -24,6 +24,7 @@ class Greeting(unittest.IsolatedAsyncioTestCase):
           e=await ws.receive_json(timeout=2);events.append(e)
           if e['type']=='turn_complete':break
          t=next(e['text'] for e in events if e['type']=='transcript')
+         self.assertIn("Aster Card Advisor",t)
          assert (name in t and 'first name' not in t) if name else 'first name' in t
          assert next(e['profile'] for e in events if e['type']=='state').get('name','')==name
          await ws.send_json({'type':'stop'})

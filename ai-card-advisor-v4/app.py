@@ -15,15 +15,17 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from aiohttp import web, ClientSession, WSMsgType, ClientTimeout
 from engine import CATALOGUE, CARDS, PERSONAS, merge_profile, recommend, search_faq, prepare_lead, redact, calculate_rewards, source_status, normalize_requirements, REQUIREMENT_LABELS, product_summary, product_answer, QUESTION_TOPICS, HANDOFF_REASONS, confirm_lead, SLOTS, eligibility, find_products
-from routing import ConversationPolicy, ROUTES, infer_route, conversational_answer, faq_topic, ordinary_native_safe
+from routing import declines_callback, wants_end, wants_executive, wants_application, GOODBYE, ConversationPolicy, ROUTES, infer_route, conversational_answer, faq_topic, ordinary_native_safe
 from languages import LANGUAGES, LOCALES, detect_language, language_request, reply_language_ok, local_discovery_safe, translation_safe, issuer_keys
-from conversation import OPENING, CALLBACK, next_question, pitch, product_reply, followup_reply, native_matches, enforce_fee, clean_spoken, localized_discovery, enforce_lounge_scope, recover_profile, discovery_prompt, safe_discovery_variant
+from conversation import INTRO, OPENING, CALLBACK, next_question, pitch, product_reply, followup_reply, native_matches, enforce_fee, clean_spoken, localized_discovery, enforce_lounge_scope, recover_profile, discovery_prompt, safe_discovery_variant
 
 ROOT = Path(__file__).parent
 DEFAULT_UPSTREAM = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
 SYSTEM = """You are Mira, a warm multilingual AI credit-card advisor for Aster, an independent interview demo, not a bank or human. The product catalogue is a verified-source snapshot dated SNAPSHOT_DATE covering PRODUCT_COUNT card products/reference records across ISSUER_COUNT issuer/partner groups, not a live feed. Use the on-screen privacy notice as your guide. A voluntary first name and approximate profile information may be recorded for this session; never collect contact or identifying documents. Your job is to help a customer make an informed decision and complete the next step, not just give links or force a sale.
 
-OPENING: Say only: "Hi, I'm Mira. I'm here to help you find a credit card that suits your needs. May I know your first name?" Use the selected language for the greeting. During every subsequent turn respond in the language the customer is currently using, including Hindi, Marathi, Hinglish, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi and Urdu. Change language fluidly without resetting the profile. Preserve exact card names, numeric amounts and essential fee/eligibility conditions when translating. Ask name FIRST; wait for the answer before asking needs. Do not announce the interview or prototype. The on-screen notice explains the service; do not repeat it in routine speech. Never imply an actual bank submission or contact.
+OPENING: Say only: "Hi, I'm Mira from Aster Card Advisor. I'm here to help you find a credit card that suits your needs. May I know your first name?" Use the selected language for the greeting. During every subsequent turn respond in the language the customer is currently using, including Hindi, Marathi, Hinglish, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi and Urdu. Change language fluidly without resetting the profile. Preserve exact card names, numeric amounts and essential fee/eligibility conditions when translating. Ask name FIRST; wait for the answer before asking needs. Do not announce the interview or prototype. The on-screen notice explains the service; do not repeat it in routine speech. Never imply an actual bank submission or contact.
+
+ENDING: If the customer says they need no more help, in any language, stop asking questions immediately. Say a short goodbye in their language and stop. Never collect more details or offer a callback after a clear goodbye. Declining one card, a fee, or one follow-up is not a goodbye. If asked for an executive, ask for a callback time. Only prepare an application for an explicit request or agreement to a specific card. Never announce that a request was booked.
 
 VOICE STYLE (IMPORTANT): Sound like a helpful human sales adviser, not a lecture. Normally use just 1–2 short sentences, around 15–35 words, then stop. Do not read unnecessary background or all features. Speak with a gentle, friendly, feminine voice and a warm conversational cadence. Acknowledge clearly answered questions briefly, use the first name naturally once or twice, and move on. Ask at most ONE question per turn. Give just the answer to the question asked, with a necessary qualification. Never read out long lists, links, disclaimer paragraphs, catalogue statistics or every benefit unless explicitly requested. For a recommendation say the card name, why it fits, and its main fee/condition; offer to explain more. Keep a detailed answer concise even if asked for several figures. Avoid repeated explanations and filler.
 
@@ -442,7 +444,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                 except ValueError:
                     await error("Please enter a first name using letters or leave the field blank.")
                     return ws
-                greeting=discovery_prompt("need",state.profile)
+                greeting=INTRO+discovery_prompt("need",state.profile)
             language=payload.get("language") if payload.get("language") in LANGUAGES else "Auto"
             if language=="Auto":language="English"
             language_override=None
@@ -510,6 +512,12 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                             if before_turn:
                                 for k,v in before_turn.items():setattr(state,k,v)
                             return ""
+                        if wants_end(customer_text):
+                            for k,v in before_turn.items():setattr(state,k,v)
+                            awaiting_slot=False;saved_slot=None
+                            state.policy.route("opt_out")
+                            state.pending=None;state.pending_call=None;state.decline_handoff()
+                            return GOODBYE
                         latest=state.policy.latest or {}
                         intent=latest.get("intent") if route_seen else None
                         if re.search(r"(?i)\b(?:i don['’]?t want (?:your help|any card|a card)|stop (?:selling|calling)|leave me alone)\b",customer_text):
@@ -518,6 +526,13 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                         requested_language=language_request(customer_text)
                         if requested_language and not re.search(r"(?i)recommend|suggest|कार्ड सुझा|card suggestion|fees?|cashback|annual|salary|income|फीस|शुल्क|कैशबैक|कॅशबॅक|my name|मेरा नाम|माझं नाव",customer_text):
                             return "Language switched. We can continue in your preferred language."
+                        if declines_callback(customer_text):
+                            awaiting_slot=False;saved_slot=None;state.decline_handoff()
+                            return "Understood. I won't arrange a callback."
+                        if wants_executive(customer_text) and not state.policy.sales_paused and not state.pending:
+                            state.policy.route("application_callback")
+                            state.offer_handoff("customer_requested")
+                            awaiting_slot=True
                         if awaiting_slot and not state.policy.sales_paused:
                             if re.search(r"(?i)^(?:no|no thanks|cancel|stop|नहीं|नको|नाही|nahi|no callback|don't call)[.!। ]*$",customer_text.strip()):
                                 awaiting_slot=False;saved_slot=None;state.decline_handoff()
@@ -565,6 +580,15 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                             except ValueError:
                                 pass
                         affirmative=bool(re.fullmatch(r"(?i)\s*(?:yes(?: please)?|sure|okay(?: please)?|ok|go ahead|please do|apply|i want to apply|हाँ|हां|जी हाँ|जी|ठीक है|कर दीजिए|हो|होय|ठीक आहे|haan|han|theek hai)[.!। ]*",customer_text))
+                        if wants_application(customer_text) and not state.pending:
+                            state.policy.route("application_callback");intent="application_callback"
+                            cid=(state.recommendation or {}).get("best_id")
+                            if cid and state.profile.get("name") and CARDS[cid]["availability"]=="standard" and not find_products(customer_text):
+                                try:return (await relay_tool("prepare_followup",{"kind":"application","card_id":cid},"apply-"+str(time.monotonic_ns())))["spoken_reply"]
+                                except ValueError:pass
+                            if not cid:
+                                field,question=next_question(state.profile)
+                                if field:return discovery_prompt(field,state.profile) or question
                         if last_visible_offer and affirmative and intent!="application_callback":
                             state.policy.route("application_callback");intent="application_callback"
                         # Treat an explicit request as a valid turn regardless
@@ -758,7 +782,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                     name=call.get("name","")
                                     cid=call.get("id") or f"tool-{time.monotonic_ns()}-{idx}"
                                     args=call.get("args") or {}
-                                    if manual and not turn_active:
+                                    if manual and (not turn_active or wants_end(customer_text)):
                                         responses.append({"id":cid,"name":name,"response":{"result":{"status":"error","message":"Wait for the customer's next turn."}}})
                                         continue
                                     if cid in state.completed:
@@ -838,7 +862,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         expected=localized_discovery(expected,active_lang)[0]
                                         early_prompt=native_matches(expected,agent_text) and reply_language_ok(agent_text,active_lang)
                                 safe_chat=customer_text.strip() and not opening and not mic_activity and not awaiting_slot and not state.pending and is_casual and ordinary_native_safe(agent_text) and reply_language_ok(agent_text,active_lang) and not re.search(r"(?i)repeat|didn.t catch|say that again|माफ.{0,20}फिर से",agent_text)
-                                if not early_played and audio_buffer and not audio_overflow and (early_prompt or safe_chat):
+                                if not (wants_end(customer_text) or declines_callback(customer_text) or wants_executive(customer_text) or wants_application(customer_text)) and not early_played and audio_buffer and not audio_overflow and (early_prompt or safe_chat):
                                     early_played=True;early_text=agent_text.strip();first_audio_at=time.monotonic()
                                     await send({"type":"transcript","who":"agent","text":early_text,"finished":True})
                                     for chunk in audio_buffer:await send(chunk)
@@ -886,6 +910,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                             elif not customer_text.strip() or "type your answer below" in reply:reply=recovery.REPEAT
                                             elif CALLBACK not in reply:reply=recovery.CLARIFY if not expected_field else recovery.REPEAT
                                         elif not language_request(customer_text):misses=0
+                                    ending=bool(not opening and wants_end(customer_text))
                                     canonical_reply=reply
                                     output_lang=LOCALES.get(turn_language,"en-IN")
                                     if reply is not None:reply,output_lang=localized_discovery(reply,turn_language)
@@ -932,6 +957,8 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         is_translated=bool(is_local and not is_question and translation_safe(canonical_reply,observed,turn_language,answered_card))
                                         approved_native=bool(audio_buffer and not audio_overflow and ((native_matches(reply,observed) and reply_language_ok(observed,turn_language)) or friendly_question or natural_role or is_translated))
                                         keypair=(turn_language,reply)
+                                        if ending or opening or canonical_reply in recovery.PROMPTS or declines_callback(customer_text):
+                                            approved_native=bool(audio_buffer and not audio_overflow and native_matches(reply,observed))
                                         if approved_native:
                                             chunks,spoken=audio_buffer,observed
                                             if native_matches(reply,observed) and len(cache)<8 and audio_size<=700000:
@@ -976,7 +1003,10 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         await send({"type":"verified_reply","text":localized_discovery("I'm here. What would you like to know?",turn_language)[0],"reason":"no_response","lang":"en-IN","allow_device":device_capable,"text_only":True});mode="verified_text"
                                     await send({"type":"turn_timing","diagnostic":diagnostic,"timeout":event=="timeout","language":turn_language,"mode":mode,"provider_ms":round((provider_done-end_of_input)*1000) if end_of_input else None,"render_ms":render_elapsed,"first_audio_ms":round((first_audio_at-end_of_input)*1000) if first_audio_at and end_of_input else None})
                                     turn_active=False
-                                    await send({"type":"turn_complete","pause_idle":bool(awaiting_slot or state.pending or state.policy.sales_paused or state.leads or (state.handoff or {}).get("status")=="declined")})
+                                    await send({"type":"turn_complete","end_call":ending,"pause_idle":bool(ending or awaiting_slot or state.pending or state.policy.sales_paused or state.leads or (state.handoff or {}).get("status")=="declined")})
+                                    if ending:
+                                        # Only accept the client stop after final playback.
+                                        ready=False
                                 continue
                             if content.get("interrupted"):
                                 await send({"type":"interrupted"})

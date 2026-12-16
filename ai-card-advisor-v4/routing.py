@@ -83,6 +83,9 @@ def conversational_answer(text):
 def infer_route(text,profile=None,last_offer=None):
     t=" ".join(text.casefold().replace("’","'").split())
     if not t:return None
+    if wants_end(t):return "opt_out"
+    if declines_callback(t):return "general_chat"
+    if wants_executive(t) or wants_application(t):return "application_callback"
     if conversational_answer(t):return "general_chat"
     if re.search(r"कार्ड.{0,15}(?:खो गया|चोरी)|धोखाधड़ी|फ्रॉड|अनधिकृत लेनदेन|कार्ड हरवलं|फसवणूक",t):return "account_safety"
     if re.search(r"(?:कार्ड|मदद).{0,18}(?:नहीं चाहिए|नको)|रहने दो|छोड़ दीजिए|सोडून द्या",t):return "opt_out"
@@ -125,3 +128,33 @@ def faq_topic(text):
 def ordinary_native_safe(text):
     # Only general dialogue; never allow a missing tool call to authorize a pitch.
     return bool(text.strip() and not has_financial_claim(text) and not re.search(r"(?i)\b(?:cashback|lounge access|annual fee|joining fee|reward points|forex|hdfc|icici|idfc|sbi|axis|amex|american express|citi|niyo|rbl|hsbc|kotak|indusind|au bank|ixigo|credit limit|guaranteed|rupees|apply now|i recommend|i suggest|i.d recommend|i.d suggest|lifetime.free|no annual fee|interest rate)\b|[%₹]",text))
+
+# A closing command is stronger than a sales objection or a pending offer.
+GOODBYE="Understood. I'll stop here. Have a good day."
+def wants_end(text):
+    t=" ".join(text.casefold().replace("’","'").replace("़","").split()).strip(" .!?,।")
+    if not t:return False
+    if re.search(r"don't (?:end|stop|hang up)|do not (?:end|stop|hang up)|मत (?:काट|बंद|कर)|बंद मत|करू नका|बंद नको|mat (?:karo|kato|karna)",t):return False
+    if re.search(r"\b(?:hang up|end (?:the |this |our )?(?:call|chat|conversation)|stop calling|leave me alone|goodbye|bye bye)\b|(?:कॉल|फोन|बातचीत|चैट).{0,10}(?:बंद|खत्म|काट|समाप्त|संपवा)|(?:call|phone|chat) (?:band|khatam|end|cut) kar",t):return True
+    if re.search(r"मदद नहीं मिल|सहायता नहीं मिल|मदत मिळत नाही|madad nahi mil|help (?:with|on|for) |मदद नहीं (?:कर|की)|no help (?:so far|at all)",t):return False
+    if re.fullmatch(r"(?:ok(?:ay)?[, ]+|please |जी )?(?:bye|stop|i'm done|i am done|that's (?:it|all)|no more help|nothing else|no thanks|no thank you|नहीं बस|नहीं बस इतना ही|बस|बस इतना ही|हो गया|बस हो गया|रहने दो|नहीं धन्यवाद|इतकंच|बस झाले|एवढंच|bas|bas itna hi|ho gaya)(?:[ ,.!।]+(?:thanks|thank you|धन्यवाद|शुक्रिया|mira|मीरा|please))*",t):return True
+    return bool(re.search(
+        r"(?:मदद|सहायता|हेल्प|सहयोग|जानकारी|हेल्प की|मदत|मदती|साहाय्य|माहिती|help|madad|madat|sahayata)(?: की| कि| का| ची|ची|की| ki| chi)?\s*(?:जरूरत|जरुरत|आवश्यकता|आवश्‍यकता|गरज|zarurat|jarurat|zaroorat|jaroorat|garaj)?\s*(?:अब |और |भी |बिल्कुल |बिलकुल )?(?:नहीं|नही|नइ|नको|नाही|नकोय|nahi|nahin|nhi|nako|nako aahe)"
+        r"|(?:मुझे|मुझको|हमें|मला).{0,15}(?:और कुछ|कुछ और|कुछ भी|और कोई चीज|आणखी काही|अजून काही)\s*(?:नहीं|नही|नको|नाही)"
+        r"|(?:मुझे|मुझको|हमें|मला).{0,10}(?:नहीं चाहिए|नही चाहिए|नको).{0,12}(?:मदद|सहायता|हेल्प|मदत)"
+        r"|(?:aur kuch|kuch aur|kuch bhi|ajun kahi) (?:nahi|nahin|nhi|nako)"
+        r"|(?:बस इतना ही|नहीं बस धन्यवाद|बस हो गया|इतना ही काफी है|एवढंच पुरे|नको धन्यवाद|और कोई सवाल नहीं|कोई और सवाल नहीं|मेरा काम हो गया|माझं काम झालं|बात नहीं करनी|बात नही करनी|बस कीजिए|बस करो|बस करिए)"
+        r"|\b(?:i (?:don't|do not|dont) (?:need|want|require) (?:any |your |more |further |any more |any further )*(?:help|assistance|anything else)|no (?:more |further )?(?:help|assistance)(?: needed|required)?|that's all (?:i need|for now)|nothing else (?:thanks|needed)|we're done|no more questions)\b",t))
+
+def wants_executive(text):
+    t=text.casefold().replace("’","'")
+    if re.search(r"\b(?:no|don't|do not|don't need|don't want|cancel|avoid)\b.{0,20}(?:call|agent|executive|specialist)|(?:कॉल|फोन|कॉलबैक).{0,12}(?:मत|नहीं|नको)|(?:nahi|nhi|mat) kar",t):return False
+    return bool(re.search(r"\b(?:call me(?: back)?|call back please|callback please|(?:speak|talk|connect|transfer|arrange|request|schedule|book|want|need|prefer|ask).{0,36}(?:human|executive|specialist|agent|callback|call back|representative))\b|(?:कॉलबैक|कॉल बैक|कॉल करव|कॉल करिए|कॉल करा|फोन करा|कॉल कीजिए|प्रतिनिधि से|प्रतिनिधीशी|एग्जीक्यूटिव से|इंसान से|विशेषज्ञ से)|(?:agent|executive|human).{0,14}(?:baat|बात|बोल)|(?:call|callback) kar",t))
+def wants_application(text):
+    t=text.casefold().replace("’","'")
+    if re.search(r"\b(?:can i|how|what|should|don't|do not|not|cancel|nahi|mat)\b|कैसे|क्या|नहीं|नको|कसा|कसे|\?",t):return False
+    return bool(re.search(r"\b(?:apply now|apply for (?:it|this|the card)|i (?:want|would like) to apply|i'd like to apply|start (?:my |the |an )?application|apply kar(?:na|o| do))\b|अप्लाई कर|आवेदन (?:कर|शुरू)|अर्ज (?:कर|सुरू)",t))
+
+
+def declines_callback(text):
+    return bool(re.search(r"(?i)(?:no |do not |don't |don't want (?:a )?|do not need (?:a )?|cancel (?:the )?)(?:callback|call back|call me|calls?)\b|(?:कॉल|फोन|कॉलबैक|call back|callback|call).{0,12}(?:नहीं चाहिए|नको|मत कर|nahi chahiye|mat kar)",text.replace("’","'")))

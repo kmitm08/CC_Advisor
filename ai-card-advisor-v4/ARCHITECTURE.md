@@ -1,4 +1,4 @@
-# Aster Card Advisor — architecture (V6.8)
+# Aster Card Advisor — architecture (V6.9)
 
 ```mermaid
 flowchart TD
@@ -39,3 +39,7 @@ The browser starts a speech turn after three qualifying frames or a tap. It hold
 A completed greeting or profile prompt can begin playing once its transcript matches the current verified question. Card pitches and financial answers retain the final verification step. Recommendation and FAQ tool responses sent to Gemini omit duplicate rows when an approved script exists. Full catalogue data remains on the server and in the UI. Up to eight short verified replies are cached in memory per session, keyed by language and script. When the provider is slow, the second speech request has a shorter budget of 1.25 to 4.5 seconds. This does not bound total latency. No additional service credentials are needed.
 
 Evaluator events distinguish primary failures, renderer error codes, script mismatches, missing audio, device speech and timeouts. Browser first audio measures packet arrival. Device audio start measures the browser speech start event. Neither is a measurement of audible speaker output.
+
+## Call decisions
+
+Before interpreting a profile answer or a callback slot, the relay checks the customer transcript for an explicit end request. It restores the pre-turn state, drops pending requests and sends one final reply plus an end_call signal. The client shuts off microphone capture, lets the farewell finish and disconnects. Confirmed session records remain in the summary. A fee objection or a declined callback alone does not end a call. Explicit human requests and two consecutive misses lead to time selection. Application preparation requires a specific available match, while recording either request needs on-screen confirmation. These actions are confined to the demo.

@@ -10,7 +10,7 @@ import unicodedata
 from engine import CARDS, recommend, merge_profile, clean_name
 from languages import LOCALES, local_discovery_safe, role_reply, normalize_digits, translation_safe
 
-OPENING = "Hi, I'm Mira. I'm here to help you find a credit card that suits your needs. May I know your first name?"
+OPENING = "Hi, I'm Mira from Aster Card Advisor. I'm here to help you find a credit card that suits your needs. May I know your first name?"
 CALLBACK = "Would you like me to arrange a callback with a card specialist?"
 QUESTIONS = {
     "name": "May I know your first name?",
@@ -275,9 +275,9 @@ def enforce_lounge_scope(profile,text):
 # product figures stay in their canonical English wording if native translation
 # would evade the exact-output check.
 LOCAL_DISCOVERY={
- "Hindi":("hi-IN",["नमस्ते, मैं मीरा हूँ। आपके लिए सही क्रेडिट कार्ड ढूँढने में मदद करूँगी। आपका नाम क्या है?","आपका नाम क्या है?","आपके लिए क्या ज़रूरी है — कैशबैक, यात्रा के फायदे या कम फीस?","आप नौकरी करते हैं, अपना व्यवसाय करते हैं, छात्र हैं या सेवानिवृत्त हैं?","टैक्स के बाद आपकी लगभग मासिक आय कितनी है?","आपकी उम्र कितनी है?"]),
- "Hinglish":("en-IN",["Hi, main Mira hoon. Aapke liye sahi credit card dhoondhne mein madad karungi. Aapka first name kya hai?","Aapka first name kya hai?","Aapko cashback, travel rewards, low fees ya kuch aur chahiye?","Aap salaried hain, self-employed, student ya retired?","Tax ke baad aapki approximate monthly income kitni hai?","Aapki age kitni hai?"]),
- "Marathi":("mr-IN",["नमस्कार, मी मीरा. तुमच्यासाठी योग्य क्रेडिट कार्ड शोधण्यात मी मदत करेन. तुमचं नाव काय आहे?","तुमचं नाव काय आहे?","तुम्हाला कॅशबॅक, प्रवासाचे फायदे की कमी शुल्क हवं आहे?","तुम्ही नोकरी करता, व्यवसाय करता, विद्यार्थी आहात की निवृत्त आहात?","कर वजा केल्यानंतर तुमचं अंदाजे मासिक उत्पन्न किती आहे?","तुमचं वय किती आहे?"]),
+ "Hindi":("hi-IN",["नमस्ते, मैं Aster Card Advisor से मीरा हूँ। आपके लिए सही क्रेडिट कार्ड ढूँढने में मदद करूँगी। आपका नाम क्या है?","आपका नाम क्या है?","आपके लिए क्या ज़रूरी है — कैशबैक, यात्रा के फायदे या कम फीस?","आप नौकरी करते हैं, अपना व्यवसाय करते हैं, छात्र हैं या सेवानिवृत्त हैं?","टैक्स के बाद आपकी लगभग मासिक आय कितनी है?","आपकी उम्र कितनी है?"]),
+ "Hinglish":("en-IN",["Hi, main Aster Card Advisor se Mira hoon. Aapke liye sahi credit card dhoondhne mein madad karungi. Aapka first name kya hai?","Aapka first name kya hai?","Aapko cashback, travel rewards, low fees ya kuch aur chahiye?","Aap salaried hain, self-employed, student ya retired?","Tax ke baad aapki approximate monthly income kitni hai?","Aapki age kitni hai?"]),
+ "Marathi":("mr-IN",["नमस्कार, मी Aster Card Advisor मधून मीरा बोलतेय. तुमच्यासाठी योग्य क्रेडिट कार्ड शोधण्यात मी मदत करेन. तुमचं नाव काय आहे?","तुमचं नाव काय आहे?","तुम्हाला कॅशबॅक, प्रवासाचे फायदे की कमी शुल्क हवं आहे?","तुम्ही नोकरी करता, व्यवसाय करता, विद्यार्थी आहात की निवृत्त आहात?","कर वजा केल्यानंतर तुमचं अंदाजे मासिक उत्पन्न किती आहे?","तुमचं वय किती आहे?"]),
  "Tamil":("ta-IN",["வணக்கம், நான் மீரா. உங்களுக்கு ஏற்ற கிரெடிட் கார்டைக் கண்டறிய உதவுகிறேன். உங்கள் பெயர் என்ன?","உங்கள் பெயர் என்ன?","கேஷ்பேக், பயண வெகுமதிகள் அல்லது குறைந்த கட்டணம் எது முக்கியம்?","நீங்கள் சம்பள ஊழியரா, சுயதொழில் செய்பவரா, மாணவரா அல்லது ஓய்வுபெற்றவரா?","வரிக்குப் பிறகு உங்கள் தோராயமான மாத வருமானம் என்ன?","உங்கள் வயது என்ன?"]),
  "Telugu":("te-IN",["నమస్కారం, నేను మీరా. మీకు సరైన క్రెడిట్ కార్డ్ ఎంచుకోవడంలో సహాయం చేస్తాను. మీ పేరు ఏమిటి?","మీ పేరు ఏమిటి?","క్యాష్‌బ్యాక్, ప్రయాణ రివార్డులు లేదా తక్కువ ఫీజులు — మీకు ఏది ముఖ్యం?","మీరు ఉద్యోగం చేస్తున్నారా, స్వయం ఉపాధిలో ఉన్నారా, విద్యార్థా లేదా పదవీ విరమణ చేశారా?","పన్ను తర్వాత మీ నెలవారీ ఆదాయం సుమారుగా ఎంత?","మీ వయసు ఎంత?"]),
  "Bengali":("bn-IN",["নমস্কার, আমি মীরা। আপনার উপযুক্ত ক্রেডিট কার্ড খুঁজতে সাহায্য করব। আপনার নাম কী?","আপনার নাম কী?","ক্যাশব্যাক, ভ্রমণ রিওয়ার্ড না কম ফি — আপনার কাছে কোনটি গুরুত্বপূর্ণ?","আপনি চাকরি করেন, স্বনিযুক্ত, শিক্ষার্থী নাকি অবসরপ্রাপ্ত?","কর বাদ দিয়ে আপনার আনুমানিক মাসিক আয় কত?","আপনার বয়স কত?"]),
@@ -348,7 +348,12 @@ def frequent_local_pitch(text,language):
             if translation_safe(canonical,localized,language):return localized
     return None
 
+INTRO="Hi, I'm Mira from Aster Card Advisor. "
 def localized_discovery(text,language):
+    if text.startswith(INTRO+"Lovely to meet you,"):
+        prefix={"Hindi":"नमस्ते, मैं Aster Card Advisor से मीरा हूँ। ","Marathi":"नमस्कार, मी Aster Card Advisor मधून मीरा बोलतेय. ","Hinglish":"Hi, main Aster Card Advisor se Mira hoon. "}.get(language,INTRO)
+        rest,locale=localized_discovery(text[len(INTRO):],language)
+        return prefix+rest,locale
     if text.endswith(recovery.PAIR) and language in LOCAL_DISCOVERY:text=recovery.PAIR
     if text in recovery.PROMPTS:return recovery.local(text,language),LOCALES.get(language,"en-IN")
     phrases=[OPENING,*QUESTIONS.values()]
