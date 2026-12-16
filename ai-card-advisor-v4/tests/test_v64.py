@@ -41,7 +41,7 @@ class HostedTravelReplay(unittest.IsolatedAsyncioTestCase):
             "I am self-employed. I'm a travel blogger.",
             "Around 1.4 lakh rupees a month.",
             "I am in my early 30s.",
-            "", # phantom mic turn: must not talk
+            "", # no transcript triggers one clarification
             "Can you recommend me a suitable card for my requirements?",
             "Can you recommend me a suitable card for my requirements?",
             "Hi, Mira. What is your job?",
@@ -91,7 +91,7 @@ class HostedTravelReplay(unittest.IsolatedAsyncioTestCase):
                     spoken=[e["text"] for e in entries if e["type"]=="transcript" and e.get("who")=="agent" or e["type"]=="verified_reply"]
                     audio=[e["data"] for e in entries if e["type"]=="audio"]
                     self.assertNotIn(wrong,audio)
-                    if noise:self.assertEqual(spoken,[]);self.assertEqual(audio,[])
+                    if noise:self.assertEqual(len(spoken),1);self.assertIn("repeat",spoken[0]);self.assertTrue(audio)
                     else:
                         self.assertEqual(len(spoken),1);self.assertTrue(audio)
                         self.assertNotRegex(spoken[0],r"(?i)could you repeat|didn.t quite catch")

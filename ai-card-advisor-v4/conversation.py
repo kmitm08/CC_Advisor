@@ -1,3 +1,4 @@
+import recovery
 """Deterministic business replies and profile progression for the voice relay.
 
 Gemini interprets conversation and calls tools. Business speech is accepted only
@@ -29,7 +30,7 @@ def next_question(profile):
             if profile.get("preference") or profile.get("spend") or req.get("must_have") or req.get("product_id") or req.get("issuer") or "max_annual_fee" in req: continue
         elif field=="age" and profile.get("age_range"): continue
         elif profile.get(field) is not None: continue
-        return field, QUESTIONS[field]
+        return field, discovery_prompt(field,profile) if field=="employment" else QUESTIONS[field]
     if profile.get("lounge_scope_pending"): return "lounge_scope","Do you need unlimited lounge access in India, internationally, or both?"
     if profile.get("preference")=="travel" and not profile.get("travel_focus") and not profile.get("requirements",{}).get("must_have"):
         return "travel_focus",QUESTIONS["travel_focus"]
@@ -59,13 +60,20 @@ def recover_profile(field,text):
         hits=[]
         for category,pattern in options:
             if re.search(pattern,t) and not re.search(r"\b(?:not|never) (?:a |an )?(?:salaried|self[ -]?employed|student|retired)\b",t): hits.append(category)
-        return {"employment":hits[0]} if len(hits)==1 else {}
+        result={"employment":hits[0]} if len(hits)==1 else {}
+        if not re.search(r"lakh|salary of|earning|experience|हजार|लाख|अनुभव|thousand|years of|years in|years as|for \d|\d+k\b",t):
+            age=recover_profile("age",text)
+            if age.get("age",18)>=18 and (result or re.search(r"age|years old|उम्र|वय|^\d{2}$",t)):result.update(age)
+        return result
     if field=="name":
         # Preserve Indian script names, including combining marks.
         local=re.fullmatch(r"(?:मेरा नाम|माझं नाव|माझे नाव|माझं नांव|माझे नांव|mera naam|majha naav|मुझे|என் பெயர்|నా పేరు|আমার নাম|મારું નામ|ನನ್ನ ಹೆಸರು|എന്റെ പേര്|ਮੇਰਾ ਨਾਮ|میرا نام)\s+(.{1,40}?)(?:\s+(?:है|आहे|hai|ahe|aahe))?[.!। ]*",text,re.I)
         if local:
             name=re.sub(r"\s+(?:है|आहे|hai|ahe|aahe)$","",local.group(1).strip(),flags=re.I)
             try:return {"name":clean_name(name)}
+            except ValueError:return {}
+        if re.fullmatch(r"[अ-ह][ऀ-ॿ]{1,25}[।.!]?",text) and text.strip("।.!") not in ("हाँ","नहीं","नमस्ते","हैलो","हिंदी","मराठी","हो","नाही"):
+            try:return {"name":clean_name(text.strip("।.!"))}
             except ValueError:return {}
         # A first name is only inferred from a brief direct self-introduction.
         match=re.fullmatch(r"(?:my name is |i am |i'm |it's |it is |this is |call me )?([\wÀ-ž'-]+)[.! ]*",text,flags=re.I)
@@ -122,6 +130,8 @@ def recover_profile(field,text):
 def discovery_prompt(field,profile):
     if field=="need" and profile.get("name"):
         return "Lovely to meet you, "+profile["name"]+"! What matters most to you — cashback, travel rewards, low fees, or something else?"
+    if field=="employment" and not (profile.get("age") or profile.get("age_range") or "age" in profile.get("declined_fields",[])):
+        return ("I’ll focus on groceries. " if "groceries" in profile.get("focus",[]) else "")+recovery.PAIR
     if field=="employment" and profile.get("focus"):
         labels={"groceries":"groceries","dining":"food and dining","online":"online shopping","travel":"travel","utility":"utilities"}
         focus=[labels.get(k,k) for k in profile["focus"]]
@@ -187,7 +197,7 @@ def product_reply(result):
 def followup_reply(pending):
     if pending["kind"]=="application":
         return "I've prepared your application details. Please verify them on screen. Nothing will be sent to a bank."
-    return "I've prepared the callback details. Please review them on screen. No executive will actually be contacted."
+    return recovery.REVIEW
 
 def safe_discovery_variant(field,observed):
     if field not in ("name","need","employment","income","age","travel_focus","lounge_scope") or not observed.strip():return False
@@ -339,6 +349,8 @@ def frequent_local_pitch(text,language):
     return None
 
 def localized_discovery(text,language):
+    if text.endswith(recovery.PAIR) and language in LOCAL_DISCOVERY:text=recovery.PAIR
+    if text in recovery.PROMPTS:return recovery.local(text,language),LOCALES.get(language,"en-IN")
     phrases=[OPENING,*QUESTIONS.values()]
     if language in LOCAL_DISCOVERY and text.startswith("I think "):
         localized=frequent_local_pitch(text,language)

@@ -12,13 +12,14 @@ from engine import CARDS,find_products
 LANGUAGES=("Auto","English","Hindi","Hinglish","Marathi","Tamil","Telugu","Bengali","Gujarati","Kannada","Malayalam","Punjabi","Urdu")
 SCRIPTS={"Tamil":(0x0B80,0x0BFF),"Telugu":(0x0C00,0x0C7F),"Bengali":(0x0980,0x09FF),"Gujarati":(0x0A80,0x0AFF),"Kannada":(0x0C80,0x0CFF),"Malayalam":(0x0D00,0x0D7F),"Punjabi":(0x0A00,0x0A7F),"Urdu":(0x0600,0x06FF)}
 LOCALES={"English":"en-IN","Hinglish":"hi-IN","Hindi":"hi-IN","Marathi":"mr-IN","Tamil":"ta-IN","Telugu":"te-IN","Bengali":"bn-IN","Gujarati":"gu-IN","Kannada":"kn-IN","Malayalam":"ml-IN","Punjabi":"pa-IN","Urdu":"ur-IN"}
-DEV_HI=r"मेरा|मेरी|मुझे|आपका|आपकी|आपको|चाहिए|बताइए|बताओ|कितना|कितनी|क्या|करता|करती|करूं|हिंदी|हिन्दी"
-DEV_MR=r"माझं|माझे|माझी|माझा|मला|तुम्हाला|तुमचं|तुमची|तुमचे|आहे|आहेत|सांगा|किती|काय|करतो|करते|मराठी"
+DEV_HI=r"मेरा|मेरी|मुझे|आपका|आपकी|आपको|चाहिए|बताइए|बताओ|कितना|कितनी|क्या|करता|करती|नौकरी|करूं|हिंदी|हिन्दी"
+DEV_MR=r"माझं|माझे|माझी|माझा|मला|तुम्हाला|तुमचं|तुमची|तुमचे|आहे|आहेत|सांगा|किती|काय|करतो|नोकरी|तुम्ही|मराठी"
 HING=r"\b(?:mera|meri|mujhe|aap|aapko|aapka|chahiye|bataye|batao|kitna|kitni|kya|hain|hoon|karna|nahi|naam|hai|hindi|accha|theek)\b"
 ROMAN_MR=r"\b(?:majha|majhi|mazha|mala|tumhala|tumcha|ahe|aahe|sanga|kiti|marathi)\b"
 def language_request(text):
     t=text.casefold()
     for lang,words in {"Hindi":r"hindi|हिंदी|हिन्दी","Marathi":r"marathi|मराठी","English":r"english|अंग्रेजी|अंग्रेज़ी|इंग्रजी","Hinglish":r"hinglish","Tamil":r"tamil|தமிழ்","Telugu":r"telugu|తెలుగు","Bengali":r"bengali|বাংলা","Gujarati":r"gujarati|ગુજરાતી","Kannada":r"kannada|ಕನ್ನಡ","Malayalam":r"malayalam|മലയാളം","Punjabi":r"punjabi|ਪੰਜਾਬੀ","Urdu":r"urdu|اردو"}.items():
+        if re.fullmatch(r"(?:"+words+r")(?: please)?[.!। ]*",t.strip()):return lang
         if re.search(words,t) and re.search(r"(?i)speak|talk|switch|respond|answer|continue|बोल|बात|बताइ|भाषा|भाषेत|मध्ये|सांगा|में|mein|me baat|bolo",t):return lang
     return None
 
@@ -62,7 +63,7 @@ def has_financial_claim(t):
 QUESTION_CUES={
 "name":r"नाम|नाव|naam|பெயர்|పేరు|নাম|નામ|ಹೆಸರು|പേര്|ਨਾਮ|نام",
 "need":r"ज़रूरी|जरूरी|चाहिए|फायदे|प्राथमिकता|काय|हवं|chahiye|important|முக்கிய|ముఖ్య|গুরুত্ব|મહત્વ|ಮುಖ್ಯ|പ്രധാനം|ਜ਼ਰੂਰੀ|اہم",
-"employment":r"नौकरी|नोकरी|व्यवसाय|रोजगार|salaried|self.employed|job|ஊழிய|தொழில்|ఉద్యోగ|চাকরি|નોકરી|ಉದ್ಯೋಗ|ജോലി|ਨੌਕਰੀ|ملازمت",
+"employment":r"काम|kaam|नौकरी|नोकरी|व्यवसाय|रोजगार|salaried|self.employed|job|ஊழிய|தொழில்|ఉద్యోగ|চাকরি|નોકરી|ಉದ್ಯೋಗ|ജോലി|ਨੌਕਰੀ|ملازمت",
 "income":r"आय|उत्पन्न|कमाई|सैलरी|salary|income|வருமான|ఆదాయం|আয়|આવક|ಆದಾಯ|വരുമാനം|ਆਮਦਨ|آمدن",
 "age":r"उम्र|वय|उम्र|age|வயது|వయసు|বয়স|ઉંમર|ವಯಸ್ಸು|പ്രായം|ਉਮਰ|عمر",
 "travel_focus":r"माइल्स|लाउंज|होटल|प्रवास|यात्रा|miles|lounge|hotel|travel|பயண|ప్రయాణ|ভ্রমণ|મુસાફરી|ಪ್ರಯಾಣ|യാത്ര|ਯਾਤਰਾ|سفر",

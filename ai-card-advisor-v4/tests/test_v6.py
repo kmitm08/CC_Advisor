@@ -64,7 +64,7 @@ class V6Integration(unittest.IsolatedAsyncioTestCase):
             return ws
         mock=web.Application();mock.router.add_get("/live",fake)
         async with TestServer(mock) as provider:
-            async with TestClient(TestServer(create_app(api_key="fake",upstream_url=str(provider.make_url("/live"))))) as client:
+            async with TestClient(TestServer(create_app(api_key="fake",upstream_url=str(provider.make_url("/live")),allow_legacy_protocol=True))) as client:
                 ws=await client.ws_connect("/ws");await ws.send_json({"type":"start","demo_consent":True})
                 for _ in range(12):
                     e=await ws.receive_json(timeout=3)
