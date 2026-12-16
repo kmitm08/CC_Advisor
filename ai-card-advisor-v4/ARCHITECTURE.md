@@ -1,4 +1,4 @@
-# Aster Card Advisor — architecture (V6.7)
+# Aster Card Advisor — architecture (V6.8)
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,9 @@ flowchart TD
     F --> H
     D --> I[Grounded response and native audio validation]
     C --> I
-    I -->|Mismatch only| J[Isolated Gemini speech-only render, same voice]
+    I -->|Approved local voice available| L[Local device speech]
+    L --> A
+    I -->|Other mismatches| J[Isolated Gemini speech-only render, same voice]
     I -->|Validated audio / text| A
     J -->|Validated audio or verified text| A
     G -->|Explicit on-screen confirmation| K[Session-only recorded request]
@@ -20,14 +22,20 @@ flowchart TD
 
 ## Design
 - Gemini Live is the speech understanding and generation provider. The main conversation is not contaminated by internal speech rendering instructions. Native conversational speech is allowed for safe ordinary chat and validated variations of discovery questions. Product facts must agree with the authoritative script before audio is released. Localized speech can pass when product identity, numeric amounts, percentages and important qualifiers are preserved; the checks are not a proof of full semantic equivalence. Native audio is reused when it passes validation.
-- The browser sends mono microphone PCM, uses local 1-second quiet endpoint detection and prevents microphone/playback overlap. Explicit Interrupt Mira stops playback. The same pinned Gemini voice (Aoede by default) is requested for both conversational and isolated rendering sessions. No browser speech synthesis is used; if a verified native voice cannot be produced, verified text is displayed.
+- The browser sends mono microphone PCM, uses local 1-second quiet endpoint detection and prevents microphone/playback overlap. Explicit Interrupt Mira stops playback. The same pinned Gemini voice (Aoede by default) is requested for both conversational and isolated rendering sessions. When native speech fails verification, the optional backup reads verified text with a recognised on-device female voice. It is enabled by default and may sound different. If no compatible local voice is available, Mira attempts a separate Gemini speech pass. Text remains visible if both routes fail.
 - The relay uses a deterministic conversation profile with known/declined fields, approximate age interval, travel focus and spending preferences. Explicit answers and recognizable requests can be recovered from the input transcript even if the model omits a route/profile tool; independent known-card and FAQ recovery prevents repeated apologies. Missing input triggers a repeat prompt, followed by a callback question after two misses.
 - Recommendations require verified hard requirements, product availability and known published eligibility constraints. Broad travel needs are clarified before a pitch. A qualitative ranking uses confirmed lifestyle and benefit priorities without inventing spend. Dated structured facts and source links are visible. No live issuer underwriting, no individualized eligibility guarantee.
 - Unresolved card questions and objections produce a callback offer. The customer may decline; application/callback requests are reviewed and explicitly confirmed. A first name and approximate profile are optional; no phone, PAN, Aadhaar, OTP or actual documents are required. Requests are recorded in the demo session, not sent to an actual bank or executive.
 
 ## Tradeoffs
-This replaces rigid dependence on a single route tool, not the catalogue or grounding. A separate rendering connection is only used when exact verified speech is not available from the conversational model; it may add latency and consume provider quota. Unsupported or failed render produces text rather than a different voice. Language is detected on every turn or explicitly selected without resetting the profile. English, Hindi, Hinglish, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi and Urdu are selectable, subject to real provider support and transcription accuracy. Common Hindi, Hinglish and Marathi pitches have deterministic local templates. Other translations use the provider and guard; if they cannot be verified, the canonical text is a safe fallback. The Evaluator records milliseconds from end of input to provider completion, render duration and first audio. Microphone capture resumes immediately after playback. Tap to speak bypasses the volume threshold. The catalogue is a dated snapshot; free provider quota/cold starts and noisy microphones remain practical limits. Native voice and actual hosted response time require real-browser acceptance testing.
+This replaces rigid dependence on a single route tool, not the catalogue or grounding. A separate rendering connection is only used when exact verified speech is not available from the conversational model; it may add latency and consume provider quota. The transcript stays available even when speech fails. Language is detected on every turn or explicitly selected without resetting the profile. English, Hindi, Hinglish, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi and Urdu are selectable, subject to real provider support and transcription accuracy. Common Hindi, Hinglish and Marathi pitches have deterministic local templates. Other translations use the provider and guard; if they cannot be verified, the canonical text is a safe fallback. The Evaluator records milliseconds from end of input to provider completion, render duration and first audio. Microphone capture resumes immediately after playback. Tap to speak bypasses the volume threshold. The catalogue is a dated snapshot; free provider quota/cold starts and noisy microphones remain practical limits. Native voice and actual hosted response time require real-browser acceptance testing.
 
 ## Voice turn recovery
 
 The browser starts a speech turn after three qualifying frames or a tap. It holds a short pre-roll and ends after a second of quiet. A ten-second listening timer sends an idle event when the microphone is active and the customer is neither speaking nor typing. The relay allows 450 ms for late input when a turn ends without a transcript. A seven-second provider deadline recovers the available transcript on stalled turns. Verified repeated prompts can reuse session audio. A separate speech pass can add up to 4.5 seconds before a text fallback. Timing events report server and browser delays separately. After two consecutive misses the callback question pauses idle reminders. A slot and name are collected for review. No external call is placed.
+
+## Timing and audio delivery
+
+A completed greeting or profile prompt can begin playing once its transcript matches the current verified question. Card pitches and financial answers retain the final verification step. Recommendation and FAQ tool responses sent to Gemini omit duplicate rows when an approved script exists. Full catalogue data remains on the server and in the UI. Up to eight short verified replies are cached in memory per session, keyed by language and script. When the provider is slow, the second speech request has a shorter budget of 1.25 to 4.5 seconds. This does not bound total latency. No additional service credentials are needed.
+
+Evaluator events distinguish primary failures, renderer error codes, script mismatches, missing audio, device speech and timeouts. Browser first audio measures packet arrival. Device audio start measures the browser speech start event. Neither is a measurement of audible speaker output.

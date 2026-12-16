@@ -52,3 +52,5 @@
 .voice-panel:has(.start-name:not([hidden])) .visualizer :is(h3,p){display:none}
 .voice-panel:has(.start-name:not([hidden])) .orb{width:74px;height:74px;margin-bottom:10px}
 .intro p:not(.eyebrow){max-width:72ch;line-height:1.55}
+
+.voice-backup{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;font-size:12px;line-height:1.4;color:#c3d6df;cursor:pointer}.voice-backup input{accent-color:#77cdbd;flex-shrink:0}

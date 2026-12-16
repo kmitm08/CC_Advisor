@@ -270,3 +270,13 @@ test("first name is sent with voice and text starts and cleared on ready",async(
   assert.equal(h.get("firstName").value,"");assert.equal(h.get("startName").hidden,true)
  }
 });
+test("local backup reads verified text once, suppresses echo, and releases the microphone",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;h.get("voiceBackup").checked=true;
+ h.run(`let spoken=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return [{name:"Microsoft Ravi",lang:"en-IN",localService:true},{name:"Microsoft Heera",lang:"en-IN",localService:true},{name:"Microsoft Swara",lang:"hi-IN",localService:false}]},speak(u){spoken.push(u)}}`);
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();assert.equal(ws.sent[0].locales.join(),"en-IN");ws.receive({type:"ready"});
+ ws.receive({type:"verified_reply",allow_device:true,text:"How old are you?",lang:"en-IN"});ws.receive({type:"turn_complete"});
+ assert.equal(h.run("spoken.length"),1);assert.equal(h.run("spoken[0].voice.name"),"Microsoft Heera");
+ h.run("for(let i=0;i<5;i++)micFrame({level:.2,pcm:new ArrayBuffer(1280)})");assert.equal(ws.sent.filter(e=>e.type==="activity_start").length,0);
+ h.run("spoken[0].onstart();spoken[0].onend()");assert.equal(h.run("synthSpeaking"),false);
+ ws.receive({type:"verified_reply",allow_device:true,text:"आपका नाम क्या है?",lang:"hi-IN"});assert.equal(h.run("spoken.length"),1);
+});
