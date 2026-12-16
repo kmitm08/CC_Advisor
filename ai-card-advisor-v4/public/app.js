@@ -55,12 +55,12 @@ function renderRecommendation(){const el=$("recommendation"),badge=$("matchBadge
   badge.textContent=c.availability==="invitation_only"?"Benefit fit · invitation only":currentMode==="sample"?"Sample match":"Lifestyle match";
   el.innerHTML=`<div class="recommend-top">${cardArt(c)}<div class="recommend-info"><h3>${esc(c.name)}</h3><p>${esc(c.bank)} · ${esc(c.tag)}</p><p class="reward-copy">${esc(c.reward_summary)}</p></div></div><p class="fee-copy">${esc(c.fee_note)}</p><p class="smallprint">${esc(c.eligibility_note)} Not an approval.</p><p class="smallprint">${esc(c.availability_note||"")}</p><div class="source-links">${sourceLinks(c)}</div>${best.requirement_checks?.length?`<div class="requirement-block"><b>Confirmed requirements</b><ul>${best.requirement_checks.map(x=>`<li>✓ ${esc(x.requirement)} · ${esc(x.evidence)}</li>`).join("")}</ul></div>`:""}<p class="compare-title">OTHER POSSIBLE MATCHES</p><div class="mini-compare">${alternatives.map(r=>`<div class="alt-match"><b>${esc(r.card.name)}</b><span>${esc(r.fit)}${r.card.availability==="invitation_only"?" · invitation only":""}</span></div>`).join("")}</div><p class="smallprint">${esc(recommendation.note)}</p>${calculation?'<h4>Latest calculation</h4>'+calcResult(calculation):""}`;
 }
-function renderProfile(){const fields=[["First name",profile.name||"—"],["Age",profile.age==null?"—":profile.age+" years"],["Monthly income",profile.income_declined?"Not shared":rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"],["Spending focus",profile.focus?.length?profile.focus.map(pretty).join(", "):"—"]];
+function renderProfile(){const fields=[["First name",profile.name||"—"],["Age",profile.age_range?profile.age_range.join("–")+" years (approx.)":profile.age==null?"—":profile.age+" years"],["Monthly income",profile.income_declined?"Not shared":rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"],["Spending focus",profile.focus?.length?profile.focus.map(pretty).join(", "):"—"]];
   $("profileGrid").innerHTML=fields.map(([k,v])=>`<div class="field"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
   const labels=requirementLabels(profile.requirements);$("requirementBlock").classList.toggle("hidden",!labels.length);
   $("requirementBlock").innerHTML=labels.length?`<b>Non-negotiable requirements</b><ul>${labels.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`:"";
   const spend=profile.spend||{},known=cats.filter(k=>spend[k]!=null),total=known.reduce((s,k)=>s+spend[k],0);
-  $("profileBadge").textContent=["name","employment","age","income","need"].every(k=> (profile.declined_fields||[]).includes(k)||(k==="need"?!!profile.preference:k==="income"?profile.income!=null||profile.income_declined:profile[k]!=null))?"Profile complete":Object.keys(profile).length?"In progress":"Not started";
+  $("profileBadge").textContent=["name","employment","age","income","need"].every(k=> (profile.declined_fields||[]).includes(k)||(k==="need"?!!profile.preference:k==="income"?profile.income!=null||profile.income_declined:k==="age"?profile.age!=null||profile.age_range?.length:profile[k]!=null))?"Profile complete":Object.keys(profile).length?"In progress":"Not started";
   $("spendBlock").innerHTML=`<div class="spend-total"><span>Monthly eligible spend ${known.length&&known.length<cats.length?"(partial)":""}</span><b>${known.length?rupee(total):"—"}</b></div>${known.length?'<div class="spend-bar" id="spendBar"></div><div class="spend-legend" id="spendLegend"></div>':""}`;
   if(known.length){for(const k of known){const i=cats.indexOf(k),piece=document.createElement("i");piece.style.width=(total?spend[k]/total*100:0)+"%";piece.style.background=palette[i];$("spendBar").append(piece);const item=document.createElement("span");item.textContent=catNames[k]+" "+rupee(spend[k]);const dot=document.createElement("i");dot.style.background=palette[i];item.prepend(dot);$("spendLegend").append(item);}}
 }
@@ -157,37 +157,8 @@ function renderAll(){renderAnswer();renderRecommendation();renderProfile();rende
 function eventLog(name,result,kind="event",ok=true){log.push({time:Date.now(),name,result,kind,ok});renderLog();renderMetrics();}
 function toB64(bytes){let s="";const arr=new Uint8Array(bytes);for(let i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s);}
 function resetSpeechGate(){micSpeechActive=false;speechFrames=0;quietFrames=0;turnFrames=0;preRoll=[];}
-function resumeListening(){if(!ready||awaitingReply||nextAudioSources.size||synthSpeaking)return;resetSpeechGate();micCooldownUntil=Date.now()+240;status("Listening","I'm listening…","Speak naturally or type a question.");controls();}
+function resumeListening(){if(!ready||awaitingReply||nextAudioSources.size||synthSpeaking)return;resetSpeechGate();micCooldownUntil=Date.now()+650;status("Listening","I'm listening…","Speak naturally or type a question.");controls();}
 function stopAudio(){synthGeneration++;synthSpeaking=false;try{window.speechSynthesis?.cancel();}catch{}for(const source of nextAudioSources){try{source.stop();}catch{}}nextAudioSources.clear();playCursor=audioCtx?.currentTime||0;animateWave();controls();}
-// Use a specifically named female fallback, never a browser's default voice.
-let miraFallbackVoice=null;
-function femaleFallbackVoice(voices,lang){
-  const female=/(?:\bfemale\b|\b(?:zira|aria|jenny|samantha|victoria|karen|moira|tessa|serena|heera|neerja|natasha|sonia|susan|veena|raveena|aditi|siri female|priya|lekha|kalpana|swara|ananya|microsoft libby|microsoft hazel)\b)/i;
-  const known=voices.filter(v=>female.test(v.name||"")&&!/\bmale\b/i.test(v.name||"")&&(v.lang||"").split("-")[0]===lang.split("-")[0]);
-  // A locally installed, explicit Indian-English female voice is preferred.
-  if(miraFallbackVoice&&known.some(v=>v.voiceURI===miraFallbackVoice.voiceURI&&v.name===miraFallbackVoice.name))return miraFallbackVoice;
-  miraFallbackVoice=known.find(v=>v.lang===lang&&v.localService)||known.find(v=>v.lang===lang)||known.find(v=>v.localService)||known[0]||null;
-  return miraFallbackVoice;
-}
-function speakVerified(text,lang="en-IN"){
-  transcript("agent",text,true);
-  // A deterministic answer cannot be replaced by an unverified model utterance.
-  // Browser speech is the fallback when native Gemini audio does not match it.
-  const synth=window.speechSynthesis,Utterance=window.SpeechSynthesisUtterance;
-  if(!synth||!Utterance){toast("Mira's verified reply is shown in the transcript (speech playback unavailable).");return;}
-  try{
-    const generation=++synthGeneration;synth.cancel();const u=new Utterance(text);
-    u.lang=lang;u.rate=.99;
-    const voices=synth.getVoices?.()||[];const voice=femaleFallbackVoice(voices,lang);
-    if(!voice){toast("Mira’s verified reply is shown in the transcript; a compatible female fallback voice is unavailable.");return;}
-    u.voice=voice;u.rate=.96;
-    synthSpeaking=true;status("Speaking","Mira is speaking","Use Interrupt Mira if you need to speak.");controls();animateWave(0,true);
-    const done=()=>{if(generation!==synthGeneration)return;synthSpeaking=false;resumeListening();};
-    u.onend=done;u.onerror=done;
-    synth.speak(u);
-    setTimeout(()=>{if(generation===synthGeneration&&synthSpeaking){try{synth.cancel();}catch{} done();}},Math.max(20000,text.length*120));
-  }catch{ synthSpeaking=false;toast("Mira's verified reply is shown in the transcript.");}
-}
 function finishMicTurn(){
   if(!micSpeechActive)return;
   resetSpeechGate();
@@ -258,7 +229,7 @@ async function startVoice(textOnly=false){
       switch(d.type){
         case "ready":starting=false;active=true;ready=true;awaitingReply=true;startTime=Date.now();endTime=0;timer=setInterval(updateTimer,1000);controls();status("Connected","Mira is joining…",textOnly?"Gemini connected without microphone.":"Please wait for the greeting.");eventLog("live_session_started",{model:d.model,max_seconds:d.max_seconds});break;
         case "transcript":transcript(d.who,d.text,d.finished);break;
-        case "verified_reply":speakVerified(d.text,d.lang);eventLog("verified_reply",{reason:d.reason});break;
+        case "verified_reply":transcript("agent",d.text,true);toast("Mira’s verified reply is shown in the transcript; native voice was unavailable.");eventLog("verified_reply",{reason:d.reason});break;
         case "audio":playAudio(d.data,d.mime);break;
         case "interrupted":stopAudio();interruptedCount++;currentBubble.agent=null;break;
         case "turn_complete":awaitingReply=false;currentBubble={customer:null,agent:null};resumeListening();controls();break;

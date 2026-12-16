@@ -60,3 +60,49 @@ class ConversationPolicy:
             raise ValueError("Current intent is not a sales request. Answer or clarify first; reroute only when customer expresses a card-related intent.")
         if tool=="prepare_followup" and self.latest and self.latest["intent"]!="application_callback":
             raise ValueError("Only prepare a lead after an explicit application or callback request.")
+
+# Independent fallback for clear, common spoken/typed requests. It is deliberately
+# conservative, not a replacement for model interpretation of nuanced dialogue.
+import re
+
+def conversational_answer(text):
+    t=text.casefold().replace("’","'")
+    if re.search(r"\b(?:what (?:is|s) your (?:job|role|purpose)|what do you do|who are you|what are you here for|what can you (?:do|help me with))\b",t):
+        return "I'm Mira, your credit card advisor. My job is to understand what you need, help you compare suitable cards, and answer your questions."
+    if re.search(r"\bwhy (?:are|do) we (?:discuss(?:ing)?|talk(?:ing)?)(?: about)? (?:credit )?cards?\b|\bwhy (?:are you|do you keep) (?:asking|talking)\b",t):
+        return "I'm here to help you find a credit card that suits you, but there's no pressure. We can talk about something else or stop whenever you like."
+    if re.fullmatch(r"\s*(?:hi|hello|hey|hi mira|hello mira|hey mira|how are you|how are you mira|good morning|good evening)[.!?, ]*",t):
+        return "Hi! I'm doing well, thank you. How can I help you today?"
+    return None
+
+def infer_route(text,profile=None,last_offer=None):
+    t=" ".join(text.casefold().replace("’","'").split())
+    if not t:return None
+    if conversational_answer(t):return "general_chat"
+    if re.search(r"\b(?:lost my card|stolen (?:card|credit card)|unauthori[sz]ed transaction|fraud(?:ulent)? (?:charge|transaction))\b",t):return "account_safety"
+    if re.search(r"\b(?:leave it|stop selling|don't want (?:your help|any card|a card)|not interested in (?:any|a) card|no cards? please)\b",t):return "opt_out"
+    if re.search(r"\b(?:arrange|schedule|book|request|want|need|prefer)\b.{0,35}\b(?:callback|call back|human|executive|specialist)\b",t) or re.search(r"\b(?:i want to apply|i'd like to apply|go ahead with (?:the )?application|apply for (?:it|this card)|start (?:the )?application)\b",t):return "application_callback"
+    if last_offer and re.fullmatch(r"(?:yes(?: please)?|sure|okay(?: please)?|ok|go ahead|please do|apply)[.! ]*",t):return "application_callback"
+    if re.search(r"\b(?:lifetime[ -]?free|no (?:annual|yearly|renewal|joining) fee|zero (?:annual|yearly|renewal|joining) fee|(?:don't|do not|won't) want to pay|too expensive|already have (?:a|this) card|can't afford)\b",t):return "objection"
+    if re.search(r"\b(?:recommend|suggest|find|choose|pick)\b.{0,55}\b(?:card|option|alternative)s?\b|\b(?:which|what) (?:credit |travel |cashback )?card\b.{0,35}\b(?:best|suit|recommend|choose|good)\b|\b(?:better|other|another) (?:credit )?card\b|\bsuitable (?:credit )?card\b|\b(?:recommend|suggest) (?:something|one|one more|an alternative)\b",t):return "card_discovery"
+    if re.search(r"\b(?:i (?:need|want|would like|am looking for)|looking for|need|want|require)\b.{0,55}\b(?:cashback|travel rewards|lounge access|credit card|low fees|miles|forex|grocery|groceries)\b|\bunlimited\b.{0,30}\blounge\b",t):return "card_discovery"
+    if re.search(r"\b(?:fee|fees|rewards?|cashback|eligib(?:le|ility)|interest|minimum (?:amount )?due|credit limit|credit score|statement|billing|lounge|forex|annual|joining|waiver|approval|apr|charge|charges|credit card|card benefits|points|repayment|payment|cibil|due date)\b",t):return "card_faq"
+    if re.search(r"\b(?:weather|current stock price|market price|latest news|today's news|today's temperature)\b",t):return "current_information"
+    return None
+
+def faq_topic(text):
+    t=text.casefold()
+    if re.search(r"\b(?:credit limit|eligible|eligibility|salary|income|age|approval|qualif(?:y|ication))\b",t):
+        return "eligibility","credit_limit" if "credit limit" in t else "exact_income" if "income" in t or "salary" in t else "exact_age" if "age" in t else "general"
+    if re.search(r"\b(?:annual|joining|waiver|fee|fees|renewal)\b",t):return "fees","waiver_threshold" if "waiv" in t else "general"
+    if re.search(r"\b(?:lounge|priority pass)\b",t):return "lounge","guest_access" if "guest" in t else "general"
+    if re.search(r"\b(?:forex|foreign currency|foreign exchange)\b",t):return "forex","general"
+    if re.search(r"\b(?:rewards?|cashback|points|miles)\b",t):return "rewards","general"
+    if re.search(r"\b(?:benefits|features)\b",t):return "benefits","general"
+    if re.search(r"\b(?:available|availability)\b",t):return "availability","general"
+    if re.search(r"\b(?:interest|apr)\b",t):return "exceptions","exact_apr"
+    return None,None
+
+def ordinary_native_safe(text):
+    # Only general dialogue; never allow a missing tool call to authorize a pitch.
+    return bool(text.strip() and not re.search(r"(?i)\b(?:cashback|lounge access|annual fee|joining fee|reward points|forex|hdfc|icici|idfc|sbi|axis|amex|american express|citi|niyo|rbl|hsbc|kotak|indusind|au bank|ixigo|credit limit|guaranteed|rupees|apply now|i recommend|i suggest|i.d recommend|i.d suggest|lifetime.free|no annual fee|interest rate)\b|[%₹]",text))

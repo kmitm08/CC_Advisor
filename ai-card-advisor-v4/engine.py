@@ -10,7 +10,7 @@ CATALOGUE = json.loads((Path(__file__).parent / "catalogue.json").read_text())
 CARDS = {c["id"]: c for c in CATALOGUE["cards"]}
 CATEGORIES = ("online", "groceries", "dining", "travel", "other", "utility")
 PREFERENCES = ("cashback", "travel", "no_fee", "balanced", "upi", "amazon", "utility", "fuel")
-PROFILE_FIELDS = ("name", "age", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "focus", "requirements")
+PROFILE_FIELDS = ("name", "age", "age_range", "travel_focus", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "focus", "requirements")
 REQUIREMENT_LABELS = {
     "unlimited_international_lounge":"Unlimited international lounge access",
     "unlimited_domestic_lounge":"Unlimited domestic lounge access",
@@ -77,6 +77,14 @@ def merge_profile(previous, update):
                 raise ValueError("Age must be a whole number")
             result[key] = int(v) if key == "age" else v
             if key=="income": result.pop("income_declined",None)
+    if update.get("age") is not None:result.pop("age_range",None)
+    if "age_range" in update:
+        ar=update["age_range"]
+        if not isinstance(ar,list) or len(ar)!=2 or any(isinstance(v,bool) or not isinstance(v,int) for v in ar) or not 0<=ar[0]<=ar[1]<=120:raise ValueError("Invalid approximate age range.")
+        result["age_range"]=ar;result.pop("age",None)
+    if "travel_focus" in update:
+        if update["travel_focus"] not in ("miles","lounges","forex","hotel","domestic","international","general"):raise ValueError("Invalid travel priority.")
+        result["travel_focus"]=update["travel_focus"]
     if "employment" in update and update["employment"] is not None:
         if update["employment"] not in ("salaried", "self_employed", "student", "retired", "other"):
             raise ValueError("Invalid employment category")
@@ -138,10 +146,11 @@ def calculate_rewards(card_id, buckets, prime=None, qualified_annual_spend=None)
             "renewal_net_before_tax":rounded(annual-renewal) if renewal is not None else None,"note":note,"as_of":CATALOGUE["as_of"],"official_url":card["official_url"]}
 def eligibility(card, profile):
     age=profile.get("age"); rules=card.get("age_rules",{})
-    if age is not None and age<18:
+    ar=profile.get("age_range")
+    if (age is not None and age<18) or (ar and ar[1]<18):
         return {"status":"not_eligible","reasons":["Under 18; no standard primary card recommendation."]}
     rule=rules.get(profile.get("employment")) or rules.get("all")
-    if rule and age is not None and not rule[0]<=age<=rule[1]:
+    if rule and ((age is not None and not rule[0]<=age<=rule[1]) or (ar and (ar[1]<rule[0] or ar[0]>rule[1]))):
         return {"status":"not_eligible","reasons":["Outside published age range for the supplied profile."]}
     income=profile.get("income")
     ir=card.get("income_rules",{}).get(profile.get("employment"))
@@ -214,6 +223,12 @@ def recommend(profile):
         if total: score+=sum(spend.get(k,0)/total*w.get(k,0) for k in CATEGORIES)*3
         elif profile.get("focus"):
             score+=3*sum(w.get(k,0) for k in profile["focus"])/len(profile["focus"])
+        if pref=="travel" and profile.get("travel_focus"):
+            priority=profile["travel_focus"]
+            caps=c.get("verified_capabilities",{})
+            categories={"miles":("airline_miles",),"lounges":("airport_lounge","domestic_lounge","international_lounge","unlimited_global_lounge","unlimited_domestic_lounge","unlimited_international_lounge"),"forex":("zero_forex",),"hotel":("hotel_loyalty",),"international":("zero_forex","international_lounge","unlimited_global_lounge","unlimited_international_lounge"),"domestic":("domestic_lounge","unlimited_global_lounge","unlimited_domestic_lounge","travel_booking_discounts")}
+            if any(k in caps for k in categories.get(priority,())):
+                score+=60 if priority!="lounges" or any(k in caps for k in ("domestic_lounge","international_lounge","unlimited_global_lounge","unlimited_domestic_lounge","unlimited_international_lounge")) else 15
         if pref=="no_fee" and fee_free: score+=10
         checks=check_requirements(c,requirements)
         verified=all(x["status"]=="matched" for x in checks)
@@ -244,7 +259,7 @@ def recommend(profile):
     if status=="no_verified_match":
         note+=" No featured card is verified to satisfy all your requirements together. This is a catalogue coverage gap, not a claim about the entire market. Do not pitch a near-match as suitable. Offer a human-executive callback simulation for the uncovered requirement; only relax a requirement if the customer chooses."
     return {"status":status,"best_id":best["card"]["id"] if best else None,"cards":rows,"requirements":requirements,
-            "unverified_research_ids":research,"note":note}
+            "unverified_research_ids":research,"note":note,"travel_focus":profile.get("travel_focus")}
 
 def search_faq(query,card_id=None):
     if not isinstance(query,str) or not query.strip(): raise ValueError("Question required.")

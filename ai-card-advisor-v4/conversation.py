@@ -16,6 +16,7 @@ QUESTIONS = {
     "employment": "Got it. Are you salaried, self-employed, a student, or retired?",
     "income": "Thanks. Roughly how much do you earn per month after tax?",
     "age": "Perfect, thank you. How old are you?",
+    "travel_focus": "For your travels, what matters most — airline miles, airport lounges, hotel benefits, or saving on overseas spending?",
 }
 # A refusal is not a negative response — never force the customer to disclose.
 def next_question(profile):
@@ -25,9 +26,12 @@ def next_question(profile):
         if field=="need":
             req=profile.get("requirements",{})
             if profile.get("preference") or profile.get("spend") or req.get("must_have") or req.get("product_id") or req.get("issuer") or "max_annual_fee" in req: continue
+        elif field=="age" and profile.get("age_range"): continue
         elif profile.get(field) is not None: continue
         return field, QUESTIONS[field]
     if profile.get("lounge_scope_pending"): return "lounge_scope","Do you need unlimited lounge access in India, internationally, or both?"
+    if profile.get("preference")=="travel" and not profile.get("travel_focus") and not profile.get("requirements",{}).get("must_have"):
+        return "travel_focus",QUESTIONS["travel_focus"]
     return None,None
 
 def recover_profile(field,text):
@@ -37,10 +41,10 @@ def recover_profile(field,text):
     """
     text=" ".join(text.strip().split())
     t=text.casefold().replace("’","'").replace("–","-")
-    if not field or not t or "?" in text: return {}
+    if not field or not t or ("?" in text and field!="travel_focus"): return {}
     if re.search(r"\b(?:rather not|prefer not|don't want to (?:share|say|tell)|do not want to (?:share|say|tell)|skip (?:it|this|that)|not comfortable sharing)\b",t) or t.strip(".!")=="skip":
-        return {"declined_fields":[field]} if field in ("name","need","employment","income","age") else {}
-    if re.search(r"\b(?:what|which|why|how|can you|could you|do you|are you)\b",t) and field!="need":return {}
+        return {"travel_focus":"general"} if field=="travel_focus" else {"declined_fields":[field]} if field in ("name","need","employment","income","age") else {}
+    if re.search(r"\b(?:what|which|why|how|can you|could you|do you|are you)\b",t) and field not in ("need","travel_focus"):return {}
     if field=="employment":
         # "I'm salaried", "I mentioned earlier, I'm a salaried person",
         # and the bare category must all advance discovery.
@@ -73,6 +77,20 @@ def recover_profile(field,text):
             if re.search(pat,t):preference=key;break
         if not preference and categories:preference="cashback" if any(c in categories for c in ("groceries","dining","online")) else "balanced"
         return {**({"preference":preference} if preference else {}),**({"focus":categories} if categories else {})}
+    if field=="travel_focus":
+        for key,pattern in (("miles",r"\b(?:airline miles|air miles|flight miles|miles|points)\b"),("lounges",r"\blounge(?:s| access)?\b"),("hotel",r"\bhotel"),("forex",r"\b(?:forex|currency|overseas spending|foreign spending)\b"),("international",r"\b(?:international(?:ly)?|abroad|overseas)\b"),("domestic",r"\b(?:domestic|within india)\b"),("general",r"\b(?:both|all|anything|skip|recommend|suggest|no preference)\b")):
+            if re.search(pattern,t):return {"travel_focus":key}
+        return {}
+    if field=="age":
+        band=re.search(r"\b(early|mid|late)[ -]?(\d)0s\b",t)
+        if band:
+            base=int(band.group(2))*10
+            offset={"early":(0,3),"mid":(4,6),"late":(7,9)}[band.group(1)]
+            return {"age_range":[base+offset[0],base+offset[1]]}
+        decade=re.search(r"\b(?:in my |in the )?(\d)0s\b",t)
+        if decade:
+            base=int(decade.group(1))*10
+            return {"age_range":[base,base+9]}
     if field in ("income","age"):
         # Limit number recovery to explicit numeric values (Gemini extracts
         # written-out numbers normally). Indian digit separators are supported.
@@ -116,6 +134,11 @@ def pitch(rec):
     # including the condition associated with verified must-have benefits.
     row=next(r for r in rec["cards"] if r["card"]["id"]==card["id"])
     capability=next((x["evidence"] for x in row["requirement_checks"] if x["status"]=="matched" and not x["requirement"].startswith(("Maximum","Only","No joining"))),None)
+    travel_focus=rec.get("travel_focus")
+    if not capability and travel_focus in ("lounges","forex","hotel","miles"):
+        options={"lounges":("unlimited_global_lounge","international_lounge","domestic_lounge","airport_lounge"),"forex":("zero_forex",),"hotel":("hotel_loyalty",),"miles":("airline_miles",)}
+        if travel_focus=="miles" and "miles" in card["reward_summary"].lower():pass
+        else:capability=next((card["verified_capabilities"][key] for key in options[travel_focus] if key in card["verified_capabilities"]),None)
     body=(capability or card["reward_summary"])+" "+card["fee_note"]
     if card["id"]=="hsbc_liveplus":
         body=card["reward_summary"].replace("qualifying accelerated-category spend","qualifying dining, food delivery and grocery spend")+" "+card["fee_note"]
@@ -156,6 +179,22 @@ def followup_reply(pending):
     if pending["kind"]=="application":
         return "I've prepared your application details. Please verify them on screen. Nothing will be sent to a bank."
     return "I've prepared the callback details. Please review them on screen. No executive will actually be contacted."
+
+def safe_discovery_variant(field,observed):
+    if field not in ("name","need","employment","income","age","travel_focus","lounge_scope") or not observed.strip():return False
+    t=observed.casefold()
+    if len(t.split())>55 or t.count("?")>1:return False
+    if re.search(r"(?i)\b(?:HDFC|ICICI|SBI|Axis|IDFC|Citi|Amex|Niyo|RBL|HSBC|Kotak|IndusInd|ixigo|AU bank|I recommend|I'd suggest|guaranteed|approved|apply|application|free card|lif(e|e-)?time free)\b|[%₹]|\d",t):return False
+    if re.search(r"\b(?:sorry|repeat|didn't catch|say that again)\b",t):return False
+    patterns={
+        "name":r"\b(?:your (?:first )?name|call you)\b",
+        "need":r"\b(?:what (?:matters|are you looking for|benefits|would you like)|what (?:kind|type) of card|what.*looking for|which benefits)\b",
+        "employment":r"\b(?:are you salaried|self[ -]?employed|occupation|what do you do|employment status)\b",
+        "income":r"\b(?:monthly (?:income|salary|earnings)|earn per month|take.home|earn each month|income per month)\b",
+        "age":r"\b(?:how old are you|your age|age range|how old)\b",
+        "travel_focus":r"\b(?:what matters most|which.*(?:benefit|priority)|what.*(?:prioriti[sz]e|prefer|travel)|travel.*(?:mostly|prefer))\b",
+        "lounge_scope":r"\b(?:domestic|india)\b.*\b(?:international|abroad|both)\b"}
+    return bool(re.search(patterns[field],t) and "?" in observed)
 
 def normalized(text):
     # Exact match after harmless punctuation/formatting differences only.
@@ -229,5 +268,6 @@ def localized_discovery(text,language):
     phrases=[OPENING,*QUESTIONS.values()]
     if language in LOCAL_DISCOVERY and text in phrases:
         lang, translations=LOCAL_DISCOVERY[language]
-        return translations[phrases.index(text)],lang
+        index=phrases.index(text)
+        if index<len(translations):return translations[index],lang
     return text,"en-IN"
