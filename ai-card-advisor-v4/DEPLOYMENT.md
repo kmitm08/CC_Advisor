@@ -1,12 +1,13 @@
-# V6.2 upgrade — existing GitHub + Render deployment
+# V6.3 upgrade — existing GitHub + Render deployment
 The public repository checked on 16 Dec 2026 is https://github.com/kmitm08/CC_Advisor, branch main, containing ai-card-advisor-v4. The existing deployed app is https://aster-card-advisor.onrender.com/. Before upgrading, the deployed build may still show cached older frontend assets.
 
-1. Download and extract V6.2, open the inner ai-card-advisor-v6.2 folder.
-2. Sign into GitHub and navigate to https://github.com/kmitm08/CC_Advisor/tree/main/ai-card-advisor-v4. Select Add file > Upload files. Upload the **contents** of the extracted V6.2 folder (including public/ and tests/) directly into the existing ai-card-advisor-v4 folder. Do not upload the ZIP or create another enclosing folder.
+1. Download and extract V6.3, open the inner ai-card-advisor-v6.3 folder.
+2. Sign into GitHub and navigate to https://github.com/kmitm08/CC_Advisor/tree/main/ai-card-advisor-v4. Select Add file > Upload files. Upload the **contents** of the extracted V6.3 folder (including public/ and tests/) directly into the existing ai-card-advisor-v4 folder. Do not upload the ZIP or create another enclosing folder.
 3. Commit the replacements to main. Keep any .env/private key out of GitHub. The repo should contain app.py, engine.py, conversation.py, routing.py, catalogue.json, requirements.txt, public/ and tests/ inside ai-card-advisor-v4.
 4. In Render, keep the already-working service, branch, root directory and environment variables. Choose Manual Deploy > Deploy latest commit. Existing build command pip install -r requirements.txt; start command python app.py.
-5. When Live, hard refresh https://aster-card-advisor.onrender.com/. Open Card catalogue: version V6.2, 33 records, 175 FAQs. https://aster-card-advisor.onrender.com/health should report version 6.2. If not, check root directory and deployment commit; do not submit the old version.
-6. Run the live release gate in MIRA_V6_2_QA.md. No API key or new service required if existing configuration works.
+5. When Live, hard refresh https://aster-card-advisor.onrender.com/. Open Card catalogue: version V6.3, 33 records, 175 FAQs. https://aster-card-advisor.onrender.com/health should report version 6.3. If not, check root directory and deployment commit; do not submit the old version.
+6. For a quick upgrade, the essential changed production files are app.py, engine.py, conversation.py, catalogue.json, public/app.js and public/index.html. Keep the existing configuration and all other files.
+7. Run the live release gate in MIRA_V6_3_QA.md. No API key or new service required if existing configuration works.
 
 The older general setup instructions below are for reference only, not a second service.
 

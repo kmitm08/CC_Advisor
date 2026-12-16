@@ -10,7 +10,7 @@ CATALOGUE = json.loads((Path(__file__).parent / "catalogue.json").read_text())
 CARDS = {c["id"]: c for c in CATALOGUE["cards"]}
 CATEGORIES = ("online", "groceries", "dining", "travel", "other", "utility")
 PREFERENCES = ("cashback", "travel", "no_fee", "balanced", "upi", "amazon", "utility", "fuel")
-PROFILE_FIELDS = ("name", "age", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "requirements")
+PROFILE_FIELDS = ("name", "age", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "focus", "requirements")
 REQUIREMENT_LABELS = {
     "unlimited_international_lounge":"Unlimited international lounge access",
     "unlimited_domestic_lounge":"Unlimited domestic lounge access",
@@ -85,6 +85,9 @@ def merge_profile(previous, update):
         if update["preference"] not in PREFERENCES:
             raise ValueError("Invalid card preference")
         result["preference"] = update["preference"]
+    if "focus" in update:
+        if not isinstance(update["focus"],list) or any(k not in CATEGORIES for k in update["focus"]):raise ValueError("Invalid spending focus.")
+        result["focus"]=list(dict.fromkeys(update["focus"]))
     if "spend" in update and update["spend"] is not None:
         if not isinstance(update["spend"], dict):
             raise ValueError("Spend must be an object")
@@ -209,6 +212,8 @@ def recommend(profile):
         fee_free=c["fee"]==0 and c["joining_fee"]==0 and c.get("fee_certainty")!="conditional"
         score=w.get(pref,0)*2
         if total: score+=sum(spend.get(k,0)/total*w.get(k,0) for k in CATEGORIES)*3
+        elif profile.get("focus"):
+            score+=3*sum(w.get(k,0) for k in profile["focus"])/len(profile["focus"])
         if pref=="no_fee" and fee_free: score+=10
         checks=check_requirements(c,requirements)
         verified=all(x["status"]=="matched" for x in checks)

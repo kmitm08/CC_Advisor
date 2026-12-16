@@ -82,6 +82,8 @@ class VoiceRelayRegression(unittest.IsolatedAsyncioTestCase):
                     continue
                 rt=item.get("realtimeInput",{})
                 t=rt.get("text","")
+                if t.startswith("VOICE_RENDER_VERIFIED:"):
+                    await audio(t.split("REPLY: ",1)[1],True);continue
                 if "Begin the live" in t:
                     await audio(OPENING,True);continue
                 if "activityEnd" in rt:
@@ -131,7 +133,8 @@ class VoiceRelayRegression(unittest.IsolatedAsyncioTestCase):
                     replies=[e["text"] for e in events if e["type"]=="verified_reply" or (e["type"]=="transcript" and e.get("who")=="agent")]
                     self.assertEqual(len(replies),1,replies)
                     if not expect_native:
-                        self.assertFalse(any(e["type"]=="audio" for e in events))
+                        self.assertTrue(any(e["type"]=="audio" for e in events))
+                        self.assertFalse(any(e["type"]=="verified_reply" for e in events))
                         self.assertNotIn("HDFC Cashback Card",replies[0])
                         self.assertNotIn("IDFC FIRST Millennia",replies[0])
                     states=[e for e in events if e["type"]=="state"]

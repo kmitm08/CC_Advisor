@@ -212,12 +212,20 @@ test("explicit speech turn waits for sustained speech, preserves pauses and bloc
 });
 test("verified speech fallback renders exactly once and permits explicit interrupt",async()=>{
  const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
- h.run("let utterances=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return[]},speak(u){utterances.push(u)}}");
+ h.run(`let utterances=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return[{name:"Microsoft Ravi",lang:"en-IN",localService:true,voiceURI:"ravi"},{name:"Microsoft Heera",lang:"en-IN",localService:true,voiceURI:"heera"}]},speak(u){utterances.push(u)}}`);
  await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
  ws.receive({type:"verified_reply",text:"May I know your first name?",lang:"en-IN",reason:"authoritative_business_reply"});ws.receive({type:"turn_complete"});
  assert.equal(h.get("transcriptCount").textContent,"1 messages");
- assert.equal(h.run("utterances.length"),1);assert.equal(h.run("utterances[0].text"),"May I know your first name?");
+ assert.equal(h.run("utterances.length"),1);assert.equal(h.run("utterances[0].voice.name"),"Microsoft Heera");assert.equal(h.run("utterances[0].text"),"May I know your first name?");
  assert.equal(h.get("turnActionBtn").textContent,"Interrupt Mira");
  await h.get("turnActionBtn").fire("click");assert.equal(h.run("synthSpeaking"),false);
  assert.match(h.get("voiceHeadline").textContent,/listening/i);
+});
+test("female fallback refuses an unknown or male browser default",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ h.run(`let utterances=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return[{name:"Microsoft Ravi",lang:"en-IN",localService:true,voiceURI:"ravi"},{name:"Default",lang:"en-IN",localService:true,voiceURI:"default"}]},speak(u){utterances.push(u)}}`);
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"verified_reply",text:"Thanks. Roughly how much do you earn per month after tax?",lang:"en-IN"});ws.receive({type:"turn_complete"});
+ assert.equal(h.run("utterances.length"),0);assert.match(h.run("messages[0].text"),/Roughly how much/);
+ assert.equal(h.run("synthSpeaking"),false);
 });

@@ -12,10 +12,10 @@ OPENING = "Hi, I'm Mira. I'm here to help you find a credit card that suits your
 CALLBACK = "Would you like me to arrange a callback with a card specialist?"
 QUESTIONS = {
     "name": "May I know your first name?",
-    "need": "What matters most to you — cashback, travel rewards, low fees, or something else?",
-    "employment": "Are you salaried, self-employed, a student, or retired?",
-    "income": "Roughly how much do you earn per month after tax?",
-    "age": "How old are you?",
+    "need": "Nice to meet you! What matters most to you — cashback, travel rewards, low fees, or something else?",
+    "employment": "Got it. Are you salaried, self-employed, a student, or retired?",
+    "income": "Thanks. Roughly how much do you earn per month after tax?",
+    "age": "Perfect, thank you. How old are you?",
 }
 # A refusal is not a negative response — never force the customer to disclose.
 def next_question(profile):
@@ -29,6 +29,79 @@ def next_question(profile):
         return field, QUESTIONS[field]
     if profile.get("lounge_scope_pending"): return "lounge_scope","Do you need unlimited lounge access in India, internationally, or both?"
     return None,None
+
+def recover_profile(field,text):
+    """Conservative transcript recovery for the expected discovery answer.
+    Do not require a model tool call for an unmistakable answer. Never invent
+    spending amounts, income, ages, or skip a question on the customer's behalf.
+    """
+    text=" ".join(text.strip().split())
+    t=text.casefold().replace("’","'").replace("–","-")
+    if not field or not t or "?" in text: return {}
+    if re.search(r"\b(?:rather not|prefer not|don't want to (?:share|say|tell)|do not want to (?:share|say|tell)|skip (?:it|this|that)|not comfortable sharing)\b",t) or t.strip(".!")=="skip":
+        return {"declined_fields":[field]} if field in ("name","need","employment","income","age") else {}
+    if re.search(r"\b(?:what|which|why|how|can you|could you|do you|are you)\b",t) and field!="need":return {}
+    if field=="employment":
+        # "I'm salaried", "I mentioned earlier, I'm a salaried person",
+        # and the bare category must all advance discovery.
+        options=[
+            ("self_employed",r"\b(?:self[ -]?employed|own (?:a |my )?business|business owner|freelancer|freelancing)\b|स्वरोजगार|अपना (?:व्यवसाय|बिजनेस)"),
+            ("salaried",r"\b(?:salaried|salary employee|employed full[ -]?time|full[ -]?time employee|i (?:have|do) a job|i work (?:for|at) |i am employed)\b|नौकरी|नोकरी"),
+            ("student",r"\bstudent\b|विद्यार्थी|छात्र"),
+            ("retired",r"\bretired\b|सेवानिवृत्त|रिटायर्ड"),
+            ("other",r"\b(?:unemployed|homemaker|housewife|between jobs)\b"),
+        ]
+        hits=[]
+        for category,pattern in options:
+            if re.search(pattern,t) and not re.search(r"\b(?:not|never) (?:a |an )?(?:salaried|self[ -]?employed|student|retired)\b",t): hits.append(category)
+        return {"employment":hits[0]} if len(hits)==1 else {}
+    if field=="name":
+        # A first name is only inferred from a brief direct self-introduction.
+        match=re.fullmatch(r"(?:my name is |i am |i'm |it's |it is |this is |call me )?([\wÀ-ž'-]+)[.! ]*",text,flags=re.I)
+        if match:
+            name=match.group(1)
+            if name.casefold() not in {"hello","hi","hey","yes","no","okay","ok","skip","thanks","sorry","cashback","salaried","sure","test"} and name.isalpha():
+                return {"name":name[:1].upper()+name[1:]}
+        return {}
+    if field=="need":
+        if re.match(r"^(?:what (?:is|are|does|do)|how (?:does|do|much)|can you explain)",t):return {}
+        categories=[]
+        for cat,pat in (("groceries",r"\bgrocer(?:y|ies)\b|supermarket"),("dining",r"\b(?:food|dining|restaurants?|eating out|food delivery|swiggy|zomato)\b"),("travel",r"\b(?:travel|flights?|hotels?|lounge)\b"),("online",r"\b(?:online shopping|ecommerce|e-commerce)\b"),("utility",r"\b(?:utilities|utility|electricity)\b")):
+            if re.search(pat,t):categories.append(cat)
+        preference=None
+        for key,pat in (("cashback",r"cash[ -]?back|कैशबैक"),("no_fee",r"lifetime[ -]?free|no annual fee|zero annual fee|no fees|low fees"),("travel",r"\b(?:travel|flight|lounge|miles)\b"),("upi",r"\bupi\b"),("fuel",r"\bfuel\b|petrol"),("amazon",r"\bamazon\b"),("utility",r"\butilit(?:y|ies)\b"),("balanced",r"\b(?:rewards|points|everyday|general spending)\b")):
+            if re.search(pat,t):preference=key;break
+        if not preference and categories:preference="cashback" if any(c in categories for c in ("groceries","dining","online")) else "balanced"
+        return {**({"preference":preference} if preference else {}),**({"focus":categories} if categories else {})}
+    if field in ("income","age"):
+        # Limit number recovery to explicit numeric values (Gemini extracts
+        # written-out numbers normally). Indian digit separators are supported.
+        if re.search(r"\b(?:annual|yearly|per year|gross|before tax|ctc|a year)\b",t) and field=="income":return {}
+        if re.search(r"\b(?:not|maybe|guess)\b",t):return {}
+        digits=re.findall(r"(?<!\w)\d[\d,]*(?:\.\d+)?",t)
+        if not digits:return {}
+        vals=[float(v.replace(",","")) for v in digits]
+        if len(vals)>2:return {}
+        if len(vals)==2 and not re.search(r"\b(?:to|between|and)\b|\d\s*-\s*\d",t):return {}
+        n=min(vals)
+        if field=="age":
+            if len(vals)==1 and 18<=n<=120 and n.is_integer():return {"age":int(n)}
+            if len(vals)==1 and 1<=n<18 and n.is_integer():return {"age":int(n)}
+            return {}
+        multiplier=100000 if re.search(r"\b(?:lakh|lac|lakhs|lacs)\b|लाख",t) else 1000 if re.search(r"\b(?:thousand|k)\b|हजार|हज़ार",t) or re.search(r"\dk\b",t) else 1
+        if multiplier==1 and n<1000:return {} # ambiguous monthly units
+        n*=multiplier
+        return {"income":n} if 0<=n<=10_000_000 else {}
+    return {}
+
+def discovery_prompt(field,profile):
+    if field=="need" and profile.get("name"):
+        return "Lovely to meet you, "+profile["name"]+"! What matters most to you — cashback, travel rewards, low fees, or something else?"
+    if field=="employment" and profile.get("focus"):
+        labels={"groceries":"groceries","dining":"food and dining","online":"online shopping","travel":"travel","utility":"utilities"}
+        focus=[labels.get(k,k) for k in profile["focus"]]
+        if focus:return "Got it, "+ (profile.get("name") or "thank you") +". I'll focus on "+" and ".join(focus)+". Are you salaried, self-employed, a student, or retired?"
+    return QUESTIONS.get(field)
 
 def clean_spoken(text):
     text=text.replace("₹"," rupees ").replace("+ applicable taxes"," plus applicable taxes").replace("+ taxes"," plus taxes").replace(" + GST"," plus GST")
@@ -44,6 +117,8 @@ def pitch(rec):
     row=next(r for r in rec["cards"] if r["card"]["id"]==card["id"])
     capability=next((x["evidence"] for x in row["requirement_checks"] if x["status"]=="matched" and not x["requirement"].startswith(("Maximum","Only","No joining"))),None)
     body=(capability or card["reward_summary"])+" "+card["fee_note"]
+    if card["id"]=="hsbc_liveplus":
+        body=card["reward_summary"].replace("qualifying accelerated-category spend","qualifying dining, food delivery and grocery spend")+" "+card["fee_note"]
     if card["id"]=="icici_amazon":
         # This benefit description is critical to distinguishing a wallet
         # balance from cash; read it from the canonical record.
@@ -52,7 +127,7 @@ def pitch(rec):
     if card["availability"]=="invitation_only" and "invitation" not in body.lower():
         body+=" It's invitation-only."
     question="Would you like me to prepare the application details?" if card["availability"]=="standard" else CALLBACK
-    return clean_spoken(f"I'd suggest {lead}. {body} {question}")
+    return clean_spoken(f"I think {lead} is a good fit for you. {body} {question}")
 
 def product_reply(result):
     status=result.get("status")

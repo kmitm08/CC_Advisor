@@ -1,14 +1,21 @@
-# Aster Card Advisor — V6.2
+# Aster Card Advisor — V6.3
 
 Aster is an independent interview prototype for real-time, multilingual credit-card sales and needs-based guidance. Mira connects to Gemini Live and uses deterministic Python tools and a curated catalogue of 33 product/reference records across 14 issuer/partner groups, 175 FAQs, calculator, and consent-based simulated applications/callbacks. Products are a dated official-source snapshot, not a live bank feed or real underwriting. No actual bank or executive is contacted.
 
-## What's new in V6.2
+## What's new in V6.3
+
+- Fixes the Richa transcript: the expected profile field is captured at the start of each turn and unambiguous answers are recovered from the confirmed input transcript even when Gemini omits or misclassifies a tool call. No endless occupation loop. After two unresolved answers, type or explicitly skip.
+- Restores a friendly, personalized acknowledgement and single next question. Grocery and dining priorities are recorded without inventing spending amounts and influence ranking.
+- Pins Gemini Live's voice to Aoede (optional GEMINI_VOICE override). If the initial native audio fails the grounding check, the relay requests one verified re-render in the same configured voice; unverified audio remains blocked. A failed native render can use only an explicitly recognized female browser voice; otherwise the verified text is shown.
+- 112 Python tests and 23 frontend tests passed locally, including Richa's exact utterances and a mock provider that gives no tools or an incorrect route. See MIRA_V6_3_QA.md for the final live gate.
+
+## Previous V6.2 improvements
 
 - Name-first discovery, then requirements, occupation, income and age (optional answers may be declined). The server selects the next missing question.
 - Verified speech: only catalogue-backed recommendation and product/FAQ scripts are released for business turns. Mismatched model audio is discarded and the browser reads the verified script.
 - Manual speech boundaries: a 1.52-second quiet period ends a customer turn. Mira waits for completion, speaks once, and offers explicit Finish speaking / Interrupt Mira controls.
 - Consent-based application and callback review uses the customer's first name; the screen clearly discloses that requests are not sent to a real bank.
-- Versioned frontend assets and rejection of stale voice clients. See MIRA_V6_2_QA.md for release tests and limitations.
+- Versioned frontend assets and rejection of stale voice clients. See MIRA_V6_2_QA.md for historical release tests.
 
 ## Catalogue expansion in V6
 
@@ -33,7 +40,7 @@ Open http://localhost:8000 in Chrome or Edge. Key and exact model ID must match 
 
 ## Update the existing Render deployment
 
-See DEPLOYMENT.md. Keep the existing Render root directory `ai-card-advisor-v4` if that is where you uploaded V4: upload the **contents** of this V6.2 project to that GitHub folder, replacing the same filenames, rather than nesting another project folder. Existing key/model/port settings are unchanged. Deploy latest commit and confirm the catalogue shows **33** records and **175** FAQs; /health must report 6.2. Include the new conversation.py.
+See DEPLOYMENT.md. Keep the existing Render root directory `ai-card-advisor-v4` if that is where you uploaded V4: upload the **contents** of this V6.3 project to that GitHub folder, replacing the same filenames, rather than nesting another project folder. Existing key/model/port settings are unchanged. Deploy latest commit and confirm the catalogue shows **33** records and **175** FAQs; /health must report 6.3. Include the new conversation.py.
 
 ## Knowledge base and files
 
@@ -62,4 +69,4 @@ See DEPLOYMENT.md. Keep the existing Render root directory `ai-card-advisor-v4` 
 python -m unittest discover -s tests -v
 node --test tests/frontend.test.cjs
 ```
-Optional actual provider: `python tests/live_provider_smoke.py` (uses your private key/quota). Optional real Chromium: `python tests/browser_smoke_manual.py` with app running; needs Playwright and browser binary. See the current limitations in MIRA_V6_2_QA.md; older reports are historical. Free hosting may sleep, and provider quota/model availability can change. Keep billing disabled if zero spend is essential.
+Optional actual provider: `python tests/live_provider_smoke.py` (uses your private key/quota). Optional real Chromium: `python tests/browser_smoke_manual.py` with app running; needs Playwright and browser binary. See the current limitations in MIRA_V6_3_QA.md; older reports are historical. Free hosting may sleep, and provider quota/model availability can change. Keep billing disabled if zero spend is essential.
