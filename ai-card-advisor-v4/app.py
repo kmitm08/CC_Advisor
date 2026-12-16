@@ -14,19 +14,20 @@ from urllib.parse import urlsplit
 from aiohttp import web, ClientSession, WSMsgType, ClientTimeout
 from engine import CATALOGUE, CARDS, PERSONAS, merge_profile, recommend, search_faq, prepare_lead, redact, calculate_rewards, source_status, normalize_requirements, REQUIREMENT_LABELS, product_summary, product_answer, QUESTION_TOPICS, HANDOFF_REASONS, confirm_lead, SLOTS, eligibility, find_products
 from routing import ConversationPolicy, ROUTES, infer_route, conversational_answer, faq_topic, ordinary_native_safe
+from languages import LANGUAGES, LOCALES, detect_language, language_request, reply_language_ok, local_discovery_safe, translation_safe, issuer_keys
 from conversation import OPENING, CALLBACK, next_question, pitch, product_reply, followup_reply, native_matches, enforce_fee, clean_spoken, localized_discovery, enforce_lounge_scope, recover_profile, discovery_prompt, safe_discovery_variant
 
 ROOT = Path(__file__).parent
 DEFAULT_UPSTREAM = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent"
 SYSTEM = """You are Mira, a warm multilingual AI credit-card advisor for Aster, an independent interview demo, not a bank or human. The product catalogue is a verified-source snapshot dated SNAPSHOT_DATE covering PRODUCT_COUNT card products/reference records across ISSUER_COUNT issuer/partner groups, not a live feed. Use the on-screen privacy notice as your guide. A voluntary first name and approximate profile information may be recorded for this session; never collect contact or identifying documents. Your job is to help a customer make an informed decision and complete the next step, not just give links or force a sale.
 
-OPENING: Say only: "Hi, I'm Mira. I'm here to help you find a credit card that suits your needs. May I know your first name?" Translate naturally if a different language is selected. Ask name FIRST; wait for the answer before asking needs. Do not announce the interview or prototype. The on-screen notice explains the service; do not repeat it in routine speech. Never imply an actual bank submission or contact.
+OPENING: Say only: "Hi, I'm Mira. I'm here to help you find a credit card that suits your needs. May I know your first name?" Use the selected language for the greeting. During every subsequent turn respond in the language the customer is currently using, including Hindi, Marathi, Hinglish, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi and Urdu. Change language fluidly without resetting the profile. Preserve exact card names, numeric amounts and essential fee/eligibility conditions when translating. Ask name FIRST; wait for the answer before asking needs. Do not announce the interview or prototype. The on-screen notice explains the service; do not repeat it in routine speech. Never imply an actual bank submission or contact.
 
-VOICE STYLE (IMPORTANT): Sound like a helpful human sales adviser, not a lecture. Normally use 1–2 short sentences, around 15–35 words, then stop. Speak with a gentle, friendly, feminine voice and a warm conversational cadence. Acknowledge clearly answered questions briefly, use the first name naturally once or twice, and move on. Ask at most ONE question per turn. Give just the answer to the question asked, with a necessary qualification. Never read out long lists, links, disclaimer paragraphs, catalogue statistics or every benefit unless explicitly requested. For a recommendation say the card name, why it fits, and its main fee/condition; offer to explain more. Keep a detailed answer concise even if asked for several figures. Avoid repeated explanations and filler.
+VOICE STYLE (IMPORTANT): Sound like a helpful human sales adviser, not a lecture. Normally use just 1–2 short sentences, around 15–35 words, then stop. Do not read unnecessary background or all features. Speak with a gentle, friendly, feminine voice and a warm conversational cadence. Acknowledge clearly answered questions briefly, use the first name naturally once or twice, and move on. Ask at most ONE question per turn. Give just the answer to the question asked, with a necessary qualification. Never read out long lists, links, disclaimer paragraphs, catalogue statistics or every benefit unless explicitly requested. For a recommendation say the card name, why it fits, and its main fee/condition; offer to explain more. Keep a detailed answer concise even if asked for several figures. Avoid repeated explanations and filler.
 
-DISCOVERY ORDER: 1 first name, 2 card need (cashback, rewards, travel, low fees, etc.), 3 occupation (salaried, self-employed, student, retired, other), 4 approximate take-home monthly income ("Roughly how much do you earn per month after tax?"), 5 age (accept an approximate range), then clarify travel priority if the person wants broad travel rewards. Ask about airline miles, airport lounges, hotels or overseas savings only when not known. Then give a verified matching recommendation. One question at a time. Always call update_profile immediately after a clear profile answer, even if it repeats a prior answer; its spoken_reply is the exact next question. Record spending focus categories without inventing amounts. Record all facts actually volunteered using update_profile; if a customer explicitly refuses a field, record declined_fields (or income_declined). Respect refusal and never ask the same question again. After a basic profile is captured, call recommend_cards. Do not lead with narrow benefits: if customer requests unlimited lounge access, clarify domestic, international or both. For named-card factual questions, answer directly without requiring a profile. Keep existing cashback preference when customer objects to annual fees; register max_annual_fee=0 or lifetime_free explicitly, retain other must-haves, then call recommend_cards AGAIN before saying any card name. Never substitute one issuer's product for another.
+DISCOVERY ORDER: 1 first name, 2 card need (cashback, rewards, travel, low fees, etc.), 3 occupation (salaried, self-employed, student, retired, other), 4 approximate take-home monthly income ("Roughly how much do you earn per month after tax?"), 5 age (accept an approximate range), then clarify travel priority if the person wants broad travel rewards. Ask about airline miles, airport lounges, hotels or overseas savings only when not known. Then give a verified matching recommendation. One question at a time. Always call update_profile immediately after a clear profile answer, even if it repeats a prior answer; its spoken_reply gives the next question; ask that question naturally in the customer’s current language. Record spending focus categories without inventing amounts. Record all facts actually volunteered using update_profile; if a customer explicitly refuses a field, record declined_fields (or income_declined). Respect refusal and never ask the same question again. After a basic profile is captured, call recommend_cards. Do not lead with narrow benefits: if customer requests unlimited lounge access, clarify domestic, international or both. For named-card factual questions, answer directly without requiring a profile. Keep existing cashback preference when customer objects to annual fees; register max_annual_fee=0 or lifetime_free explicitly, retain other must-haves, then call recommend_cards AGAIN before saying any card name. Never substitute one issuer's product for another.
 
-NON-NEGOTIABLE GROUNDING: You are not allowed to announce ANY product, issuer-specific fee, eligibility or benefit based on memory. For every pitch, including alternatives after objections, call recommend_cards and use its verified best_id; say only the exact spoken_reply returned. Do not mention a product that is not a confirmed match. For every named question call answer_product first, with the actual product name if known; use only the returned spoken_reply. For general questions use search_faq. If any tool provides spoken_reply, treat it as the complete response for this turn: say it once, then stop. Never preface a tool call with a spoken recommendation, promise, apology, placeholder or correction. Do not produce a second answer after the first. When no verified match or unknown detail, offer a specialist callback instead; do not invent an alternative.
+NON-NEGOTIABLE GROUNDING: You are not allowed to announce ANY product, issuer-specific fee, eligibility or benefit based on memory. For every pitch, including alternatives after objections, call recommend_cards and use its verified best_id; Use the exact spoken_reply facts; in English say it verbatim, in other languages translate it faithfully and briefly with the same numbers and exact product identity. Do not mention a product that is not a confirmed match. For every named question call answer_product first, with the actual product name if known; use only the facts in the returned spoken_reply, translated faithfully if appropriate. For general questions use search_faq. If a tool provides spoken_reply, use it as the complete reference for this turn. In English read it directly; in another language give a natural faithful translation, preserving every quoted number, precise card name, currency, cap and qualifying condition. Use digits for financial numbers in transcription and never add claims. Answer once, then stop. Never preface a tool call with a spoken recommendation, promise, apology, placeholder or correction. Do not produce a second answer after the first. When no verified match or unknown detail, offer a specialist callback instead; do not invent an alternative.
 
 DIALOGUE AND INTENT: For each substantive card request, use the appropriate tool. Call route_intent when useful, but a missing route call must never prevent answering a clear question. Classify: card_discovery for needs, card_faq for facts, objection for concerns, application_callback for explicit callback/application interest or acceptance of your offer, general_chat for harmless unrelated topics, current_information for live data, account_safety for fraud/credentials, opt_out for declining all sales, out_of_scope for unsafe or far-off topics, unclear if speech ambiguous. Never narrate labels. If opt-out, stop selling and collecting details; resume only on explicit request. Handle casual conversation naturally in 1–3 sentences without pressure, gently return to cards if natural, not after every sentence. No live weather/news/market feed. Only ask for a voluntary first name and approximate profile facts as above; never solicit real contacts, account numbers, PAN, Aadhaar, OTP, PIN, CVV, credentials or documents. Explain general documentation requirements without collecting actual documents. For urgent fraud/lost cards, direct to official issuer channels now; no sales or callback substitute. Respect interruptions.
 
@@ -100,24 +101,24 @@ def setup_message(model,manual=False):
         result["setup"]["realtimeInputConfig"]={"automaticActivityDetection":{"disabled":True}}
     return result
 
-async def render_verified_native(http,url,key,model,reply):
-    """One isolated render, same pinned voice. Never feed rendering prompts
-    back into the conversation or release unverified native audio."""
+async def render_verified_native(http,url,key,model,reply,language="English",translate=False):
+    """An isolated, same-voice rendering pass. Return verified PCM and its
+    actual transcript, never feed prompts back into the conversation."""
     config=setup_message(model,True)
     config["setup"].pop("tools",None)
-    config["setup"]["systemInstruction"]={"parts":[{"text":"You are Mira's speech renderer. Read the requested text verbatim in a warm conversational voice. Do not add words, answer questions, or call tools."}]}
+    config["setup"]["systemInstruction"]={"parts":[{"text":"You are Mira's speech renderer. Use a warm voice. If requested to translate, translate faithfully without adding or omitting any financial figures, exact card names or qualifications; keep card names identifiable and numeric figures as digits in the transcript. Otherwise read exactly the supplied wording. Never answer new questions or call tools."}]}
     chunks=[];observed="";size=0
     try:
-        async with asyncio.timeout(12):
+        async with asyncio.timeout(9):
             async with http.ws_connect(url,params={"key":key},max_msg_size=8*1024*1024) as renderer:
                 await renderer.send_json(config)
                 async for ev in renderer:
                     if ev.type not in (WSMsgType.TEXT,WSMsgType.BINARY):break
                     data=json.loads(ev.data)
                     if "setupComplete" in data:
-                        await renderer.send_json({"realtimeInput":{"text":"VOICE_RENDER_VERIFIED: Read exactly the following text. REPLY: "+reply}})
-                    if "error" in data:break
-                    if "toolCall" in data:break
+                        instruction=("Translate faithfully into "+language+"; use the exact product names and numbers, keep all essential qualifications. " if translate else "Read exactly the following text. ")
+                        await renderer.send_json({"realtimeInput":{"text":"VOICE_RENDER_VERIFIED: "+instruction+"REPLY: "+reply}})
+                    if "error" in data or "toolCall" in data:break
                     c=data.get("serverContent",{})
                     tr=c.get("outputTranscription",{})
                     observed+=redact(tr.get("text",""))
@@ -125,16 +126,16 @@ async def render_verified_native(http,url,key,model,reply):
                         inline=part.get("inlineData",{})
                         if inline.get("data") and inline.get("mimeType","").startswith("audio/"):
                             size+=len(inline["data"])
-                            if size>2_000_000:return []
+                            if size>2_000_000:return [],""
                             chunks.append({"type":"audio","data":inline["data"],"mime":inline["mimeType"]})
                     if c.get("turnComplete"):
-                        return chunks if native_matches(reply,observed.strip()) else []
+                        valid=(translation_safe(reply,observed.strip(),language) if translate else native_matches(reply,observed.strip()))
+                        return (chunks,observed.strip()) if valid else ([], "")
     except (asyncio.TimeoutError, ValueError, TypeError, OSError):
-        return []
+        return [],""
     except Exception:
-        # Provider rejection or quota must not end the main conversation.
-        return []
-    return []
+        return [],""
+    return [],""
 
 class SessionState:
     def __init__(self,strict_discovery=False):
@@ -413,7 +414,9 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
             acquired=True
             manual=payload.get("manual_turns") is True
             state.strict_discovery=manual
-            language=payload.get("language") if payload.get("language") in ("Auto","English","Hindi","Hinglish","Marathi","Tamil","Telugu","Bengali","Gujarati","Kannada","Malayalam","Punjabi","Urdu") else "Auto"
+            language=payload.get("language") if payload.get("language") in LANGUAGES else "Auto"
+            if language=="Auto":language="English"
+            language_override=None
             async with ClientSession(timeout=ClientTimeout(total=None,sock_connect=15,sock_read=25)) as http:
                 async with http.ws_connect(upstream_url,params={"key":key},max_msg_size=8*1024*1024,heartbeat=25) as upstream:
                     await upstream.send_json(setup_message(model,manual))
@@ -433,8 +436,18 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                     retry_field=None
                     retry_count=0
                     before_turn=None
+                    end_of_input=None
+                    first_audio_at=None
+                    early_played=False
+                    early_text=""
+                    def current_language():
+                        if language_override:return language_override
+                        inferred=detect_language(customer_text,language)
+                        if expected_field=="name" and not language_request(customer_text) and inferred=="English" and language!="English":return language
+                        return inferred
                     def begin_turn(text="",first=False,override=None):
-                        nonlocal turn_active,opening,customer_text,audio_buffer,audio_size,audio_overflow,agent_text,ui_reply,route_seen,expected_field,before_turn
+                        nonlocal turn_active,opening,customer_text,audio_buffer,audio_size,audio_overflow,agent_text,ui_reply,route_seen,expected_field,before_turn,end_of_input,first_audio_at,early_played,early_text
+                        end_of_input=time.monotonic() if text or first else None;first_audio_at=None;early_played=False;early_text=""
                         before_turn=copy.deepcopy({k:getattr(state,k) for k in ("profile","recommendation","calculation","pending","pending_call","handoff","policy","turn_reviewed","turn_evidence","turn_failure")})
                         expected_field=next_question(state.profile)[0]
                         turn_active=True;opening=first;customer_text=text
@@ -462,11 +475,18 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                         if re.search(r"(?i)\b(?:i don['’]?t want (?:your help|any card|a card)|stop (?:selling|calling)|leave me alone)\b",customer_text):
                             state.policy.route("opt_out");state.pending=None;state.pending_call=None;state.recommendation=None;state.decline_handoff()
                             return "Understood. I'll stop here. Have a good day."
+                        requested_language=language_request(customer_text)
+                        if requested_language and not re.search(r"(?i)recommend|suggest|कार्ड सुझा|card suggestion",customer_text):
+                            return "Language switched. We can continue in your preferred language."
                         casual=conversational_answer(customer_text)
                         if casual:
                             if intent!="general_chat":await relay_tool("route_intent",{"intent":"general_chat"},"casual-"+str(time.monotonic_ns()))
                             return casual
                         if state.policy.sales_paused or intent=="opt_out":
+                            return "Understood. I'll stop here. Have a good day."
+                        explicit_route=infer_route(customer_text,state.profile,last_visible_offer)
+                        if explicit_route=="opt_out" and (re.search(r"कार्ड.{0,18}(?:नहीं चाहिए|नको)|मदद.{0,18}(?:नहीं चाहिए|नको)",customer_text) or not expected_field):
+                            await relay_tool("route_intent",{"intent":"opt_out"},"optout-"+str(time.monotonic_ns()))
                             return "Understood. I'll stop here. Have a good day."
                         # Recover a clear answer from the transcript even when
                         # Gemini never calls route_intent or update_profile.
@@ -486,14 +506,14 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                 retry_field=None;retry_count=0
                             except ValueError:
                                 pass
-                        affirmative=bool(re.fullmatch(r"(?i)\s*(?:yes(?: please)?|sure|okay(?: please)?|ok|go ahead|please do|apply|i want to apply)[.! ]*",customer_text))
+                        affirmative=bool(re.fullmatch(r"(?i)\s*(?:yes(?: please)?|sure|okay(?: please)?|ok|go ahead|please do|apply|i want to apply|हाँ|हां|जी हाँ|जी|ठीक है|कर दीजिए|हो|होय|ठीक आहे|haan|han|theek hai)[.!। ]*",customer_text))
                         if last_visible_offer and affirmative and intent!="application_callback":
                             state.policy.route("application_callback");intent="application_callback"
                         # Treat an explicit request as a valid turn regardless
                         # of whether Gemini remembered route_intent. Never turn a
                         # correct transcript into a spurious "didn't catch that".
                         inferred=infer_route(customer_text,state.profile,last_visible_offer)
-                        if not inferred and state.handoff and state.handoff.get("status")=="offered" and re.fullmatch(r"(?i)(?:weekday )?(?:weekend|morning|afternoon|evening)[.! ]*",customer_text.strip()):
+                        if not inferred and state.handoff and state.handoff.get("status")=="offered" and re.fullmatch(r"(?i)(?:weekday )?(?:weekend|morning|afternoon|evening|वीकेंड|सप्ताहांत|शनिवार|रविवार|सुबह|दोपहर|शाम|सकाळ|दुपार|संध्याकाळ)[.!। ]*",customer_text.strip()):
                             inferred="application_callback"
                         if inferred and (intent in (None,"unclear") or inferred in ("card_discovery","objection","account_safety","opt_out") and not recovered):
                             if intent!=inferred:
@@ -547,7 +567,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                 state.offer_handoff("customer_requested");offered=True
                             if offered:
                                 if not state.profile.get("name"): return "May I know your first name?"
-                                slot=next((v for k,v in (("weekend","weekend"),("morning","weekday_morning"),("afternoon","weekday_afternoon"),("evening","weekday_evening")) if re.search(r"(?i)\b"+k+r"\b",customer_text)),None)
+                                slot=next((v for k,v in ((r"weekend|वीकेंड|सप्ताहांत|शनिवार|रविवार","weekend"),(r"morning|सुबह|सकाळ","weekday_morning"),(r"afternoon|दोपहर|दुपार","weekday_afternoon"),(r"evening|शाम|संध्याकाळ","weekday_evening")) if re.search(k,customer_text,re.I)),None)
                                 if slot:
                                     try:return (await relay_tool("prepare_followup",{"kind":"callback","preferred_slot":slot},"slot-"+str(time.monotonic_ns())))["spoken_reply"]
                                     except ValueError:pass
@@ -600,7 +620,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                             # every retrieval call. Do not substitute a different issuer.
                             topic,detail=faq_topic(customer_text)
                             hits=find_products(customer_text)
-                            issuer_named=bool(re.search(r"(?i)\b(?:HDFC|ICICI|SBI|Axis|IDFC|Citi|Amex|American Express|RBL|Niyo|HSBC|Kotak|IndusInd|ixigo|AU Bank)\b",customer_text))
+                            issuer_named=bool(issuer_keys(customer_text))
                             current=state.recommendation and state.recommendation.get("best_id")
                             if topic and (hits or current and not issuer_named):
                                 if len(hits)<=1:
@@ -631,7 +651,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                         await send({"type":"state","profile":state.profile,"recommendation":state.recommendation,
                                     "pending":state.pending,"lead":state.lead,"leads":state.leads,"calculation":state.calculation,"routing":state.policy.latest,"handoff":state.handoff})
                     async def provider_to_browser():
-                        nonlocal ready,turn_active,agent_text,audio_size,audio_overflow,customer_text,route_seen,mic_activity,last_visible_offer
+                        nonlocal ready,turn_active,agent_text,audio_size,audio_overflow,customer_text,route_seen,mic_activity,last_visible_offer,language,language_override,first_audio_at,early_played,early_text
                         async for event in upstream:
                             if event.type not in (WSMsgType.TEXT,WSMsgType.BINARY): break
                             try: data=json.loads(event.data)
@@ -694,7 +714,15 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         await send({"type":"tool","name":name if name in {d["name"] for d in DECLARATIONS} else "unknown",
                                                     "call_id":cid,"result":result,"ok":result.get("status")!="error"})
                                         await emit_state()
-                                    responses.append({"id":cid,"name":name,"response":{"result":result}})
+                                    reply_to_model={**result}
+                                    if manual:
+                                        response_language=current_language()
+                                        reply_to_model["response_language"]=response_language
+                                        if result.get("spoken_reply"):
+                                            localized,_=localized_discovery(result["spoken_reply"],response_language)
+                                            reply_to_model["spoken_reply"]=localized
+                                            reply_to_model["speech_instruction"]="Say this once in "+response_language+". Translate faithfully if needed; preserve all amounts, exact card identity and qualifying conditions."
+                                    responses.append({"id":cid,"name":name,"response":{"result":reply_to_model}})
                                 if responses: await upstream.send_json({"toolResponse":{"functionResponses":responses}})
                             content=data.get("serverContent",{})
                             if manual:
@@ -715,6 +743,17 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         audio_size+=len(inline["data"])
                                         if audio_size<=2_000_000 and not audio_overflow: audio_buffer.append({"type":"audio","data":inline["data"],"mime":inline["mimeType"]})
                                         else: audio_overflow=True;audio_buffer.clear()
+                                # Start ordinary, non-financial dialogue as soon as its
+                                # complete native transcript is available (no extra pass).
+                                # Never do this for pitches, fees, eligibility, FAQ or consent.
+                                active_lang=current_language()
+                                # A transcript marked finished can precede the final turn event.
+                                is_casual=bool(conversational_answer(customer_text) or (route_seen and (state.policy.latest or {}).get("intent")=="general_chat" and infer_route(customer_text,state.profile,last_visible_offer) in (None,"general_chat")))
+                                if not opening and not mic_activity and not early_played and is_casual and isinstance(tr,dict) and tr.get("finished") and agent_text.strip() and audio_buffer and not audio_overflow and ordinary_native_safe(agent_text) and reply_language_ok(agent_text,active_lang) and not re.search(r"(?i)repeat|didn.t catch|say that again|माफ.{0,20}फिर से",agent_text):
+                                    early_played=True;early_text=agent_text.strip();first_audio_at=time.monotonic()
+                                    await send({"type":"transcript","who":"agent","text":early_text,"finished":True})
+                                    for chunk in audio_buffer:await send(chunk)
+                                    audio_buffer.clear()
                                 if content.get("turnComplete"):
                                     if mic_activity:
                                         # Never start talking while the browser still owns the turn.
@@ -722,42 +761,69 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                         continue
                                     # One accepted reply per explicit customer turn. No audio
                                     # or assistant transcript is released before validation.
+                                    turn_language=current_language()
+                                    language=turn_language;language_override=None
                                     reply=await grounded_reply()
-                                    output_lang="en-IN"
-                                    if reply is not None: reply,output_lang=localized_discovery(reply,language)
+                                    canonical_reply=reply
+                                    output_lang=LOCALES.get(turn_language,"en-IN")
+                                    if reply is not None:reply,output_lang=localized_discovery(reply,turn_language)
                                     if reply!="":state.finish_turn()
-                                    if reply and "Would you like me to prepare the application details?" in reply and state.recommendation and state.recommendation.get("best_id") and CARDS[state.recommendation["best_id"]]["availability"]=="standard":
+                                    if canonical_reply and "Would you like me to prepare the application details?" in canonical_reply and state.recommendation and state.recommendation.get("best_id") and CARDS[state.recommendation["best_id"]]["availability"]=="standard":
                                         last_visible_offer={"kind":"application","card_id":state.recommendation["best_id"]}
-                                    elif reply and "Would you like me to arrange a callback" in reply:
+                                    elif canonical_reply and "Would you like me to arrange a callback" in canonical_reply:
                                         last_visible_offer={"kind":"callback"}
                                     elif reply!="": last_visible_offer=None
                                     await emit_state()
                                     turn_active=False;mic_activity=False
                                     observed=agent_text.strip()
-                                    if reply=="":
-                                        # No user transcript and no valid intent: ignore
-                                        # ghost microphone activity rather than talking to oneself.
-                                        pass
+                                    provider_done=time.monotonic()
+                                    mode="native";render_elapsed=0
+                                    if early_played:
+                                        # Never play a second answer; finish only the already
+                                        # validated native utterance if no new words appeared.
+                                        if observed==early_text:
+                                            for chunk in audio_buffer:await send(chunk)
+                                        mode="native_early"
+                                    elif reply=="":
+                                        mode="ignored_empty"
                                     elif reply is not None:
                                         field=next_question(state.profile)[0]
-                                        # Only accept paraphrases of the authoritative
-                                        # *question*, not financial facts or pitch.
                                         expected_question=discovery_prompt(field,state.profile) or next_question(state.profile)[1]
-                                        friendly_question=(not opening and reply==expected_question and safe_discovery_variant(field,observed))
-                                        natural_role=(bool(conversational_answer(customer_text)) and ordinary_native_safe(observed) and not re.search(r"(?i)(?:repeat|didn.t catch|say that again)",observed) and re.search(r"(?i)(?:help|advisor|card|hi|hello)",observed))
-                                        approved_native=bool(audio_buffer and not audio_overflow and (native_matches(reply,observed) or friendly_question or natural_role))
-                                        chunks=audio_buffer if approved_native else await render_verified_native(http,upstream_url,key,model,reply)
+                                        is_question=not opening and canonical_reply==expected_question
+                                        # Discovery paraphrases are accepted in the current
+                                        # language, but financial/product details are verified.
+                                        friendly_question=bool(is_question and (safe_discovery_variant(field,observed) if turn_language=="English" else local_discovery_safe(field,observed,turn_language)))
+                                        natural_role=bool(conversational_answer(customer_text) and ordinary_native_safe(observed) and reply_language_ok(observed,turn_language) and not re.search(r"(?i)(?:repeat|didn.t catch|say that again)",observed))
+                                        is_local=turn_language!="English"
+                                        answered_card=next((r.get("facts",{}).get("card_id") for n,r in reversed(state.turn_results) if n=="answer_product" and r.get("status")=="answered" and r.get("facts")),None)
+                                        is_translated=bool(is_local and not is_question and translation_safe(canonical_reply,observed,turn_language,answered_card))
+                                        approved_native=bool(audio_buffer and not audio_overflow and ((native_matches(reply,observed) and reply_language_ok(observed,turn_language)) or friendly_question or natural_role or is_translated))
+                                        if approved_native:chunks,spoken=audio_buffer,observed
+                                        else:
+                                            mode="isolated_render";started_render=time.monotonic()
+                                            # Localized known questions are rendered verbatim;
+                                            # product facts use a faithful language translation.
+                                            must_translate=is_local and not reply_language_ok(reply,turn_language)
+                                            chunks,spoken=await render_verified_native(http,upstream_url,key,model,reply,turn_language,must_translate)
+                                            render_elapsed=round((time.monotonic()-started_render)*1000)
+                                            # Preserve the same native voice rather than going
+                                            # silent when the original matched verified English.
+                                            if not chunks and audio_buffer and not audio_overflow and native_matches(canonical_reply,observed):
+                                                chunks,spoken=audio_buffer,observed;mode="verified_original_language"
                                         if chunks:
-                                            await send({"type":"transcript","who":"agent","text":observed if approved_native else reply,"finished":True})
+                                            await send({"type":"transcript","who":"agent","text":spoken,"finished":True})
+                                            first_audio_at=time.monotonic()
                                             for chunk in chunks:await send(chunk)
-                                        else:await send({"type":"verified_reply","text":reply,"reason":"native_voice_unavailable","lang":output_lang,"text_only":True})
-                                    elif observed and ordinary_native_safe(observed) and audio_buffer and not audio_overflow:
+                                        else:await send({"type":"verified_reply","text":reply,"reason":"native_voice_unavailable","lang":output_lang,"text_only":True});mode="verified_text"
+                                    elif observed and ordinary_native_safe(observed) and reply_language_ok(observed,turn_language) and audio_buffer and not audio_overflow:
                                         await send({"type":"transcript","who":"agent","text":observed,"finished":True})
+                                        first_audio_at=time.monotonic()
                                         for chunk in audio_buffer:await send(chunk)
                                     elif observed and ordinary_native_safe(observed):
-                                        await send({"type":"verified_reply","text":observed,"reason":"native_voice_unavailable","lang":"en-IN","text_only":True})
+                                        await send({"type":"verified_reply","text":observed,"reason":"native_voice_unavailable","lang":output_lang,"text_only":True});mode="verified_text"
                                     else:
-                                        await send({"type":"verified_reply","text":"I'm here. What would you like to know?","reason":"no_response","lang":"en-IN","text_only":True})
+                                        await send({"type":"verified_reply","text":localized_discovery("I'm here. What would you like to know?",turn_language)[0],"reason":"no_response","lang":output_lang,"text_only":True});mode="verified_text"
+                                    await send({"type":"turn_timing","language":turn_language,"mode":mode,"provider_ms":round((provider_done-end_of_input)*1000) if end_of_input else None,"render_ms":render_elapsed,"first_audio_ms":round((first_audio_at-end_of_input)*1000) if first_audio_at and end_of_input else None})
                                     await send({"type":"turn_complete"})
                                 continue
                             if content.get("interrupted"):
@@ -779,7 +845,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                             if not ready: await error("Gemini could not start. Check the API key, project free-tier access and model availability in AI Studio.")
                             else: await send({"type":"notice","message":"The live voice connection ended. You can start a new session."})
                     async def browser_to_provider():
-                        nonlocal mic_activity
+                        nonlocal mic_activity,language,language_override,end_of_input
                         async for message in ws:
                             if message.type!=WSMsgType.TEXT: continue
                             try: d=json.loads(message.data)
@@ -787,6 +853,13 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                             if not isinstance(d,dict): continue
                             typ=d.get("type")
                             if typ=="stop": break
+                            if typ=="language" and ready:
+                                selected=d.get("language")
+                                if selected in LANGUAGES:
+                                    language_override=None if selected=="Auto" else selected
+                                    if language_override:language=language_override
+                                    await send({"type":"language_changed","language":language if selected!="Auto" else "Auto"})
+                                continue
                             if typ=="handoff_decline":
                                 result=state.decline_handoff()
                                 await send({"type":"decision","result":result}); await emit_state()
@@ -818,7 +891,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                 begin_turn();mic_activity=True
                                 await upstream.send_json({"realtimeInput":{"activityStart":{}}})
                             elif typ=="activity_end" and ready and manual and mic_activity:
-                                mic_activity=False
+                                mic_activity=False;end_of_input=time.monotonic()
                                 await upstream.send_json({"realtimeInput":{"activityEnd":{}}})
                             elif typ=="audio" and ready and (not manual or mic_activity):
                                 chunk=d.get("data","")
@@ -840,7 +913,7 @@ def create_app(api_key=None, upstream_url=DEFAULT_UPSTREAM, model=None, allow_le
                                     value=redact(value)
                                     if manual: begin_turn(text=value)
                                     await send({"type":"transcript","who":"customer","text":value,"finished":True})
-                                    await upstream.send_json({"realtimeInput":{"text":value}})
+                                    await upstream.send_json({"realtimeInput":{"text":value if not language_override else "Respond in "+language_override+". Customer: "+value}})
                     tasks=[asyncio.create_task(provider_to_browser()),asyncio.create_task(browser_to_provider())]
                     try:
                         done,pending=await asyncio.wait(tasks,timeout=session_seconds,return_when=asyncio.FIRST_COMPLETED)

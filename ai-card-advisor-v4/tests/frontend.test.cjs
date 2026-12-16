@@ -205,8 +205,9 @@ test("explicit speech turn waits for sustained speech, preserves pauses and bloc
  for(let i=0;i<20;i++)frame(.002); // 800 ms pause is not end of turn
  assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,0);
  frame(.12);
- for(let i=0;i<38;i++)frame(.002);
- assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,1);
+ for(let i=0;i<24;i++)frame(.002);
+ assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,0);
+ frame(.002);assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,1);
  for(let i=0;i<15;i++)frame(.12); // don't send speech or speaker echo while waiting
  assert.equal(ws.sent.filter(m=>m.type==="activity_start").length,1);
 });
@@ -227,4 +228,15 @@ test("female fallback refuses an unknown or male browser default",async()=>{
  ws.receive({type:"verified_reply",text:"Thanks. Roughly how much do you earn per month after tax?",lang:"en-IN"});ws.receive({type:"turn_complete"});
  assert.equal(h.run("utterances.length"),0);assert.match(h.run("messages[0].text"),/Roughly how much/);
  assert.equal(h.run("synthSpeaking"),false);
+});
+
+test("language can change live without starting a second session",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});ws.receive({type:"turn_complete"});
+ assert.equal(h.get("language").disabled,false);
+ h.get("language").value="Hindi";await h.get("language").fire("change");
+ assert.deepEqual(ws.sent.at(-1),{type:"language",language:"Hindi"});
+ ws.receive({type:"language_changed",language:"Hindi"});ws.receive({type:"turn_timing",language:"Hindi",mode:"native",provider_ms:800,render_ms:0,first_audio_ms:900});ws.receive({type:"turn_complete"});
+ assert.equal(h.createdSockets.length,1);
+ assert.match(h.get("voiceDetail").textContent,/Hindi/);
 });
