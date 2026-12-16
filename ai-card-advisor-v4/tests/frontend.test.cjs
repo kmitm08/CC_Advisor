@@ -178,3 +178,17 @@ test("sample customer can select an alternative eligible card for application",a
  h.get("leadKind").value="application";h.get("leadCard").value="hdfc_millennia";h.get("leadAlias").value="Sam";await h.get("followupForm").fire("submit");
  assert.match(h.get("followup").innerHTML,/Millennia Credit Card/);await h.get("confirmLead").fire("click");assert.match(h.get("followup").innerHTML,/Simulated application confirmed/);
 });
+test("name and income are rendered and captured first name prefills the follow-up",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"state",profile:{name:"Sam",income:310000},handoff:{status:"offered",reason:"customer_requested",reason_label:"Customer requested callback."}});
+ assert.match(h.get("profileGrid").innerHTML,/First name.*Sam/);assert.match(h.get("profileGrid").innerHTML,/3,10,000/);
+ assert.equal(h.get("leadAlias").value,"Sam");
+ ws.receive({type:"state",profile:{name:"Sam",income_declined:true}});
+ assert.match(h.get("profileGrid").innerHTML,/Not shared/);
+});
+test("text-only connection proceeds even if browser audio resume never completes",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ h.run("AudioContext.prototype.resume = () => new Promise(() => {})");
+ await h.get("textStartBtn").fire("click");assert.ok(h.createdSockets[0]);
+});

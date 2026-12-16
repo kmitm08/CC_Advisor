@@ -44,7 +44,7 @@ function renderRecommendation(){const el=$("recommendation"),badge=$("matchBadge
   }
   if(!recommendation||recommendation.status==="needs_information"){
     badge.textContent=Object.keys(profile).length?"Collecting details":"Awaiting profile";
-    el.innerHTML='<div class="empty-card"><div class="card-placeholder"><span>✳ aster</span><span>REAL CARDS · VERIFIED SOURCES</span></div><h3>Let’s get to know you</h3><p>Tell Mira what benefits matter and where you spend. No personal information needed.</p></div>'+(calculation?calcResult(calculation):"");return;
+    el.innerHTML='<div class="empty-card"><div class="card-placeholder"><span>✳ aster</span><span>REAL CARDS · VERIFIED SOURCES</span></div><h3>Let’s get to know you</h3><p>Tell Mira what benefits matter and where you spend. Share your card preferences and approximate income to find a suitable match.</p></div>'+(calculation?calcResult(calculation):"");return;
   }
   const best=recommendation.cards.find(r=>r.card.id===recommendation.best_id);
   if(!best){badge.textContent="No suitable match";el.innerHTML='<div class="empty-card"><h3>No suitable card identified</h3><p>A new card may not be beneficial. Mira can discuss alternatives.</p></div>';return;}
@@ -52,7 +52,7 @@ function renderRecommendation(){const el=$("recommendation"),badge=$("matchBadge
   badge.textContent=c.availability==="invitation_only"?"Benefit fit · invitation only":currentMode==="sample"?"Sample match":"Lifestyle match";
   el.innerHTML=`<div class="recommend-top">${cardArt(c)}<div class="recommend-info"><h3>${esc(c.name)}</h3><p>${esc(c.bank)} · ${esc(c.tag)}</p><p class="reward-copy">${esc(c.reward_summary)}</p></div></div><p class="fee-copy">${esc(c.fee_note)}</p><p class="smallprint">${esc(c.eligibility_note)} Not an approval.</p><p class="smallprint">${esc(c.availability_note||"")}</p><div class="source-links">${sourceLinks(c)}</div>${best.requirement_checks?.length?`<div class="requirement-block"><b>Confirmed requirements</b><ul>${best.requirement_checks.map(x=>`<li>✓ ${esc(x.requirement)} · ${esc(x.evidence)}</li>`).join("")}</ul></div>`:""}<p class="compare-title">OTHER POSSIBLE MATCHES</p><div class="mini-compare">${alternatives.map(r=>`<div class="alt-match"><b>${esc(r.card.name)}</b><span>${esc(r.fit)}${r.card.availability==="invitation_only"?" · invitation only":""}</span></div>`).join("")}</div><p class="smallprint">${esc(recommendation.note)}</p>${calculation?'<h4>Latest calculation</h4>'+calcResult(calculation):""}`;
 }
-function renderProfile(){const fields=[["Age",profile.age==null?"—":profile.age+" years"],["Monthly income",rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"]];
+function renderProfile(){const fields=[["First name",profile.name||"—"],["Age",profile.age==null?"—":profile.age+" years"],["Monthly income",profile.income_declined?"Not shared":rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"]];
   $("profileGrid").innerHTML=fields.map(([k,v])=>`<div class="field"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
   const labels=requirementLabels(profile.requirements);$("requirementBlock").classList.toggle("hidden",!labels.length);
   $("requirementBlock").innerHTML=labels.length?`<b>Non-negotiable requirements</b><ul>${labels.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`:"";
@@ -63,32 +63,32 @@ function renderProfile(){const fields=[["Age",profile.age==null?"—":profile.ag
 }
 function renderFollowup(){
   const panel=$("followupPanel"),el=$("followup");
-  panel.classList.toggle("hidden",!!routing?.sales_paused&&!lead);
-  if(lead&&!pending&&!(handoff?.status==="offered"&&lead.kind!=="callback")){el.innerHTML=(leads.length?leads:[lead]).map(item=>`<div class="followup-summary"><b>✓ Simulated ${esc(item.kind)} confirmed</b><p>${esc(item.alias)} · ${esc(item.card_name)}${item.preferred_slot?" · "+esc(pretty(item.preferred_slot)):""}</p><p>${esc(item.reason_label||"")} No real bank or executive was contacted.</p></div>`).join("");return;}
+  panel.classList.toggle("hidden",(!!routing?.sales_paused&&!lead)||!(pending||lead||handoff?.status==="offered"||handoff?.status==="pending"||recommendation?.best_id));
+  if(lead&&!pending&&!(handoff?.status==="offered"&&lead.kind!=="callback")){el.innerHTML=(leads.length?leads:[lead]).map(item=>`<div class="followup-summary"><b>✓ Simulated ${esc(item.kind)} confirmed</b><p>${esc(item.name||item.alias)} · ${esc(item.card_name)}${item.preferred_slot?" · "+esc(pretty(item.preferred_slot)):""}</p><p>${esc(item.reason_label||"")} No real bank or executive was contacted.</p></div>`).join("");return;}
   if(pending){
-    el.innerHTML=`<b>Review your simulated ${esc(pending.kind)} request</b><p>Alias: ${esc(pending.alias)} · ${esc(pending.card_name)}</p>${pending.preferred_slot?"<p>Preferred time: "+esc(pretty(pending.preferred_slot))+"</p>":""}<p>${esc(pending.reason_label||"")} Confirm only if these fictional details are correct. No real request will be sent.</p><div class="followup-actions"><button class="primary-btn" id="confirmLead">Confirm simulation</button><button class="secondary-btn" id="declineLead">${endRequested?"Cancel and end":"Cancel"}</button></div>`;
+    el.innerHTML=`<b>Review your simulated ${esc(pending.kind)} request</b><p>Name: ${esc(pending.name||pending.alias)} · ${esc(pending.card_name)}</p>${pending.preferred_slot?"<p>Preferred time: "+esc(pretty(pending.preferred_slot))+"</p>":""}<p>${esc(pending.reason_label||"")} Confirm only if these details are correct. No real request will be sent.</p><div class="followup-actions"><button class="primary-btn" id="confirmLead">Confirm simulation</button><button class="secondary-btn" id="declineLead">${endRequested?"Cancel and end":"Cancel"}</button></div>`;
     $("confirmLead")?.addEventListener("click",()=>decide(true));$("declineLead")?.addEventListener("click",()=>decide(false));return;
   }
   const required=handoff&&handoff.status==="offered";
-  const priorAlias=followupDraft?.alias||$("leadAlias")?.value||"", priorSlot=followupDraft?.preferred_slot||$("leadSlot")?.value||"weekend";
+  const priorAlias=followupDraft?.name||followupDraft?.alias||$("leadAlias")?.value||profile.name||"", priorSlot=followupDraft?.preferred_slot||$("leadSlot")?.value||"weekend";
   const best=recommendation?.cards?.find(r=>r.card.id===recommendation.best_id);
   const eligibleChoices=(recommendation?.cards||[]).filter(r=>r.shortlisted&&r.card.availability==="standard"&&r.card.product_type==="credit_card");
   const applicationAllowed=eligibleChoices.length>0&&(ready||currentMode==="sample");
   const priorCard=$("leadCard")?.value||followupDraft?.card_id||best?.card.id||eligibleChoices[0]?.card.id;
   const priorKind=$("leadKind")?.value;
   const kind=required||!applicationAllowed?"callback":priorKind==="application"?"application":"callback";
-  el.innerHTML=`<div class="${required?"handoff-required":"handoff-neutral"}"><b>${required?"A human specialist can help":"Interested in a card or need more help?"}</b><p>${required?esc(handoff.reason_label)+" Let's prepare a simulated callback, even if we haven't selected a card.":"Prepare a fictional application or request a specialist callback. No real contact details."}</p></div><form id="followupForm" class="followup-form"><label for="leadKind">Next step</label><select id="leadKind"><option value="callback">Executive callback</option>${applicationAllowed&&!required?'<option value="application">Start simulated application</option>':""}</select>${applicationAllowed&&!required?`<div id="leadCardWrap" class="${kind==="application"?"":"hidden"}"><label for="leadCard">Card for application</label><select id="leadCard">${eligibleChoices.map(r=>`<option value="${esc(r.card.id)}">${esc(r.card.name)}</option>`).join("")}</select></div>`:""}<label for="leadAlias">Fictional name / alias</label><input id="leadAlias" maxlength="40" placeholder="e.g. Sam" required><label for="leadSlot">Preferred callback window</label><select id="leadSlot"><option value="weekday_morning">Weekday morning</option><option value="weekday_afternoon">Weekday afternoon</option><option value="weekday_evening">Weekday evening</option><option value="weekend">Weekend</option></select><div class="followup-actions"><button type="submit" id="prepareLead" class="primary-btn"${submittingFollowup?" disabled":""}>Review request</button>${required||endRequested?'<button type="button" id="skipHandoff" class="secondary-btn">'+(endRequested?"End without callback":"No thanks")+'</button>':""}</div></form>`;
+  el.innerHTML=`<div class="${required?"handoff-required":"handoff-neutral"}"><b>${required?"A human specialist can help":"Interested in a card or need more help?"}</b><p>${required?esc(handoff.reason_label)+" Let's prepare a simulated callback, even if we haven't selected a card.":"Prepare an application request or a specialist callback. No real contact details."}</p></div><form id="followupForm" class="followup-form"><label for="leadKind">Next step</label><select id="leadKind"><option value="callback">Executive callback</option>${applicationAllowed&&!required?'<option value="application">Start simulated application</option>':""}</select>${applicationAllowed&&!required?`<div id="leadCardWrap" class="${kind==="application"?"":"hidden"}"><label for="leadCard">Card for application</label><select id="leadCard">${eligibleChoices.map(r=>`<option value="${esc(r.card.id)}">${esc(r.card.name)}</option>`).join("")}</select></div>`:""}<label for="leadAlias">First name</label><input id="leadAlias" maxlength="40" placeholder="e.g. Sam" required><label for="leadSlot">Preferred callback window</label><select id="leadSlot"><option value="weekday_morning">Weekday morning</option><option value="weekday_afternoon">Weekday afternoon</option><option value="weekday_evening">Weekday evening</option><option value="weekend">Weekend</option></select><div class="followup-actions"><button type="submit" id="prepareLead" class="primary-btn"${submittingFollowup?" disabled":""}>Review request</button>${required||endRequested?'<button type="button" id="skipHandoff" class="secondary-btn">'+(endRequested?"End without callback":"No thanks")+'</button>':""}</div></form>`;
   $("leadKind").value=kind;$("leadAlias").value=priorAlias;$("leadSlot").value=priorSlot;
   if($("leadCard")&&eligibleChoices.some(r=>r.card.id===priorCard))$("leadCard").value=priorCard;
   $("leadKind").addEventListener("change",()=>{$("leadCardWrap")?.classList.toggle("hidden",$("leadKind").value!=="application");});
-  $("leadAlias").addEventListener("input",()=>{if(followupDraft)followupDraft.alias=$("leadAlias").value;});
+  $("leadAlias").addEventListener("input",()=>{if(followupDraft){followupDraft.alias=$("leadAlias").value;followupDraft.name=$("leadAlias").value;}});
   $("leadSlot").addEventListener("change",()=>{if(followupDraft)followupDraft.preferred_slot=$("leadSlot").value;});
   $("followupForm")?.addEventListener("submit",async e=>{
     e.preventDefault();if(submittingFollowup)return;
-    if(!$("acknowledge").checked){toast("Please acknowledge the fictional-data notice.");$("acknowledge").focus();return;}
+    if(!$("acknowledge").checked){toast("Please acknowledge the privacy notice.");$("acknowledge").focus();return;}
     const alias=$("leadAlias").value.trim(),kind=$("leadKind").value,slot=$("leadSlot").value;
-    if(!/^[A-Za-z][A-Za-z .'-]{0,39}$/.test(alias)){toast("Enter a fictional alphabetic alias, not contact details.");return;}
-    const args={kind,alias,preferred_slot:slot};
+    if(!/^\p{L}[\p{L}\p{M} .'’\-]{0,39}$/u.test(alias)){toast("Enter a first name, not contact details.");return;}
+    const args={kind,name:alias,alias,preferred_slot:slot};
     if(kind==="application"){const selected=$("leadCard")?.value||best?.card.id;if(!eligibleChoices.some(r=>r.card.id===selected)){toast("Choose an eligible card for this simulated application.");return;}args.card_id=selected;delete args.preferred_slot;}
     else if(handoff?.card_id)args.card_id=handoff.card_id;
     else if(best&&!required)args.card_id=best.card.id;
@@ -154,7 +154,7 @@ function renderAll(){renderAnswer();renderRecommendation();renderProfile();rende
 function eventLog(name,result,kind="event",ok=true){log.push({time:Date.now(),name,result,kind,ok});renderLog();renderMetrics();}
 function toB64(bytes){let s="";const arr=new Uint8Array(bytes);for(let i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s);}
 function stopAudio(){for(const source of nextAudioSources){try{source.stop();}catch{}}nextAudioSources.clear();playCursor=audioCtx?.currentTime||0;animateWave();}
-function playAudio(b64,mime){if(!audioCtx||audioCtx.state==="closed")return;let data;try{data=atob(b64);}catch{return;}if(data.length<2||data.length%2)return;const rate=Number(/rate=(\d+)/.exec(mime||"")?.[1]||24000);if(rate<8000||rate>96000)return;
+function playAudio(b64,mime){if(!audioCtx||audioCtx.state!=="running")return;let data;try{data=atob(b64);}catch{return;}if(data.length<2||data.length%2)return;const rate=Number(/rate=(\d+)/.exec(mime||"")?.[1]||24000);if(rate<8000||rate>96000)return;
   const count=Math.floor(data.length/2),buf=audioCtx.createBuffer(1,count,rate),arr=buf.getChannelData(0);
   for(let i=0;i<count;i++){let v=data.charCodeAt(i*2)|(data.charCodeAt(i*2+1)<<8);if(v>=32768)v-=65536;arr[i]=v/32768;}
   const src=audioCtx.createBufferSource();src.buffer=buf;src.connect(audioCtx.destination);
@@ -164,7 +164,7 @@ function playAudio(b64,mime){if(!audioCtx||audioCtx.state==="closed")return;let 
 }
 async function cleanup({notify=false,keepStatus=false}={}){voiceGeneration++;const old=socket;socket=null;active=false;starting=false;ready=false;muted=false;if(startTime&&!endTime)endTime=Date.now();clearInterval(timer);timer=null;stopAudio();if(worklet){worklet.port.onmessage=null;worklet.disconnect();worklet=null;}if(micNode){micNode.disconnect();micNode=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(audioCtx){const oldCtx=audioCtx;audioCtx=null;try{await oldCtx.close();}catch{}}if(old&&old.readyState===WebSocket.OPEN){try{old.send(JSON.stringify({type:"stop"}));old.close();}catch{}}else if(old&&old.readyState===WebSocket.CONNECTING)old.close();if(!fallbackMode&&pending){
  if(pending.kind==="callback"){
-   followupDraft={kind:"callback",alias:pending.alias,preferred_slot:pending.preferred_slot,card_id:pending.card_id};
+   followupDraft={kind:"callback",name:pending.name||pending.alias,alias:pending.name||pending.alias,preferred_slot:pending.preferred_slot,card_id:pending.card_id};
    handoff={status:"offered",reason:pending.reason||"customer_requested",reason_label:pending.reason_label||"Complete your specialist callback after the connection ended.",card_id:pending.card_id};
  }
  pending=null;endRequested=false;endingAfterDecision=false;
@@ -178,7 +178,7 @@ async function startVoice(textOnly=false){
   try{
     let ctx=null;
     if(window.AudioContext){
-      try{ctx=new AudioContext();audioCtx=ctx;await ctx.resume();}catch(err){if(!textOnly)throw err;}
+      try{ctx=new AudioContext();audioCtx=ctx;if(textOnly){ctx.resume().catch(()=>{});}else{await ctx.resume();}}catch(err){if(!textOnly)throw err;}
     }
     if(generation!==voiceGeneration||!starting)return;
     if(!textOnly){
@@ -213,7 +213,7 @@ async function startVoice(textOnly=false){
 $("startBtn").addEventListener("click",()=>startVoice(false));$("textStartBtn").addEventListener("click",()=>startVoice(true));$("endBtn").addEventListener("click",requestEnd);$("muteBtn").addEventListener("click",()=>{if(!ready)return;muted=!muted;worklet?.port.postMessage({enabled:!muted});stream?.getAudioTracks().forEach(t=>t.enabled=!muted);if(muted&&socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"audio_end"}));controls();toast(muted?"Microphone muted.":"Microphone active.");});
 $("textForm").addEventListener("submit",e=>{e.preventDefault();const text=$("textInput").value.trim();if(text&&ready&&socket?.readyState===WebSocket.OPEN){socket.send(JSON.stringify({type:"text",text}));$("textInput").value="";}});
 all("[data-persona]").forEach(b=>b.addEventListener("click",async()=>{if(active||starting)return;const generation=++sampleGeneration;try{const r=await fetch("/api/preview/"+b.dataset.persona);if(!r.ok)throw new Error("Sample failed");const data=await r.json();if(generation!==sampleGeneration||active||starting)return;resetData("sample");selectedPersona=b.dataset.persona;profile=data.profile;recommendation=data.recommendation;if(recommendation.status==="no_verified_match")handoff={status:"offered",reason:"no_verified_match",reason_label:"No featured card satisfies all confirmed requirements."};eventLog("sample_profile_loaded",profile,"sample");eventLog("sample_matching",recommendation,"sample");renderAll();status("Sample mode",recommendation.status==="no_verified_match"?"No verified match":"Sample recommendation ready","Deterministic preview — no voice or AI request.");toast("Sample profile evaluated. Open Evaluator to inspect the matching logic.");}catch{toast("Could not load the sample.");}}));
-$("downloadBtn").addEventListener("click",()=>{const result={prototype:"Aster Card Advisor",mode:currentMode,model:config?.model,voice_seconds:elapsed(),interruptions:interruptedCount,profile,recommendation,calculation,routing,handoff,verified_product_answer:latestAnswer,simulated_lead:lead,simulated_leads:leads.length?leads:(lead?[lead]:[]),events:log,notice:"Session-only fictional data and simulated requests. No real bank action. Raw audio and transcripts not included."};const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aster-session-summary.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("downloadBtn").addEventListener("click",()=>{const result={prototype:"Aster Card Advisor",mode:currentMode,model:config?.model,voice_seconds:elapsed(),interruptions:interruptedCount,profile,recommendation,calculation,routing,handoff,verified_product_answer:latestAnswer,simulated_lead:lead,simulated_leads:leads.length?leads:(lead?[lead]:[]),events:log,notice:"Session-only profile and simulated requests. No real bank action. Raw audio and transcripts not included."};const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aster-session-summary.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 function renderFaq(){if(!config)return;const query=$("faqSearch").value.toLowerCase().trim(), group=$("faqCategory").value;
  const rows=config.faq.filter(f=>(!group||f.group===group)&&(!query||[f.question,f.answer,...f.keywords].join(" ").toLowerCase().includes(query)));
  $("faqCount").textContent=rows.length+" of "+config.faq.length;

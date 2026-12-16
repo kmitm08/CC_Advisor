@@ -3,7 +3,7 @@ No independent classifier, extra API call or real-time data source.
 Only bounded labels are recorded; never user utterances/private reasoning.
 """
 ROUTES = {
-    "card_discovery": ("Card discovery", "Ask focused questions, record only confirmed fictional needs. Evaluate must-haves before suggesting products."),
+    "card_discovery": ("Card discovery", "Ask one focused question at a time. Capture a voluntary first name and approximate income (or explicit decline) before personalised recommendations. Evaluate must-haves first."),
     "card_faq": ("Product information", "Answer the actual question with verified rates, fees, thresholds and conditions. Links are supporting evidence only. Flag and offer an executive callback for any unresolved card detail."),
     "objection": ("Objection handling", "Acknowledge concern, answer with facts and compare trade-offs without pressure. If unresolved, flag it and offer an executive callback; allow no-card outcome."),
     "application_callback": ("Application or callback", "Only with explicit customer consent. Applications require a verified acquisition-ready matching card; executive callbacks do not require any selected card. Pending simulation needs UI confirmation."),

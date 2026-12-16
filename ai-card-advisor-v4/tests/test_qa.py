@@ -51,6 +51,7 @@ class DataQA(unittest.TestCase):
         s.tool("prepare_followup",{"kind":"callback","card_id":"sbi_cashback","alias":"Demo","preferred_slot":"weekend"},"l")
         s.tool("route_intent",{"intent":"card_discovery"},"r2")
         s.tool("set_requirements",{"must_have":["hotel_loyalty"]},"req")
+        s.tool("update_profile",{"income_declined":True},"income")
         self.assertIsNotNone(s.pending)
         self.assertEqual(s.tool("recommend_cards",{},"match")["status"],"recommended")
         self.assertTrue(s.decide(True)["consent"])
@@ -141,7 +142,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
                 if text=="Weather now?": calls=[call("route_intent",{"intent":"current_information"})]
                 elif text=="Tell a joke":calls=[call("route_intent",{"intent":"general_chat"})]
                 elif text=="Must have unlimited lounge and hotel status":
-                    calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["unlimited_international_lounge","hotel_loyalty"]}),call("recommend_cards",{})]
+                    calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["unlimited_international_lounge","hotel_loyalty"]}),call("update_profile",{"name":"Sam","income":310000,"age":35,"employment":"salaried"}),call("recommend_cards",{})]
                 elif text=="Replace requirements with zero forex":
                     calls=[call("route_intent",{"intent":"card_discovery"}),call("set_requirements",{"must_have":["zero_forex"]}),call("recommend_cards",{})]
                 elif text=="Schedule a callback":

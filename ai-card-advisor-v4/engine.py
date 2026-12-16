@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -9,7 +10,7 @@ CATALOGUE = json.loads((Path(__file__).parent / "catalogue.json").read_text())
 CARDS = {c["id"]: c for c in CATALOGUE["cards"]}
 CATEGORIES = ("online", "groceries", "dining", "travel", "other", "utility")
 PREFERENCES = ("cashback", "travel", "no_fee", "balanced", "upi", "amazon", "utility", "fuel")
-PROFILE_FIELDS = ("age", "income", "employment", "preference", "spend", "requirements")
+PROFILE_FIELDS = ("name", "age", "income", "income_declined", "employment", "preference", "spend", "requirements")
 REQUIREMENT_LABELS = {
     "unlimited_international_lounge":"Unlimited international lounge access",
     "unlimited_domestic_lounge":"Unlimited domestic lounge access",
@@ -48,16 +49,29 @@ def number(value, field, upper):
     if isinstance(value, bool) or not isinstance(value, (float, int)) or not 0 <= value <= upper or not math.isfinite(value):
         raise ValueError(f"{field} must be a number between 0 and {upper}")
     return round(value, 2)
+def clean_name(value):
+    if not isinstance(value,str): raise ValueError("Enter a first name, not contact details.")
+    value=unicodedata.normalize("NFC",value.strip())
+    if not (1<=len(value)<=40 and value[0].isalpha() and all(c.isalpha() or unicodedata.category(c).startswith("M") or c in " .'-’" for c in value)):
+        raise ValueError("Enter a first name using letters, not contact details.")
+    return value
 def merge_profile(previous, update):
     if not isinstance(update, dict):
         raise ValueError("Profile must be an object")
     result = dict(previous)
+    if update.get("name") is not None:
+        result["name"]=clean_name(update["name"])
+    if "income_declined" in update:
+        if not isinstance(update["income_declined"],bool): raise ValueError("Income declined must be true or false.")
+        if update["income_declined"] and "income" not in result:
+            result["income_declined"]=True
     for key in ("age", "income"):
         if key in update and update[key] is not None:
             v = number(update[key], key, 120 if key == "age" else 10_000_000)
             if key == "age" and v != int(v):
                 raise ValueError("Age must be a whole number")
             result[key] = int(v) if key == "age" else v
+            if key=="income": result.pop("income_declined",None)
     if "employment" in update and update["employment"] is not None:
         if update["employment"] not in ("salaried", "self_employed", "student", "retired", "other"):
             raise ValueError("Invalid employment category")
@@ -122,7 +136,7 @@ def eligibility(card, profile):
     income=profile.get("income")
     ir=card.get("income_rules",{}).get(profile.get("employment"))
     if ir and income is not None and (income<=ir["monthly"] if ir.get("strict") else income<ir["monthly"]):
-        return {"status":"not_eligible","reasons":["Supplied fictional income is below the published indicative income criterion.",card["eligibility_note"]]}
+        return {"status":"not_eligible","reasons":["Supplied approximate income is below the published indicative income criterion.",card["eligibility_note"]]}
     return {"status":"unknown","reasons":[card["eligibility_note"],"No underwriting or credit bureau check performed."]}
 def normalize_requirements(args):
     """A full replacement of explicitly confirmed hard requirements.
@@ -338,14 +352,12 @@ def prepare_lead(args, profile, recommendation, handoff=None):
             raise ValueError("This card does not meet all verified must-haves. Offer a callback without a selected card.")
         if profile.get("preference")=="no_fee" and not (c["fee"]==0 and c["joining_fee"]==0 and c.get("fee_certainty")!="conditional"):
             raise ValueError("This card does not meet the confirmed no-fee preference.")
-    alias=args.get("alias","")
-    if not isinstance(alias,str) or not re.fullmatch(r"[A-Za-z][A-Za-z .'-]{0,39}",alias.strip()):
-        raise ValueError("Use a fictional alphabetic alias, not contact details.")
+    name=clean_name(args.get("name") or args.get("alias") or profile.get("name") or "")
     slot=args.get("preferred_slot")
     if kind=="callback" and slot not in SLOTS: raise ValueError("Select a valid callback time window.")
     reason=handoff.get("reason") if handoff else "customer_requested"
     return {"kind":kind,"card_id":card_id or None,"card_name":CARDS[card_id]["name"] if card_id else "General card / eligibility query",
-            "alias":alias.strip(),"preferred_slot":slot if kind=="callback" else None,"reason":reason,
+            "name":name,"alias":name,"preferred_slot":slot if kind=="callback" else None,"reason":reason,
             "reason_label":HANDOFF_REASONS.get(reason,HANDOFF_REASONS["customer_requested"]),"status":"awaiting_confirmation"}
 def confirm_lead(pending,approved):
     from datetime import datetime,timezone
