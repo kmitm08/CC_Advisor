@@ -1,12 +1,12 @@
-# V6 upgrade — existing GitHub + Render deployment
-The public repository checked on 16 Dec 2026 is https://github.com/kmitm08/CC_Advisor, branch main, containing ai-card-advisor-v4. The existing deployed app is https://aster-card-advisor.onrender.com/. Its older UI shows 11 issuers and describes unlimited lounges as a catalogue gap.
+# V6.2 upgrade — existing GitHub + Render deployment
+The public repository checked on 16 Dec 2026 is https://github.com/kmitm08/CC_Advisor, branch main, containing ai-card-advisor-v4. The existing deployed app is https://aster-card-advisor.onrender.com/. Before upgrading, the deployed build may still show cached older frontend assets.
 
-1. Download and extract V6, open the inner ai-card-advisor-v6 folder.
-2. Sign into GitHub and navigate to https://github.com/kmitm08/CC_Advisor/tree/main/ai-card-advisor-v4. Select Add file > Upload files. Upload the **contents** of the extracted V6 folder (including public/ and tests/) directly into the existing ai-card-advisor-v4 folder. Do not upload the ZIP or create another enclosing folder.
-3. Commit the replacements to main. Keep any .env/private key out of GitHub. The repo should contain app.py, engine.py, routing.py, catalogue.json, requirements.txt, public/ and tests/ inside ai-card-advisor-v4.
+1. Download and extract V6.2, open the inner ai-card-advisor-v6.2 folder.
+2. Sign into GitHub and navigate to https://github.com/kmitm08/CC_Advisor/tree/main/ai-card-advisor-v4. Select Add file > Upload files. Upload the **contents** of the extracted V6.2 folder (including public/ and tests/) directly into the existing ai-card-advisor-v4 folder. Do not upload the ZIP or create another enclosing folder.
+3. Commit the replacements to main. Keep any .env/private key out of GitHub. The repo should contain app.py, engine.py, conversation.py, routing.py, catalogue.json, requirements.txt, public/ and tests/ inside ai-card-advisor-v4.
 4. In Render, keep the already-working service, branch, root directory and environment variables. Choose Manual Deploy > Deploy latest commit. Existing build command pip install -r requirements.txt; start command python app.py.
-5. When Live, hard refresh https://aster-card-advisor.onrender.com/. Open Card catalogue: version V6.0, 33 records, 175 FAQs. https://aster-card-advisor.onrender.com/health should report version 6.0. If not, check root directory and deployment commit; do not submit the old version.
-6. Run the live release gate in TEST_REPORT.md. No API key or new service required if existing configuration works.
+5. When Live, hard refresh https://aster-card-advisor.onrender.com/. Open Card catalogue: version V6.2, 33 records, 175 FAQs. https://aster-card-advisor.onrender.com/health should report version 6.2. If not, check root directory and deployment commit; do not submit the old version.
+6. Run the live release gate in MIRA_V6_2_QA.md. No API key or new service required if existing configuration works.
 
 The older general setup instructions below are for reference only, not a second service.
 
@@ -14,7 +14,7 @@ The older general setup instructions below are for reference only, not a second 
 No extra tool subscription needed for the intended free-tier prototype. Google API billing is separate from ChatGPT. Gemini 4 Live was listed with free-tier input and output in official pricing on the QA date; availability and usage limits depend on your project. Render offers a free Python web service. Keep paid billing disabled if zero cost is mandatory; do not enable paid upgrades. Free resources may be paused or exhausted; the demo's process-local limits are not a billing guarantee.
 
 ## 1. Download and extract
-Extract the ZIP and open the inner folder ai-card-advisor-v4. You should see app.py, engine.py, routing.py, catalogue.json, requirements.txt, README.md, DEPLOYMENT.md, ARCHITECTURE.md, TEST_REPORT.md, public/ and tests/. Include .gitignore, .python-version and .env.example if visible. Never upload a populated .env or API key.
+Extract the ZIP and open the inner folder ai-card-advisor-v4. You should see app.py, engine.py, conversation.py, routing.py, catalogue.json, requirements.txt, README.md, DEPLOYMENT.md, ARCHITECTURE.md, TEST_REPORT.md, public/ and tests/. Include .gitignore, .python-version and .env.example if visible. Never upload a populated .env or API key.
 
 ## 2. GitHub (browser only)
 1. Sign in at https://github.com/new.

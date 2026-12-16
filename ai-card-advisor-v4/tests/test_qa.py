@@ -94,7 +94,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
             with patch.dict(os.environ,{"MAX_DAILY_SESSIONS":"1","MAX_CONCURRENT_SESSIONS":"1"}):
-                app=create_app(api_key="fake",upstream_url=str(upstream.make_url("/live")))
+                app=create_app(api_key="fake",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True)
             async with TestClient(TestServer(app)) as client:
                 for body in ({"type":"start","demo_consent":False},[]):
                     ws=await client.ws_connect("/ws");await ws.send_json(body)
@@ -112,7 +112,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
             await ws.send_json({"error":{"message":"PRIVATE-KEY in provider details"}});await ws.close();return ws
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
-            async with TestClient(TestServer(create_app(api_key="PRIVATE-KEY",upstream_url=str(upstream.make_url("/live"))))) as client:
+            async with TestClient(TestServer(create_app(api_key="PRIVATE-KEY",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True))) as client:
                 ws=await client.ws_connect("/ws");await ws.send_json({"type":"start","demo_consent":True})
                 result=await ws.receive_json();self.assertEqual(result["type"],"error");self.assertNotIn("PRIVATE-KEY",json.dumps(result));await ws.close()
     async def test_scripted_multiturn_and_audio_validation(self):
@@ -157,7 +157,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
             return ws
         provider=web.Application();provider.router.add_get("/live",fake)
         async with TestServer(provider) as upstream:
-            async with TestClient(TestServer(create_app(api_key="qa",upstream_url=str(upstream.make_url("/live"))))) as client:
+            async with TestClient(TestServer(create_app(api_key="qa",upstream_url=str(upstream.make_url("/live")),allow_legacy_protocol=True))) as client:
                 ws=await client.ws_connect("/ws");await ws.send_json({"type":"start","demo_consent":True,"language":"Marathi"})
                 async def turn(text=None):
                     if text is not None: await ws.send_json({"type":"text","text":text})

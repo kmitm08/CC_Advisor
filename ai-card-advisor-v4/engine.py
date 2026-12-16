@@ -10,7 +10,7 @@ CATALOGUE = json.loads((Path(__file__).parent / "catalogue.json").read_text())
 CARDS = {c["id"]: c for c in CATALOGUE["cards"]}
 CATEGORIES = ("online", "groceries", "dining", "travel", "other", "utility")
 PREFERENCES = ("cashback", "travel", "no_fee", "balanced", "upi", "amazon", "utility", "fuel")
-PROFILE_FIELDS = ("name", "age", "income", "income_declined", "employment", "preference", "spend", "requirements")
+PROFILE_FIELDS = ("name", "age", "income", "income_declined", "declined_fields", "employment", "preference", "spend", "requirements")
 REQUIREMENT_LABELS = {
     "unlimited_international_lounge":"Unlimited international lounge access",
     "unlimited_domestic_lounge":"Unlimited domestic lounge access",
@@ -59,6 +59,11 @@ def merge_profile(previous, update):
     if not isinstance(update, dict):
         raise ValueError("Profile must be an object")
     result = dict(previous)
+    if "declined_fields" in update:
+        fields=update["declined_fields"]
+        if not isinstance(fields,list) or any(f not in ("name","need","employment","age","income") for f in fields):
+            raise ValueError("Invalid declined profile field.")
+        result["declined_fields"]=list(dict.fromkeys([*result.get("declined_fields",[]),*fields]))
     if update.get("name") is not None:
         result["name"]=clean_name(update["name"])
     if "income_declined" in update:
@@ -88,6 +93,8 @@ def merge_profile(previous, update):
             if cat in update["spend"] and update["spend"][cat] is not None:
                 spend[cat] = number(update["spend"][cat], cat, 10_000_000)
         result["spend"] = spend
+    if "declined_fields" in result:
+        result["declined_fields"]=[f for f in result["declined_fields"] if not (f in result or (f=="need" and result.get("preference")))]
     return result
 def rounded(value):
     return float(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
@@ -295,6 +302,10 @@ def product_answer(args, profile):
     query=args.get("product_query","")
     if cid is not None and (not isinstance(cid,str) or cid not in CARDS): raise ValueError("Unknown card ID.")
     if not isinstance(query,str) or len(query)>160: raise ValueError("Select a product name only.")
+    if cid and query:
+        detected=find_products(query)
+        if not detected or not any(c["id"]==cid for c in detected):
+            return {"status":"unresolved","reason":"product_not_covered","note":"The requested product and catalogue ID do not agree. Clarify or offer a callback; do not substitute another card."}
     if cid: matches=[CARDS[cid]]
     else: matches=find_products(query)
     if not matches:
@@ -347,6 +358,8 @@ def prepare_lead(args, profile, recommendation, handoff=None):
         c=CARDS[card_id]
         if c.get("availability")!="standard" or c.get("product_type")!="credit_card":
             raise ValueError("This product is not verified as open for new applications. Offer an eligibility callback instead.")
+        if recommendation and recommendation.get("status")=="recommended" and not any(r.get("shortlisted") and r["card"]["id"]==card_id for r in recommendation.get("cards",[])):
+            raise ValueError("Choose a matching card from the current verified shortlist.")
         if eligibility(c,profile)["status"]=="not_eligible": raise ValueError("Published criteria conflict with the supplied profile. Offer a general eligibility callback, not an application.")
         if any(x["status"]!="matched" for x in check_requirements(c,profile.get("requirements",{}))):
             raise ValueError("This card does not meet all verified must-haves. Offer a callback without a selected card.")

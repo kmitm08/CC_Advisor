@@ -95,13 +95,13 @@ test("simulated browser voice controls, transcript, route, audio, UI consent, mu
  const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
  await h.get("startBtn").fire("click");const ws=h.createdSockets[0];assert.match(ws.url,/^wss:/);ws.open();assert.equal(ws.sent[0].demo_consent,true);
  ws.receive({type:"ready",model:"gemini-4-live",max_seconds:360});assert.equal(h.get("muteBtn").disabled,false);
- ws.receive({type:"transcript",who:"agent",text:"Hello, I’m Mira",finished:true});assert.equal(h.get("transcriptCount").textContent,"1 messages");
+ ws.receive({type:"transcript",who:"agent",text:"Hello, I’m Mira",finished:true});assert.equal(h.get("transcriptCount").textContent,"1 messages");ws.receive({type:"turn_complete"});
  h.get("textInput").value="How is the weather?";await h.get("textForm").fire("submit");assert.equal(ws.sent.at(-1).text,"How is the weather?");
  ws.receive({type:"state",profile:{},routing:{label:"Live information unavailable",sales_paused:false,off_topic_streak:1,guidance:"No live weather feed",redirect_note:"No automatic sales redirect."}});
  assert.equal(h.get("intentBadge").textContent,"Live information unavailable");assert.match(h.get("routingDetails").innerHTML,/Not connected/);
  ws.receive({type:"audio",data:btoa("\0".repeat(480)),mime:"audio/pcm;rate=24000"});assert.match(h.get("voiceHeadline").textContent,/speaking/i);
- ws.receive({type:"interrupted"});assert.match(h.get("voiceHeadline").textContent,/listening/i);
- await h.get("muteBtn").fire("click");assert.equal(ws.sent.at(-1).type,"audio_end");assert.equal(h.createdTracks[0].enabled,false);
+ ws.receive({type:"interrupted"});ws.receive({type:"turn_complete"});assert.match(h.get("voiceHeadline").textContent,/listening/i);
+ await h.get("muteBtn").fire("click");assert.equal(h.createdTracks[0].enabled,false);
  await h.get("muteBtn").fire("click");assert.equal(h.createdTracks[0].enabled,true);
  ws.receive({type:"state",profile:{},pending:{kind:"callback",alias:"Demo",card_name:"CASHBACK SBI Card",preferred_slot:"weekend"},routing:{label:"Application or callback"}});
  await h.get("confirmLead").fire("click");assert.equal(ws.sent.at(-1).approved,true);
@@ -146,7 +146,7 @@ test("sample application review and confirmation uses selected matching card",as
 test("text-only start bypasses microphone and supports live typed input",async()=>{
  const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;h.navigator.mediaDevices.getUserMedia=()=>{throw Error("No mic");};
  await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];assert.ok(ws);assert.equal(h.createdTracks.length,0);
- ws.open();ws.receive({type:"ready",model:"gemini-4-live",max_seconds:360});assert.equal(h.get("muteBtn").disabled,true);
+ ws.open();ws.receive({type:"ready",model:"gemini-4-live",max_seconds:360});assert.equal(h.get("muteBtn").disabled,true);ws.receive({type:"turn_complete"});
  h.get("textInput").value="What is the annual fee for Diners Black?";await h.get("textForm").fire("submit");assert.match(ws.sent.at(-1).text,/annual fee/);
  await h.get("endBtn").fire("click");assert.equal(ws.readyState,3);
 });
@@ -191,4 +191,33 @@ test("text-only connection proceeds even if browser audio resume never completes
  const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
  h.run("AudioContext.prototype.resume = () => new Promise(() => {})");
  await h.get("textStartBtn").fire("click");assert.ok(h.createdSockets[0]);
+});
+test("explicit speech turn waits for sustained speech, preserves pauses and blocks echo",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();assert.equal(ws.sent[0].manual_turns,true);ws.receive({type:"ready"});
+ const frame=(level)=>h.run("micFrame({level:"+level+",pcm:new ArrayBuffer(1280)})");
+ for(let i=0;i<15;i++)frame(.1); // greeting / thinking is still in progress
+ assert.equal(ws.sent.filter(m=>m.type==="activity_start").length,0);
+ ws.receive({type:"turn_complete"});h.run("micCooldownUntil=0");
+ for(let i=0;i<4;i++)frame(.002);
+ frame(.12);frame(.12);assert.equal(ws.sent.filter(m=>m.type==="activity_start").length,0);
+ frame(.12);assert.equal(ws.sent.filter(m=>m.type==="activity_start").length,1);
+ for(let i=0;i<20;i++)frame(.002); // 800 ms pause is not end of turn
+ assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,0);
+ frame(.12);
+ for(let i=0;i<38;i++)frame(.002);
+ assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,1);
+ for(let i=0;i<15;i++)frame(.12); // don't send speech or speaker echo while waiting
+ assert.equal(ws.sent.filter(m=>m.type==="activity_start").length,1);
+});
+test("verified speech fallback renders exactly once and permits explicit interrupt",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ h.run("let utterances=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return[]},speak(u){utterances.push(u)}}");
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"verified_reply",text:"May I know your first name?",lang:"en-IN",reason:"authoritative_business_reply"});ws.receive({type:"turn_complete"});
+ assert.equal(h.get("transcriptCount").textContent,"1 messages");
+ assert.equal(h.run("utterances.length"),1);assert.equal(h.run("utterances[0].text"),"May I know your first name?");
+ assert.equal(h.get("turnActionBtn").textContent,"Interrupt Mira");
+ await h.get("turnActionBtn").fire("click");assert.equal(h.run("synthSpeaking"),false);
+ assert.match(h.get("voiceHeadline").textContent,/listening/i);
 });
