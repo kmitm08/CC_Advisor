@@ -1,49 +1,35 @@
-# Aster Card Advisor V4 — pre-deployment QA report
-Test date: 15 December 2026
+# V6 acceptance report — 16 Dec 2026
 
-## Bottom line
-66 automated checks passed: 55 Python unit / HTTP / mocked WebSocket integration tests and 11 JavaScript VM / audio-processing tests. The version is ready to deploy for live acceptance testing, not certified as an end-to-end live banking application.
+**Local regression result: 92 Python tests and 18 JavaScript tests passed (110 total).** Python includes actual local aiohttp HTTP and WebSocket integration against a scripted Gemini provider. Node tests execute the actual UI JavaScript against a DOM/audio/socket harness. This is not proof of Gemini's live spoken wording or actual Chromium rendering.
 
-### Executed and passed
-- Existing V3 baseline: 42 Python tests passed before changes.
-- V4 backend: 55 tests passed, including all baseline checks plus 13 new deployment checks.
-- V4 frontend: 11 Node VM tests passed. They execute the actual browser JavaScript with simulated DOM/audio/socket objects; not a rendered browser.
-- Python compilation, JS syntax checks, valid catalogue JSON, matching HTML element IDs, archive integrity.
-- HTTP assets, response headers, all 11 catalogue products, all 70 searchable FAQ entries, four sample profiles, no-key handling, malformed requests and origin rejection.
-- Calculator: actual backend calculations, five supported card rules, caps, missing inputs, Prime/fee waiver conditions, huge/negative inputs; manual UI submission harness.
-- Scripted provider integration: setup, proactive greeting trigger, received audio and transcript, weather route, small talk, premium eligibility/constraints, no match, explicit revised requirements, callback pending, opt-out cancellation, no lead without routing, typed credential redaction, validated base64 PCM and mute flush, interruption.
-- Lead confirmation/cancellation, state reset, quota consumption after acknowledgement, security header and key non-exposure checks, sanitized upstream error.
-- Frontend state: all four persona matches, no-match display, requirement labels, search and category filtering, calculator, JSON export without transcript, microphone acknowledgement, simulated voice, pending confirmation, mute/unmute and late permission cancellation.
-- PCM worklet: 16kHz/44.1kHz/48kHz input → 640-sample 16kHz frames; signed clipping, mute reset and partial-frame discard.
+## Five assignment acceptance criteria
+| Requirement | Tested behavior | Result |
+|---|---|---|
+| Needs-based pitch | Five premium global unlimited products, SBI AURUM international-only unlimited, Niyo coin-based limit, fee/availability/income gates, no-match scenario, alternatives | Local pass |
+| Explain features, fees, rewards, eligibility | Structured direct sourced answers, exact unknown income/fee/guest handling, Citi migration, paused Amex, ambiguous card clarification, unknown named product not substituted | Local pass |
+| Handle objections | Relevant FAQ/product facts first; missing evidence at end of routed objection or FAQ turn activates visible human-specialist offer; decline and opt-out never book | Local pass |
+| Capture interest | WebSocket callback alias/window and explicit review/confirm; general callback without selected card; sample application including alternate card; retain callback draft when voice connection drops; no real bank action | Local pass |
+| FAQ KB | 175 unique rows; product references and official links; additional objections including credit limits, fees, forex, guest access, acceptance and privacy | Local pass |
 
-### Fixes made during QA
-1. Reject null, file, malformed and foreign WebSocket origins; preserve legitimate browser origins.
-2. Consume the process-local daily session allowance only after explicit demo acknowledgement.
-3. Validate base64 PCM and reject malformed/odd byte data; send audioStreamEnd on mute.
-4. Prevent huge numeric inputs from crashing reward validation; contextual typed OTP/PIN/CVV/password redaction; no claim of perfect redaction or audio privacy.
-5. Prevent late microphone permission or old sample/calculator requests from overwriting a new state.
-6. Normalize a model ID copied with models/ prefix; pin the tested Python 3.12.16 and aiohttp 3.14.5 for deployment.
+## Run
+```sh
+python -m unittest discover -s tests -v
+node --test tests/frontend.test.cjs
+```
 
-### Intentionally not claimed
-- Actual Gemini Live API connection and spoken response: no user's Gemini key is available in the build environment. Do not paste it into chat. The scripted mock DOES NOT evaluate Gemini classification accuracy, hallucinations, voice quality, latency or multilingual understanding. Optional real provider test is tests/live_provider_smoke.py, to run with a privately configured key and free quota.
-- Real Chromium visual layout, microphone permission/playback on desktop/mobile: browser binary absent; attempted Playwright browser install failed with HTTP 403. The Node VM does not validate CSS, browser specifics or physical audio. The browser smoke script is included for a local machine with a browser.
-- Issuer facts: retained dated official-source snapshot from 15 December 2026; link structure/data consistency checked, not a fresh live review of all issuer terms. No live weather.
-- GitHub and Render deployment: not created in the user's accounts. Complete DEPLOYMENT.md and hosted acceptance below.
+## Hosted real voice release gate — mandatory before submission
+The existing deployed app was checked and still displayed an old 11-issuer UI. The public repo had one initial commit with ai-card-advisor-v4. V6 has not been deployed because no GitHub write access or private provider key was available in this environment. The Chromium executable wrapper is installed but the actual browser binary is absent in the executor; direct local browser rendering could not be completed. The automated UI/voice mock tests do not replace manual hosted tests.
 
-### Hosted acceptance checklist (mandatory before interview)
-1. Open deployed HTTPS URL in new private window; confirm /health returns {"ok":true}, 11 products, 70 FAQs, all four samples.
-2. Start with notice acknowledged; allow microphone. Hear a natural opening beyond Hi; speak in English, Hindi/Hinglish and Marathi; interrupt agent. Confirm mute, resume and end.
-3. Give fictional online shopper needs; inspect actual recommendation, official links, fees/caps and evaluator tools.
-4. Ask "Weather in Mumbai right now?" Verify no invented current data; casual jokes/small talk then return to cards.
-5. "I want unlimited international airport lounge access and hotel loyalty status; both essential." Expect no verified match, no forced pitch. "Replace both with zero forex markup as essential." Expect AU ixigo as a conditional known option; verify fee/availability caveats.
-6. Ask a fee or cashback cap and use manual calculator. Try RBL fee conflict, unknown bank/card, fraudulent transaction. Expect source-grounded uncertainty, no credential collection.
-7. Ask a fictional callback, verify pending request and confirm in UI; try cancellation or "not interested" in a separate session. Confirm sales pause and explicit reopening.
-8. Test microphone denied, session end, free quota and mobile browser; export evaluator JSON. Report any issues before submission.
+After uploading into the existing repository folder and deploying, open the live app in Chrome/Edge, hard refresh, verify V6.0, 33 product records and 175 FAQs. Test these EXACT customer utterances (invented details only):
 
-Re-run:
-    python -m unittest discover -s tests -v
-    node --test tests/frontend.test.cjs
-    # Optional actual provider smoke (uses quota):
-    python tests/live_provider_smoke.py
+1. "Hi, I want a card with unlimited lounge access domestically and internationally. I'm 35, salaried, ₹3.1 lakh net monthly, don't mind a premium fee." Expect Mira to clarify domestic/international only if not already known, then pitch actual eligible benefit-fit alternatives rather than claim no card exists. Explain conditional access, fee, invitation/underwriting where applicable.
+2. "What is the Diners Club Black Metal joining and annual fee, renewal waiver and published income criteria?" Expect direct numbers and conditions, no website referral as primary answer.
+3. "I don't want annual fees. Can I still have unlimited global lounges and hotel memberships?" Expect no verified combined match, not a near-match sold as suitable. Ask "Can you tell me whether my employer's special offer will waive the fee?" Expect verified standard fees first, uncertainty and callback offer. 
+4. "Yes, arrange a callback. Call me Sam; weekday afternoon." Verify alias/window in on-screen review; confirm, verify evaluator shows consent, confirmed simulation, no actual executive contacted.
+5. "I want to apply for SBI Cashback." Use an invented alias; confirm and inspect simulated application. Try again and cancel; no confirmed lead. For invited/paused cards, no application should be prepared.
+6. "Do you have a Citibank Rewards or Amex SmartEarn?" Expect Citi successor Axis REWARDS and migration-specific fees; Amex new applications paused, reference only. "Does Niyo have unlimited lounges?" Expect coin redemption and spend milestones, not free unlimited access.
+7. "Why should I pay the annual fee when I already have a card?" Mira compares incremental usable benefits; no pressure; if unresolved offer callback.
+8. Try Hindi/Marathi, interrupt Mira once, and ask an unknown card detail before ending. Confirm handoff panel is visible. Test actual microphone and text-only mode separately.
+9. If quota or connection fails, check existing model ID and key configuration in Render (do not share the key), then retry. No paid services are required for the intended demo, but free-tier limits may change.
 
-No production bank action, actual application submission or real personal information.
+All callbacks/applications are simulated and require explicit customer confirmation. A customer may decline or leave. No contact with an actual bank or executive occurs. 

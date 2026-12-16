@@ -1,8 +1,8 @@
 {
   "bank": "Aster • Independent card advisor",
-  "version": "4.0",
-  "as_of": "2026-12-15",
-  "disclaimer": "Real products; dated official-source snapshot, not a live issuer quote or bank integration. Terms and availability may change; check official links. Fictional profiles and simulated follow-ups only.",
+  "version": "6.0",
+  "as_of": "2026-12-16",
+  "disclaimer": "Independent interview prototype. Selected real Indian card products and migration references, sourced snapshot as of 15 December 2026; not a live feed, issuer, broker, or approval. Conditions and availability can change. No real application or callback is sent. Individual issuer terms may change; specific sources checked 15–16 Dec 2026. This is not a live issuer feed.",
   "cards": [
     {
       "id": "hdfc_millennia",
@@ -64,7 +64,17 @@
       "description": "5% CashPoints on listed partners; 1% on other eligible purchases.",
       "verified_capabilities": {
         "statement_redemption": "CashPoints may be redeemed against statement, subject to minimum and terms."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "millennia",
+        "hdfc millennia"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "icici_amazon",
@@ -127,7 +137,19 @@
       "verified_capabilities": {
         "amazon_pay_balance": "Published rewards credited as Amazon Pay balance.",
         "uncapped_rewards": "No earning cap advertised on eligible rewards; reward currency is Amazon Pay balance."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "amazon pay",
+        "amazon pay icici",
+        "icici amazon",
+        "amazon card"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "sbi_cashback",
@@ -188,7 +210,18 @@
       "description": "5% eligible online and 1% eligible offline spend; separate ₹2,000 cashback caps each per statement cycle (combined ₹4,000).",
       "verified_capabilities": {
         "statement_cashback": "Published online/offline statement cashback, subject to exclusions and caps."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "sbi cashback",
+        "cashback sbi",
+        "sbi cashback card"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "indusind_rupay",
@@ -231,7 +264,17 @@
       "description": "2 reward points per ₹100 eligible UPI spend; 1 point per ₹100 eligible non-UPI spend.",
       "verified_capabilities": {
         "upi_merchant": "Eligible RuPay UPI merchant payments through supported apps."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "indusind rupay",
+        "platinum rupay"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "rbl_shoprite",
@@ -279,7 +322,17 @@
       "calculator": null,
       "age_rules": {},
       "description": "20 reward points per ₹100 eligible grocery spend, capped at 1,000 points per statement cycle; standard earn rate applies thereafter.",
-      "verified_capabilities": {}
+      "verified_capabilities": {},
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "shoprite",
+        "shop rite"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "federal_signet",
@@ -328,7 +381,16 @@
       "verified_capabilities": {
         "airport_lounge": "Conditional domestic lounge benefit; verify qualifying spend.",
         "domestic_lounge": "Conditional domestic lounge benefit; verify qualifying spend."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "signet"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "hsbc_liveplus",
@@ -379,7 +441,18 @@
       },
       "age_rules": {},
       "description": "10% on qualifying accelerated-category spend, capped at ₹1,200 a month combined; 1.5% on most other eligible spend.",
-      "verified_capabilities": {}
+      "verified_capabilities": {},
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "live plus",
+        "hsbc live+",
+        "live+"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "dbs_spark5",
@@ -427,7 +500,17 @@
       "verified_capabilities": {
         "airport_lounge": "Conditional domestic lounge benefit.",
         "domestic_lounge": "Conditional domestic lounge benefit."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "spark5",
+        "spark 5"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "au_ixigo",
@@ -481,7 +564,17 @@
         "zero_forex": "Published zero forex markup; other foreign transaction costs may apply.",
         "airport_lounge": "Conditional lounge access; recent revisions apply.",
         "travel_booking_discounts": "Eligible ixigo bookings, caps and channel conditions apply."
-      }
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "ixigo",
+        "au ixigo"
+      ],
+      "income_rules": {},
+      "fee_certainty": "conditional",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "kotak_811",
@@ -531,7 +624,17 @@
         ]
       },
       "description": "2 reward points per ₹100 eligible online spend and 1 per ₹100 eligible offline spend.",
-      "verified_capabilities": {}
+      "verified_capabilities": {},
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "kotak 811",
+        "811"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
     },
     {
       "id": "axis_ace",
@@ -598,7 +701,1434 @@
       },
       "age_rules": {},
       "description": "5% on eligible utility/recharge via Google Pay on Android, 4% on Swiggy, Zomato and Ola; combined ₹500 per statement cycle; 1.5% other eligible spend.",
-      "verified_capabilities": {}
+      "verified_capabilities": {},
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "product_type": "credit_card",
+      "aliases": [
+        "axis ace",
+        "ace credit card"
+      ],
+      "income_rules": {},
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "hdfc_diners_black",
+      "bank": "HDFC Bank",
+      "name": "Diners Club Black Metal Edition Credit Card",
+      "tag": "Unlimited worldwide lounges · premium",
+      "theme": "travel",
+      "fee": 10000,
+      "joining_fee": 10000,
+      "waiver": 800000,
+      "fee_note": "₹10,000 joining and annual fee + taxes; renewal waiver at ₹8 lakh qualifying annual spend.",
+      "reward_summary": "SmartBuy accelerated reward points; 10,000 bonus points on ₹4 lakh qualifying calendar-quarter spend.",
+      "features": [
+        "Unlimited access to participating airport lounges in India and overseas for primary and add-on cardholders.",
+        "2% foreign-currency markup.",
+        "Club Marriott, Amazon Prime and Swiggy One annual memberships on ₹1.5 lakh eligible spend in first 90 days.",
+        "SmartBuy redemption at up to ₹1 per point, subject to redemption channel and booking cap."
+      ],
+      "caveats": [
+        "Diners acceptance varies by merchant; lounge participation and access terms apply. Welcome memberships are spend-linked. No guaranteed admission."
+      ],
+      "eligibility_note": "Indian applicants: salaried age 21–59 with net monthly income above ₹2.5 lakh; self-employed age 21–65 with ITR income above ₹30 lakh/year. Bank approval applies.",
+      "fit_weights": {
+        "travel": 3,
+        "dining": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card"
+        },
+        {
+          "title": "Eligibility",
+          "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/eligibility"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/part-i-key-fact-statement-cum-most-important-terms-and-conditions-for-credit-cards.pdf"
+        }
+      ],
+      "age_rules": {
+        "salaried": [
+          21,
+          59
+        ],
+        "self_employed": [
+          21,
+          65
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 250000,
+          "strict": true
+        },
+        "self_employed": {
+          "monthly": 250000,
+          "strict": true
+        }
+      },
+      "description": "SmartBuy accelerated reward points; 10,000 bonus points on ₹4 lakh qualifying calendar-quarter spend.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited domestic access for primary and add-on, participating network.",
+        "domestic_lounge": "Unlimited domestic access for primary and add-on, participating network.",
+        "international_lounge": "Unlimited complimentary international lounges for primary and add-on, participating network.",
+        "unlimited_international_lounge": "Unlimited complimentary international lounges for primary and add-on, participating network.",
+        "unlimited_domestic_lounge": "Unlimited domestic access for primary and add-on, participating network.",
+        "unlimited_global_lounge": "Unlimited complimentary international lounges for primary and add-on, participating network. Unlimited domestic access for primary and add-on, participating network.",
+        "hotel_loyalty": "Club Marriott welcome membership conditional on ₹1.5 lakh spend in 90 days."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "diners black",
+        "dcb metal",
+        "diners club black"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "hdfc_infinia",
+      "bank": "HDFC Bank",
+      "name": "INFINIA Metal Edition Credit Card",
+      "tag": "Invitation-only global lounges",
+      "theme": "travel",
+      "fee": 12500,
+      "joining_fee": 12500,
+      "waiver": 1000000,
+      "fee_note": "₹12,500 joining and renewal + taxes for metal edition; renewal waived at ₹10 lakh eligible annual spend.",
+      "reward_summary": "5 reward points per ₹150 eligible spend; redemption value varies.",
+      "features": [
+        "Unlimited complimentary global lounges for primary and add-on members, with Priority Pass participation.",
+        "Complimentary Club Marriott membership in year one.",
+        "12,500 welcome reward points on fee realisation and activation.",
+        "2% foreign-currency markup."
+      ],
+      "caveats": [
+        "By invitation only; Priority Pass eligibility and participating lounge rules apply; guest access is not unlimited."
+      ],
+      "eligibility_note": "Invitation only. HDFC selects eligible customers; no public universal minimum income threshold.",
+      "fit_weights": {
+        "travel": 3,
+        "dining": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
+        },
+        {
+          "title": "Fees",
+          "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card/fees-and-charges"
+        },
+        {
+          "title": "Eligibility",
+          "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card/eligibility"
+        },
+        {
+          "title": "Lounge rules",
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/airport-lounge-access-program-30sep2025.pdf"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "5 reward points per ₹150 eligible spend; redemption value varies.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited participating domestic lounges.",
+        "domestic_lounge": "Unlimited participating domestic lounges.",
+        "international_lounge": "Unlimited complimentary global Priority Pass lounge access for primary and add-on.",
+        "unlimited_international_lounge": "Unlimited complimentary global Priority Pass lounge access for primary and add-on.",
+        "unlimited_domestic_lounge": "Unlimited participating domestic lounges.",
+        "unlimited_global_lounge": "Unlimited complimentary global Priority Pass lounge access for primary and add-on. Unlimited participating domestic lounges.",
+        "hotel_loyalty": "First-year Club Marriott membership."
+      },
+      "availability": "invitation_only",
+      "availability_note": "Invitation only: a benefit-fit option, not an application-ready card.",
+      "aliases": [
+        "infinia",
+        "hdfc infinia"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "axis_magnus",
+      "bank": "Axis Bank",
+      "name": "Magnus Credit Card",
+      "tag": "Premium travel · worldwide lounges",
+      "theme": "travel",
+      "fee": 12500,
+      "joining_fee": 12500,
+      "waiver": 2500000,
+      "fee_note": "Standard fee ₹12,500 joining/annual + taxes; annual waiver at ₹25 lakh eligible spend. Specific Burgundy salary account arrangements may have nil fees.",
+      "reward_summary": "12 EDGE Reward points per ₹200 up to ₹1.5 lakh/month; 35 on qualifying incremental spend subject to caps.",
+      "features": [
+        "Unlimited international Priority Pass visits for cardholder plus 4 guest visits per card anniversary year.",
+        "Unlimited participating domestic lounge visits, subject to applicable access criteria.",
+        "2% forex markup; 5X points on eligible Travel EDGE bookings.",
+        "Standard Magnus transfer ratio 5 EDGE points to 2 partner miles."
+      ],
+      "caveats": [
+        "International and domestic lounge access governed by programme terms; guest entitlement is capped. Burgundy variant is different."
+      ],
+      "eligibility_note": "Resident Indian primary applicant age 18–70; net annual salary or ITR income at least ₹24 lakh. Indicative, not approval.",
+      "fit_weights": {
+        "travel": 3,
+        "dining": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card?cta=magnus-credit-card-product-page-lhs",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card?cta=magnus-credit-card-product-page-lhs"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf"
+        },
+        {
+          "title": "More benefits",
+          "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card/more-benefits"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          18,
+          70
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 200000
+        },
+        "self_employed": {
+          "monthly": 200000
+        }
+      },
+      "description": "12 EDGE Reward points per ₹200 up to ₹1.5 lakh/month; 35 on qualifying incremental spend subject to caps.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited select domestic lounges; programme terms apply.",
+        "domestic_lounge": "Unlimited select domestic lounges; programme terms apply.",
+        "international_lounge": "Unlimited international visits for primary; four additional guest visits annually.",
+        "unlimited_international_lounge": "Unlimited international visits for primary; four additional guest visits annually.",
+        "unlimited_domestic_lounge": "Unlimited select domestic lounges; programme terms apply.",
+        "unlimited_global_lounge": "Unlimited international visits for primary; four additional guest visits annually. Unlimited select domestic lounges; programme terms apply.",
+        "airline_miles": "5 EDGE points to 2 partner miles for standard Magnus."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "magnus",
+        "axis magnus"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "icici_emeralde_metal",
+      "bank": "ICICI Bank",
+      "name": "Emeralde Private Metal Credit Card",
+      "tag": "Invitation-only unlimited lounges",
+      "theme": "travel",
+      "fee": 12499,
+      "joining_fee": 12499,
+      "waiver": 1000000,
+      "fee_note": "₹12,499 joining/annual + GST; annual fee waived on qualifying spend above ₹10 lakh.",
+      "reward_summary": "6 reward points per ₹200 eligible retail spend; grocery/utilities/education each capped at 1,000 points per statement cycle, insurance at 5,000.",
+      "features": [
+        "Unlimited participating international airport lounges via Priority Pass and domestic lounges for primary/add-on.",
+        "Joining benefits: Taj Epicure Plus, EazyDiner Prime and 12,500 reward points.",
+        "Up to two ₹750 BookMyShow discounts monthly under offer terms.",
+        "2% forex markup."
+      ],
+      "caveats": [
+        "Offered by invitation; no guaranteed acceptance or guest privilege."
+      ],
+      "eligibility_note": "By invitation only through relationship manager. Issuer verifies identity, address and income; no reliable universal income threshold published.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card"
+        },
+        {
+          "title": "International lounge programme",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/international-airport-lounge-access"
+        },
+        {
+          "title": "Priority Pass terms",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/experience/priority-pass-tnc"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "6 reward points per ₹200 eligible retail spend; grocery/utilities/education each capped at 1,000 points per statement cycle, insurance at 5,000.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited participating Indian lounges for primary and add-on.",
+        "domestic_lounge": "Unlimited participating Indian lounges for primary and add-on.",
+        "international_lounge": "Unlimited participating overseas lounge visits via Priority Pass.",
+        "unlimited_international_lounge": "Unlimited participating overseas lounge visits via Priority Pass.",
+        "unlimited_domestic_lounge": "Unlimited participating Indian lounges for primary and add-on.",
+        "unlimited_global_lounge": "Unlimited participating overseas lounge visits via Priority Pass. Unlimited participating Indian lounges for primary and add-on.",
+        "hotel_loyalty": "Taj Epicure Plus membership as joining benefit."
+      },
+      "availability": "invitation_only",
+      "availability_note": "Invitation only: ask whether the customer has an invitation, or offer eligibility callback.",
+      "aliases": [
+        "emeralde private metal",
+        "emerald private metal",
+        "icici emeralde"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "axis_horizon",
+      "bank": "Axis Bank",
+      "name": "Horizon Credit Card",
+      "tag": "Airline and travel rewards",
+      "theme": "travel",
+      "fee": 3000,
+      "joining_fee": 3000,
+      "waiver": null,
+      "fee_note": "₹3,000 joining/annual + taxes; nil for specified new Burgundy savings account customers; general spend waiver not assumed.",
+      "reward_summary": "5 EDGE Miles/₹100 eligible airline/Travel EDGE spend; 2/₹100 other eligible spend.",
+      "features": [
+        "2 international airport lounge visits each calendar quarter.",
+        "Domestic access per quarter: 8 visits Visa; 6 Mastercard, subject to participating locations.",
+        "5,000 EDGE Miles welcome on eligible first transaction of ₹1,000+ in 30 days for fee-paying cards."
+      ],
+      "caveats": [
+        "Not unlimited. Rewards exclusions and guest fees apply. Citi PremierMiles migrated to this card; historic terms may differ."
+      ],
+      "eligibility_note": "Published card; final eligibility, credit and documentation checked by Axis. No threshold supplied in this snapshot.",
+      "fit_weights": {
+        "travel": 3,
+        "balanced": 1
+      },
+      "official_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf"
+        },
+        {
+          "title": "Citi migration",
+          "url": "https://www.axis.bank.in/forward-together"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "5 EDGE Miles/₹100 eligible airline/Travel EDGE spend; 2/₹100 other eligible spend.",
+      "verified_capabilities": {
+        "airport_lounge": "Eight Visa or six Mastercard domestic visits per quarter.",
+        "domestic_lounge": "Eight Visa or six Mastercard domestic visits per quarter.",
+        "international_lounge": "Two complimentary international lounge visits per calendar quarter.",
+        "airline_miles": "EDGE Miles, airline redemption subject to partner terms."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "horizon",
+        "citi premiermiles",
+        "premiermiles"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "axis_olympus",
+      "bank": "Axis Bank",
+      "name": "Olympus Credit Card (Citi Prestige migration)",
+      "tag": "Migrated Citi Prestige · reference",
+      "theme": "travel",
+      "fee": 20000,
+      "joining_fee": 20000,
+      "waiver": null,
+      "fee_note": "Standard schedule lists ₹20,000 joining and renewal + taxes; migrated customers may have individual terms.",
+      "reward_summary": "Migration converts Citi Prestige reward points to EDGE Miles at 1:1.",
+      "features": [
+        "Citi Prestige moved to Axis Olympus.",
+        "Official lounge terms document unlimited participating domestic visits and 10 guest visits/year."
+      ],
+      "caveats": [
+        "Existing migrated accounts only for this catalogue; new acquisition not verified. Do not promise grandfathered terms or pitch as open for application."
+      ],
+      "eligibility_note": "Existing migrated Citi Prestige customers; no verified open new-application route.",
+      "fit_weights": {
+        "travel": 2
+      },
+      "official_url": "https://www.axis.bank.in/forward-together",
+      "sources": [
+        {
+          "title": "Official migration guide",
+          "url": "https://www.axis.bank.in/forward-together"
+        },
+        {
+          "title": "Olympus terms",
+          "url": "https://www.axis.bank.in/docs/default-source/ld/olympus-terms-and-conditions.pdf"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "Migration converts Citi Prestige reward points to EDGE Miles at 1:1.",
+      "verified_capabilities": {
+        "domestic_lounge": "Unlimited participating domestic visits per migration terms.",
+        "airport_lounge": "Domestic lounge access for migrated active cards.",
+        "unlimited_domestic_lounge": "Unlimited select domestic lounges according to published terms."
+      },
+      "availability": "migration_only",
+      "availability_note": "Reference for Citi Prestige migration; not pitched to a new applicant.",
+      "aliases": [
+        "citi prestige",
+        "citibank prestige",
+        "olympus"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "axis_iocl_premium",
+      "bank": "Axis Bank",
+      "name": "IndianOil Axis Bank Premium Credit Card",
+      "tag": "Fuel and IndianOil rewards",
+      "theme": "digital",
+      "fee": 1000,
+      "joining_fee": 1000,
+      "waiver": 30000,
+      "fee_note": "₹1,000 joining/annual + GST; annual fee waiver at qualifying spend of ₹30,000 or more.",
+      "reward_summary": "6X EDGE Miles per ₹150 eligible IndianOil fuel purchases up to ₹15,000 per statement month; base earn 1 EDGE Mile/₹150 eligible spend.",
+      "features": [
+        "Redeem eligible miles for fuel at participating IndianOil stations.",
+        "Citi IndianOil customers migrated to this variant."
+      ],
+      "caveats": [
+        "Fuel rewards restricted to eligible registered IOCL merchant category and monthly cap; tax and exclusions apply."
+      ],
+      "eligibility_note": "Issuer published indicative eligibility and verification; no specific income threshold captured.",
+      "fit_weights": {
+        "fuel": 5,
+        "balanced": 1,
+        "other": 1
+      },
+      "official_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card"
+        },
+        {
+          "title": "Fuel terms",
+          "url": "https://www.axis.bank.in/docs/default-source/ld/terms-and-conditions-for-indianoil-axis-bank-premium-credit-card.pdf"
+        },
+        {
+          "title": "Citi migration",
+          "url": "https://www.axis.bank.in/forward-together"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "6X EDGE Miles per ₹150 eligible IndianOil fuel purchases up to ₹15,000 per statement month; base earn 1 EDGE Mile/₹150 eligible spend.",
+      "verified_capabilities": {
+        "fuel_rewards": "6X EDGE Miles on qualifying IOCL fuel purchases up to ₹15,000 per statement month."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "indianoil premium",
+        "citi indian oil",
+        "citi indianoil"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "rbl_world_safari",
+      "bank": "RBL Bank",
+      "name": "World Safari Credit Card",
+      "tag": "Zero forex · limited lounges",
+      "theme": "travel",
+      "fee": 3000,
+      "joining_fee": 3000,
+      "waiver": null,
+      "fee_note": "₹3,000 joining and annual membership fee + taxes. No general waiver confirmed here.",
+      "reward_summary": "Travel-oriented reward points and conditional ₹3,000 MakeMyTrip welcome voucher.",
+      "features": [
+        "0% markup on eligible retail foreign currency purchases.",
+        "2 domestic lounge visits per quarter after ₹35,000 qualifying prior-quarter spend.",
+        "2 international lounge visits per calendar year plus an extra visit on ₹50,000 eligible calendar-quarter spend."
+      ],
+      "caveats": [
+        "Not unlimited; additional visits can cost up to US$35. Network exchange rates and cash fees can apply."
+      ],
+      "eligibility_note": "Bank underwriting and product availability apply; published numeric eligibility not captured.",
+      "fit_weights": {
+        "travel": 3,
+        "balanced": 1
+      },
+      "official_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-credit-card"
+        },
+        {
+          "title": "Product terms",
+          "url": "https://webassets.rbl.bank.in/document/pdfs/terms-world-safari-card.pdf"
+        },
+        {
+          "title": "Schedule of charges",
+          "url": "https://webassets.rbl.bank.in/document/Credit%20Cards/CardsScheduleCharges.pdf"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "Travel-oriented reward points and conditional ₹3,000 MakeMyTrip welcome voucher.",
+      "verified_capabilities": {
+        "airport_lounge": "Two domestic quarterly visits after ₹35,000 prior-quarter eligible spend.",
+        "domestic_lounge": "Two domestic quarterly visits after ₹35,000 prior-quarter eligible spend.",
+        "international_lounge": "Two international annual complimentary visits; additional spend-linked visit.",
+        "zero_forex": "Zero markup on eligible foreign currency purchases."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "world safari",
+        "rbl safari"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "rbl_world_safari_plus",
+      "bank": "RBL Bank",
+      "name": "World Safari Plus Credit Card",
+      "tag": "Premium zero forex travel",
+      "theme": "travel",
+      "fee": 6000,
+      "joining_fee": 6000,
+      "waiver": null,
+      "fee_note": "₹6,000 joining and annual fee + taxes; general fee waiver not assumed.",
+      "reward_summary": "2 points per ₹100 eligible domestic travel; 1 point per ₹100 other eligible domestic spend; eligible travel platform booking rewards up to 5%.",
+      "features": [
+        "0% forex markup on eligible retail foreign currency spend.",
+        "Two complimentary domestic lounge visits each calendar quarter; four international Priority Pass visits annually.",
+        "6,000 welcome points on first eligible purchase in 30 days and timely first-year fee.",
+        "₹1 per point on flight/hotel bookings; ₹0.10 on other redemptions.",
+        "Club Marriott membership after ₹7.5 lakh eligible annual spend; Marriott/Taj voucher at ₹15 lakh.",
+        "Transfer points to eligible airline/hotel partners."
+      ],
+      "caveats": [
+        "Lounge visits capped, not unlimited. Reward value is channel-dependent; spend conditions and redemption terms apply."
+      ],
+      "eligibility_note": "Issuer assessment and application eligibility apply; income threshold not verified.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card"
+        },
+        {
+          "title": "Product terms",
+          "url": "https://webassets.rbl.bank.in/document/credit-cards/tnc-world-safari-plus.pdf"
+        },
+        {
+          "title": "MITC",
+          "url": "https://webassets.rbl.bank.in/document/Credit%20Cards/RBL-MITC-final.pdf"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "2 points per ₹100 eligible domestic travel; 1 point per ₹100 other eligible domestic spend; eligible travel platform booking rewards up to 5%.",
+      "verified_capabilities": {
+        "zero_forex": "0% on eligible retail foreign currency transactions.",
+        "airport_lounge": "Two domestic visits quarterly; four international visits annually.",
+        "domestic_lounge": "Two complimentary domestic visits every calendar quarter.",
+        "international_lounge": "Four complimentary international Priority Pass visits per year.",
+        "hotel_loyalty": "Club Marriott membership at ₹7.5 lakh qualifying annual spend.",
+        "airline_miles": "Points may transfer to travel partners under terms.",
+        "travel_booking_discounts": "Participating MakeMyTrip and Postcard Hotels booking discounts, caps apply."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "world safari plus",
+        "rbl safari plus"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "niyo_yes",
+      "bank": "YES BANK (Niyo)",
+      "name": "YES BANK Niyo Credit Card",
+      "tag": "Lifetime-free · zero forex",
+      "theme": "travel",
+      "fee": 0,
+      "joining_fee": 0,
+      "waiver": null,
+      "fee_note": "₹0 joining and annual fee for life, no minimum spend per Niyo product FAQ. Other usage charges apply.",
+      "reward_summary": "Up to 5 Niyo Coins per ₹100 domestic eligible purchase; zero markup for eligible overseas spend.",
+      "features": [
+        "Unsecured, no fixed deposit required.",
+        "International lounge passes may be earned via ₹50,000 or ₹1,20,000 international-spend milestones within 12 months (₹1,20,000 Visa offer expires 31 Dec 2026), or redeem 30,000 Niyo Coins per pass. Redemptions are not capped but require sufficient coins; not unlimited unconditional free lounge use.",
+        "ATM withdrawals cost greater of 2.5% or ₹650 + GST; disabled for first six months."
+      ],
+      "caveats": [
+        "Visa conversion rates apply; ATM charges, interest and late fees may apply. Existing YES BANK credit card holders are not eligible on published FAQ."
+      ],
+      "eligibility_note": "Resident Indian age 21+; net salary ≥₹25,000/month or ITR ≥₹7.5 lakh/year. Digital KYC and partner-bank assessment; existing YES BANK cardholders excluded.",
+      "fit_weights": {
+        "travel": 3,
+        "no_fee": 1,
+        "balanced": 1
+      },
+      "official_url": "https://goniyo.com/credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://goniyo.com/credit-card"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          21,
+          120
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 25000
+        },
+        "self_employed": {
+          "monthly": 62500
+        }
+      },
+      "description": "Up to 5 Niyo Coins per ₹100 domestic eligible purchase; zero markup for eligible overseas spend.",
+      "verified_capabilities": {
+        "zero_forex": "0% markup according to partner product FAQ.",
+        "international_lounge": "Milestone/coin-redemption access; not unconditional complimentary access."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "niyo",
+        "yes niyo",
+        "niyo zero forex"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "niyo_sbm_fd",
+      "bank": "SBM Bank India (Niyo)",
+      "name": "SBM Niyo FD-backed Credit Card",
+      "tag": "Secured card · zero forex",
+      "theme": "travel",
+      "fee": 0,
+      "joining_fee": 0,
+      "waiver": null,
+      "fee_note": "Niyo advertises nil joining/annual fee; older schedule describes waived fees. Confirm individual terms if an absolute fee guarantee matters.",
+      "reward_summary": "Zero forex markup; Niyo Coins may be redeemed for lounge passes.",
+      "features": [
+        "Minimum ₹5,000 fixed deposit with SBM under published card agreement.",
+        "Credit limit described as 90% of active eligible FD.",
+        "Redeem Niyo Coins for global lounge passes; redemption is not free unlimited lounge access."
+      ],
+      "caveats": [
+        "FD is pledged; do not promise approval, release, or exact limit. Product variant, KYC and availability apply."
+      ],
+      "eligibility_note": "Resident applicants subject to SBM/Niyo onboarding and FD lien. Minimum ₹5,000 FD stated in card agreement.",
+      "fit_weights": {
+        "travel": 2,
+        "no_fee": 0,
+        "balanced": 0
+      },
+      "official_url": "https://goniyo.com/fd-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://goniyo.com/fd-credit-card"
+        },
+        {
+          "title": "SBM card agreement",
+          "url": "https://static.goniyo.com/legal/Niyo_SBM_Card_Member_Agreement.pdf"
+        },
+        {
+          "title": "Limits",
+          "url": "https://goniyo.com/sbm-scc/limits"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "Zero forex markup; Niyo Coins may be redeemed for lounge passes.",
+      "verified_capabilities": {
+        "secured_card": "FD/lien-backed credit card; requires minimum ₹5,000 FD.",
+        "zero_forex": "Zero forex markup on eligible international spend."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "niyo fd",
+        "niyo sbm",
+        "sbm niyo",
+        "secured niyo",
+        "niyo"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "conditional",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "amex_platinum_travel",
+      "bank": "American Express",
+      "name": "Platinum Travel Credit Card",
+      "tag": "Milestone travel · reference",
+      "theme": "travel",
+      "fee": 5000,
+      "joining_fee": 5000,
+      "waiver": null,
+      "fee_note": "₹5,000 first year and annual renewal + taxes.",
+      "reward_summary": "10,000 welcome MR points subject to terms; ₹4 lakh membership-year spend earns 10,000 MR points; ₹7 lakh earns ₹20,000 Taj stay voucher under current terms.",
+      "features": [
+        "Two complimentary domestic lounges per calendar quarter, with prior-quarter qualifying spends (₹70,000 in Q3 2026 for Q4; ₹1 lakh from Q4 2026 onwards).",
+        "Priority Pass annual membership fee waived, not unlimited free international visits."
+      ],
+      "caveats": [
+        "Current new-application pause. Amex acceptance and rewards exclusions apply."
+      ],
+      "eligibility_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "fit_weights": {
+        "travel": 2
+      },
+      "official_url": "https://www.americanexpress.com/in/credit-cards/card-types/travel-rewards-cards/",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.americanexpress.com/in/credit-cards/card-types/travel-rewards-cards/"
+        },
+        {
+          "title": "Current lounge conditions",
+          "url": "https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/index.html"
+        },
+        {
+          "title": "Fees",
+          "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf"
+        },
+        {
+          "title": "Application status",
+          "url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "10,000 welcome MR points subject to terms; ₹4 lakh membership-year spend earns 10,000 MR points; ₹7 lakh earns ₹20,000 Taj stay voucher under current terms.",
+      "verified_capabilities": {
+        "domestic_lounge": "Two quarterly visits on prior-quarter eligible spend.",
+        "airport_lounge": "Spend-conditional domestic access."
+      },
+      "availability": "paused",
+      "availability_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "aliases": [
+        "amex platinum travel",
+        "american express platinum travel"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "amex_mrcc",
+      "bank": "American Express",
+      "name": "Membership Rewards Credit Card",
+      "tag": "Monthly reward milestones · reference",
+      "theme": "travel",
+      "fee": 4500,
+      "joining_fee": 1000,
+      "waiver": 150000,
+      "fee_note": "₹1,000 first year and ₹4,500 renewal + taxes; full renewal waiver on ₹1.5 lakh eligible prior-year spend.",
+      "reward_summary": "Membership Rewards points and eligible milestone bonuses, redemption varies.",
+      "features": [
+        "4,000 welcome points after joining fee and qualifying ₹15,000 spend in first 90 days.",
+        "Base earn excludes categories such as fuel, utility and insurance per Amex terms."
+      ],
+      "caveats": [
+        "New card applications temporarily paused in India. Existing offers and acceptance vary."
+      ],
+      "eligibility_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "fit_weights": {
+        "balanced": 2
+      },
+      "official_url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/?intlink=in-acq-creditcards-mrcc",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/?intlink=in-acq-creditcards-mrcc"
+        },
+        {
+          "title": "Benefits",
+          "url": "https://www.americanexpress.com/in/benefits/membership-rewards-card/"
+        },
+        {
+          "title": "Fees",
+          "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf"
+        },
+        {
+          "title": "Application status",
+          "url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "Membership Rewards points and eligible milestone bonuses, redemption varies.",
+      "verified_capabilities": {},
+      "availability": "paused",
+      "availability_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "aliases": [
+        "amex mrcc",
+        "mrcc",
+        "amex membership rewards"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "amex_platinum_charge",
+      "bank": "American Express",
+      "name": "Platinum Card (Charge Card)",
+      "tag": "Premium lounge network · reference",
+      "theme": "travel",
+      "fee": 66000,
+      "joining_fee": 66000,
+      "waiver": null,
+      "fee_note": "₹66,000 annual membership fee + taxes.",
+      "reward_summary": "Hotel and airline privileges under the Platinum programme; not a normal revolving credit card.",
+      "features": [
+        "Global Lounge Collection at participating airports.",
+        "Fine Hotels & Resorts and Hotel Collection benefits subject to booking rules."
+      ],
+      "caveats": [
+        "Charge card, not a conventional revolving credit card; check payment-in-full obligations. New applications paused. Do not assert unlimited global or guest access without precise terms."
+      ],
+      "eligibility_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "fit_weights": {
+        "travel": 2
+      },
+      "official_url": "https://www.americanexpress.com/in/charge-cards/platinum-card/?dsparms=dc_pcrid_774696335931_k",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/?dsparms=dc_pcrid_774696335931_k"
+        },
+        {
+          "title": "Application status",
+          "url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "Hotel and airline privileges under the Platinum programme; not a normal revolving credit card.",
+      "verified_capabilities": {
+        "airport_lounge": "Participating Global Lounge Collection access; conditions differ by lounge."
+      },
+      "availability": "paused",
+      "availability_note": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "aliases": [
+        "amex platinum charge",
+        "amex platinum card",
+        "platinum charge"
+      ],
+      "product_type": "charge_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "hsbc_travelone",
+      "bank": "HSBC India",
+      "name": "TravelOne Credit Card",
+      "tag": "Travel reward points",
+      "theme": "travel",
+      "fee": 4999,
+      "joining_fee": 4999,
+      "waiver": 800000,
+      "fee_note": "₹4,999 joining and annual; annual waived when qualifying yearly spend exceeds ₹8 lakh, plus applicable taxes.",
+      "reward_summary": "4 points per ₹100 eligible flights, travel aggregators and foreign currency; 2 per ₹100 other eligible purchases. 10,000 bonus points if qualifying annual spend exceeds ₹12 lakh.",
+      "features": [
+        "Six local and four international participating airport lounge visits per year.",
+        "Transfer points to eligible airline/hotel partners, including eligible 1:1 air-mile conversion.",
+        "Travel bookings and lifestyle discounts subject to offer terms."
+      ],
+      "caveats": [
+        "Many categories excluded from earning, including fuel, utilities, tax, education and insurance. Rewards are points, not direct cash."
+      ],
+      "eligibility_note": "Indian resident in supported cities; salaried age 18–65 and annual income ≥₹6 lakh; self-employed age 25–65 and income ≥₹12 lakh. Issuer checks apply.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.hsbc.bank.in/credit-cards/products/travelone/",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hsbc.bank.in/credit-cards/products/travelone/"
+        },
+        {
+          "title": "Rewards",
+          "url": "https://www.hsbc.bank.in/credit-cards/products/travelone/rewards/"
+        },
+        {
+          "title": "Eligibility and fees",
+          "url": "https://www.hsbc.bank.in/credit-cards/products/travelone/?card_id=in-hsbc-travelone"
+        }
+      ],
+      "age_rules": {
+        "salaried": [
+          18,
+          65
+        ],
+        "self_employed": [
+          25,
+          65
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 50000
+        },
+        "self_employed": {
+          "monthly": 100000
+        }
+      },
+      "description": "4 points per ₹100 eligible flights, travel aggregators and foreign currency; 2 per ₹100 other eligible purchases. 10,000 bonus points if qualifying annual spend exceeds ₹12 lakh.",
+      "verified_capabilities": {
+        "airport_lounge": "Six local and four international visits per year.",
+        "airline_miles": "Points transferable to eligible travel partners.",
+        "domestic_lounge": "Six local lounge visits annually.",
+        "international_lounge": "Four international visits annually.",
+        "travel_booking_discounts": "Selected travel booking discounts subject to offer terms."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer approval and individual offer apply.",
+      "aliases": [
+        "hsbc travel one",
+        "travelone"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-15"
+    },
+    {
+      "id": "axis_rewards",
+      "bank": "Axis Bank",
+      "name": "REWARDS Credit Card",
+      "tag": "Shopping & domestic lounges",
+      "theme": "travel",
+      "fee": 1000,
+      "joining_fee": 1000,
+      "waiver": 200000,
+      "fee_note": "₹1,000 joining and renewal before GST; waiver at ₹2 lakh eligible annual spend for eligible newly issued cards. Migrated and lifetime-free offers may differ.",
+      "reward_summary": "2 EDGE points per ₹125 eligible spend; 20 points per ₹125 eligible apparel and departmental store purchases, accelerated on up to ₹7,000 per statement month; 1,500 milestone points for ₹30,000 net spend in a statement cycle.",
+      "features": [
+        "Two participating domestic airport lounge visits per quarter, after ₹50,000 eligible spend in previous three calendar months.",
+        "Welcome and anniversary memberships for eligible paid variants; selected Swiggy discounts."
+      ],
+      "caveats": [
+        "Citi Rewards migrated to Axis REWARDS; migrated customers must use their migration-specific fee and benefit terms. Accelerated spend cap and eligible categories apply."
+      ],
+      "eligibility_note": "Resident Indian primary cardholder aged 18–70; individual income and credit assessment apply.",
+      "fit_weights": {
+        "online": 2,
+        "balanced": 2,
+        "dining": 1
+      },
+      "official_url": "https://cug.axisbank.com/cards/credit-card/rewards-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://cug.axisbank.com/cards/credit-card/rewards-credit-card"
+        },
+        {
+          "title": "Official product terms",
+          "url": "https://www.axisbank.com/docs/default-source/ld/terms-and-conditions-for-axis-bank-rewards-credit-card-%281%29.pdf"
+        },
+        {
+          "title": "Citi migration FAQ",
+          "url": "https://www.axisbank.com/docs/default-source/default-document-library/credit-cards/faqs-for-citi-axis-migration-credit-cards.pdf"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          18,
+          70
+        ]
+      },
+      "income_rules": {},
+      "description": "2 EDGE points per ₹125 eligible spend; 20 points per ₹125 eligible apparel and departmental store purchases, accelerated on up to ₹7,000 per statement month; 1,500 milestone points for ₹30,000 net spend in a statement cycle.",
+      "verified_capabilities": {
+        "airport_lounge": "Two domestic lounge visits per quarter, subject to qualifying spend.",
+        "domestic_lounge": "Two domestic lounge visits per quarter after ₹50,000 qualifying spend."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer assessment and individual offer apply.",
+      "aliases": [
+        "axis rewards",
+        "axis bank rewards",
+        "citi rewards",
+        "citibank rewards",
+        "rewards credit card"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "hdfc_regalia_gold",
+      "bank": "HDFC Bank",
+      "name": "Regalia Gold Credit Card",
+      "tag": "Mid-tier travel & lifestyle",
+      "theme": "travel",
+      "fee": 2500,
+      "joining_fee": 2500,
+      "waiver": 400000,
+      "fee_note": "₹2,500 joining and renewal plus applicable taxes; renewal waived at ₹4 lakh qualifying retail spend across 12 billing cycles.",
+      "reward_summary": "5X points on select partner brands; ₹1,500 vouchers at ₹1.5 lakh qualifying quarterly spend; travel and lifestyle redemption terms apply.",
+      "features": [
+        "Three eligible domestic lounge visits per quarter with ₹60,000 qualifying spend in preceding calendar quarter (effective 15 May 2026).",
+        "Six complimentary visits outside India per calendar year via Priority Pass.",
+        "2% foreign currency markup."
+      ],
+      "caveats": [
+        "Lounge quota and preceding-quarter spend requirement; this is not unlimited access. Points are not cashback; ₹99 plus tax redemption fee may apply."
+      ],
+      "eligibility_note": "Indian salaried age 21–60, net income above ₹1.5 lakh/month (private sector) or ₹1 lakh (government); self-employed age 21–65, ITR above ₹18 lakh/year. Individual approval applies.",
+      "fit_weights": {
+        "travel": 3,
+        "balanced": 2
+      },
+      "official_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+        },
+        {
+          "title": "Fees and charges",
+          "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card/fees-and-charges"
+        },
+        {
+          "title": "Eligibility",
+          "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card/eligibility"
+        }
+      ],
+      "age_rules": {
+        "salaried": [
+          21,
+          60
+        ],
+        "self_employed": [
+          21,
+          65
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 100000,
+          "strict": true
+        },
+        "self_employed": {
+          "monthly": 150000,
+          "strict": true
+        }
+      },
+      "description": "5X points on select partner brands; ₹1,500 vouchers at ₹1.5 lakh qualifying quarterly spend; travel and lifestyle redemption terms apply.",
+      "verified_capabilities": {
+        "airport_lounge": "Domestic and overseas lounge visits with caps and conditions.",
+        "domestic_lounge": "Three visits per quarter with preceding quarter ₹60,000 spend.",
+        "international_lounge": "Six annual visits outside India via Priority Pass."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer assessment and individual offer apply.",
+      "aliases": [
+        "regalia gold",
+        "hdfc regalia gold"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "sbi_elite",
+      "bank": "SBI Card",
+      "name": "SBI Card ELITE",
+      "tag": "Premium lifestyle & travel",
+      "theme": "travel",
+      "fee": 4999,
+      "joining_fee": 4999,
+      "waiver": 1000000,
+      "fee_note": "₹4,999 initial and renewal fee before applicable taxes; annual fee reversal at qualifying annual spend of ₹10 lakh.",
+      "reward_summary": "10 reward points per ₹100 eligible dining, departmental store and grocery spend; 2 per ₹100 other eligible spend excluding fuel. Four points equal ₹1 for statement redemption.",
+      "features": [
+        "Six free overseas lounge visits annually, maximum two per quarter via Priority Pass; two domestic visits per quarter.",
+        "1.99% forex markup; annual movie benefit up to ₹6,000; ITC Silver membership subject to activation terms."
+      ],
+      "caveats": [
+        "Overseas visits beyond quota and guest visits may be charged. Priority Pass membership is not unlimited free access. Reward exclusions and caps apply."
+      ],
+      "eligibility_note": "Published retail product; individual age, income, documentation and underwriting criteria apply. No exact income threshold in the checked product page.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 2,
+        "groceries": 2,
+        "dining": 2
+      },
+      "official_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page"
+        },
+        {
+          "title": "Priority Pass FAQ",
+          "url": "https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {},
+      "description": "10 reward points per ₹100 eligible dining, departmental store and grocery spend; 2 per ₹100 other eligible spend excluding fuel. Four points equal ₹1 for statement redemption.",
+      "verified_capabilities": {
+        "airport_lounge": "Capped domestic and overseas visits.",
+        "international_lounge": "Six overseas visits per year, cap two per quarter.",
+        "domestic_lounge": "Two participating domestic visits per quarter.",
+        "statement_redemption": "Four points per ₹1 against outstanding bill.",
+        "hotel_loyalty": "Club ITC Silver membership subject to activation."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer assessment and individual offer apply.",
+      "aliases": [
+        "sbi elite",
+        "sbi card elite",
+        "elite sbi"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "icici_times_black",
+      "bank": "ICICI Bank",
+      "name": "Times Black ICICI Bank Credit Card",
+      "tag": "Unlimited global lounges",
+      "theme": "travel",
+      "fee": 20000,
+      "joining_fee": 20000,
+      "waiver": 2500000,
+      "fee_note": "₹20,000 joining and renewal fee plus GST. Published renewal waiver around ₹25 lakh qualifying annual spends; issuer page uses both minimum and “over” wording, so exact boundary requires confirmation.",
+      "reward_summary": "Published earn rate 2% domestic and 2.5% international in ICICI reward points, not cash; up to ₹1 per point on select redemption, ₹0.40 per point on statement.",
+      "features": [
+        "Unlimited participating domestic and international airport lounge access for primary and Plus cardholders; Priority Pass overseas.",
+        "Foreign currency markup 1.49%; luxury stay, dining and lifestyle benefits per offer conditions."
+      ],
+      "caveats": [
+        "Not unlimited guests. Utilities, insurance, education and government categories have 5,000-point statement-cycle cap; fuel, rent and EMI transactions excluded."
+      ],
+      "eligibility_note": "Indian citizen over 21; salaried monthly income ₹2 lakh or self-employed annual income ₹24 lakh, subject to assessment and KYC.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+      "sources": [
+        {
+          "title": "Official issuer product page",
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card"
+        },
+        {
+          "title": "Official partner lounge terms",
+          "url": "https://www.timesblack.com/benefits/signature-benefits/lounge-access"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          22,
+          120
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 200000
+        },
+        "self_employed": {
+          "monthly": 200000
+        }
+      },
+      "description": "Published earn rate 2% domestic and 2.5% international in ICICI reward points, not cash; up to ₹1 per point on select redemption, ₹0.40 per point on statement.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited participating lounges in India and abroad for primary and Plus members.",
+        "domestic_lounge": "Unlimited participating domestic visits.",
+        "international_lounge": "Unlimited Priority Pass international visits.",
+        "unlimited_domestic_lounge": "Unlimited primary/Plus domestic visits.",
+        "unlimited_international_lounge": "Unlimited primary/Plus international visits.",
+        "unlimited_global_lounge": "Unlimited participating domestic and international visits.",
+        "statement_redemption": "₹0.40 per point against statement."
+      },
+      "availability": "standard",
+      "availability_note": "Published product; issuer assessment and individual offer apply.",
+      "aliases": [
+        "times black",
+        "icici times black",
+        "times black icici"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "amex_platinum_reserve",
+      "bank": "American Express",
+      "name": "Platinum Reserve Credit Card",
+      "tag": "Premium hotel & lifestyle (reference)",
+      "theme": "travel",
+      "fee": 10000,
+      "joining_fee": 10000,
+      "waiver": 1000000,
+      "fee_note": "Published standard variant ₹10,000 first year and renewal plus taxes; renewal waived at ₹10 lakh eligible prior-year spends. Legacy fee arrangements can differ.",
+      "reward_summary": "1 Membership Rewards point per eligible ₹50 spend. 11,000 welcome points conditional on ₹30,000 eligible spend in 90 days and fee payment.",
+      "features": [
+        "Accor+ Explorer, Taj Epicure and EazyDiner Prime benefits subject to terms.",
+        "Priority Pass overseas: two free visits per calendar year for basic cardmember, further visits charged; enrollment required."
+      ],
+      "caveats": [
+        "New Amex applications temporarily paused. Rewards exclude fuel, insurance, utilities, cash and merchant EMI at point of sale. Priority Pass membership is not unlimited visits."
+      ],
+      "eligibility_note": "Historical criteria: over 18, resident in supported city with Indian bank account and good credit history; personal annual income ₹6 lakh or above for salaried/self-employed. New applications paused.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/?ieep=03af1907",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/?ieep=03af1907"
+        },
+        {
+          "title": "All cards / pause notice",
+          "url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          19,
+          120
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 50000
+        },
+        "self_employed": {
+          "monthly": 50000
+        }
+      },
+      "description": "1 Membership Rewards point per eligible ₹50 spend. 11,000 welcome points conditional on ₹30,000 eligible spend in 90 days and fee payment.",
+      "verified_capabilities": {
+        "airport_lounge": "Capped lounge access subject to enrollment.",
+        "international_lounge": "Two complimentary overseas Priority Pass visits per calendar year.",
+        "hotel_loyalty": "Published Accor and Taj memberships subject to terms."
+      },
+      "availability": "paused",
+      "availability_note": "Official Amex India page states new applications temporarily paused; reference for existing holders only.",
+      "aliases": [
+        "amex platinum reserve",
+        "american express platinum reserve",
+        "platinum reserve"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "amex_smartearn",
+      "bank": "American Express",
+      "name": "SmartEarn Credit Card",
+      "tag": "Online points (reference)",
+      "theme": "travel",
+      "fee": 495,
+      "joining_fee": 495,
+      "waiver": 40000,
+      "fee_note": "₹495 joining and annual fee before applicable taxes; renewal waived at ₹40,000 eligible prior-year spend.",
+      "reward_summary": "1 Membership Rewards point per ₹50 eligible spend; 10X on eligible partner transactions and 5X on eligible Amazon spends, subject to separate monthly accelerated caps.",
+      "features": [
+        "₹500 welcome statement credit after qualifying ₹10,000 spend in first 90 days and annual fee payment.",
+        "₹500 vouchers at qualifying annual spend milestones of ₹1.2 lakh, ₹1.8 lakh and ₹2.4 lakh."
+      ],
+      "caveats": [
+        "New Amex applications temporarily paused. Fuel, insurance, utilities, cash and point-of-sale EMI excluded from base points. Points are not cash."
+      ],
+      "eligibility_note": "Historical published criteria: over 18, resident in a supported city, good credit history, Indian bank account, annual income ≥₹4.5 lakh salaried or ≥₹6 lakh self-employed. New applications paused.",
+      "fit_weights": {
+        "online": 3,
+        "balanced": 1
+      },
+      "official_url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/?card_id=in-amex-smartearn",
+      "sources": [
+        {
+          "title": "Official product page",
+          "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/?card_id=in-amex-smartearn"
+        },
+        {
+          "title": "Official list / pause notice",
+          "url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+        },
+        {
+          "title": "Schedule of fees",
+          "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf"
+        }
+      ],
+      "age_rules": {
+        "all": [
+          19,
+          120
+        ]
+      },
+      "income_rules": {
+        "salaried": {
+          "monthly": 37500
+        },
+        "self_employed": {
+          "monthly": 50000
+        }
+      },
+      "description": "1 Membership Rewards point per ₹50 eligible spend; 10X on eligible partner transactions and 5X on eligible Amazon spends, subject to separate monthly accelerated caps.",
+      "verified_capabilities": {},
+      "availability": "paused",
+      "availability_note": "Official Amex India page says new applications temporarily paused; reference only.",
+      "aliases": [
+        "amex smartearn",
+        "amex smart earn",
+        "smart earn",
+        "smartearn"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
+    },
+    {
+      "id": "sbi_aurum",
+      "bank": "SBI Card",
+      "name": "AURUM SBI Card",
+      "tag": "Unlimited international lounges",
+      "theme": "travel",
+      "fee": 9999,
+      "joining_fee": 9999,
+      "waiver": 1200000,
+      "fee_note": "₹9,999 joining and renewal plus applicable taxes; renewal waived at ₹12 lakh qualifying annual spend.",
+      "reward_summary": "4 AURUM points per eligible ₹100; 40,000 welcome points on joining fee payment. Published welcome redemption illustration: ₹0.25 per point.",
+      "features": [
+        "Unlimited participating international lounges through DreamFolks; one complimentary guest visit per quarter.",
+        "Four complimentary domestic lounge visits per quarter, including applicable add-on cardholder benefits.",
+        "1.99% forex markup, Club Marriott one-year membership, golf and movie benefits subject to terms."
+      ],
+      "caveats": [
+        "Domestic lounge access is capped, not unlimited. Additional visits and guests may be charged. Rent, fuel, cash, wallet loading and specified gaming spends are excluded from rewards."
+      ],
+      "eligibility_note": "SBI AURUM published terms state ITR above ₹24 lakh or ₹2 lakh net monthly take-home; underwriting and documentation apply.",
+      "fit_weights": {
+        "travel": 2,
+        "balanced": 1
+      },
+      "official_url": "https://www.sbicard.com/en/personal/credit-cards/aurum-sbi-card.html",
+      "sources": [
+        {
+          "title": "Official product",
+          "url": "https://www.sbicard.com/en/personal/credit-cards/aurum-sbi-card.html"
+        },
+        {
+          "title": "Travel benefits",
+          "url": "https://www.sbicard.com/aurum/benefits.html"
+        },
+        {
+          "title": "Card terms and eligibility",
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/sbi-card-aurum-tnc.pdf"
+        },
+        {
+          "title": "Apply page",
+          "url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum-card.page"
+        },
+        {
+          "title": "MITC",
+          "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page"
+        }
+      ],
+      "age_rules": {},
+      "income_rules": {
+        "salaried": {
+          "monthly": 200000
+        },
+        "self_employed": {
+          "monthly": 200000,
+          "strict": true
+        }
+      },
+      "description": "4 AURUM points per eligible ₹100; international lounges unlimited and domestic quota applies.",
+      "verified_capabilities": {
+        "airport_lounge": "Unlimited overseas and four domestic visits per quarter.",
+        "domestic_lounge": "Four domestic visits per quarter.",
+        "international_lounge": "Unlimited DreamFolks international visits.",
+        "unlimited_international_lounge": "Unlimited international visits, not domestic.",
+        "hotel_loyalty": "One-year Club Marriott membership."
+      },
+      "availability": "standard",
+      "availability_note": "Official apply page is published; eligibility and individual issuer assessment apply.",
+      "aliases": [
+        "aurum",
+        "sbi aurum",
+        "sbi card aurum"
+      ],
+      "product_type": "credit_card",
+      "fee_certainty": "published",
+      "source_checked": "2026-12-16"
     }
   ],
   "faq": [
@@ -1586,6 +3116,1636 @@
         "annual fee"
       ],
       "card_id": "axis_ace"
+    },
+    {
+      "id": "hdfc_diners_black_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Diners Club Black Metal Edition Credit Card?",
+      "answer": "₹10,000 joining and annual fee + taxes; renewal waiver at ₹8 lakh qualifying annual spend.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "hdfc_diners_black"
+    },
+    {
+      "id": "hdfc_diners_black_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Diners Club Black Metal Edition Credit Card offer?",
+      "answer": "SmartBuy accelerated reward points; 10,000 bonus points on ₹4 lakh qualifying calendar-quarter spend. Unlimited access to participating airport lounges in India and overseas for primary and add-on cardholders. 2% foreign-currency markup. Club Marriott, Amazon Prime and Swiggy One annual memberships on ₹1.5 lakh eligible spend in first 90 days. SmartBuy redemption at up to ₹1 per point, subject to redemption channel and booking cap.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "hdfc_diners_black"
+    },
+    {
+      "id": "hdfc_diners_black_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Diners Club Black Metal Edition Credit Card?",
+      "answer": "Indian applicants: salaried age 21–59 with net monthly income above ₹2.5 lakh; self-employed age 21–65 with ITR income above ₹30 lakh/year. Bank approval applies. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "hdfc_diners_black"
+    },
+    {
+      "id": "hdfc_diners_black_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Diners Club Black Metal Edition Credit Card?",
+      "answer": "Diners acceptance varies by merchant; lounge participation and access terms apply. Welcome memberships are spend-linked. No guaranteed admission.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "hdfc_diners_black"
+    },
+    {
+      "id": "hdfc_infinia_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of INFINIA Metal Edition Credit Card?",
+      "answer": "₹12,500 joining and renewal + taxes for metal edition; renewal waived at ₹10 lakh eligible annual spend.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "hdfc_infinia"
+    },
+    {
+      "id": "hdfc_infinia_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does INFINIA Metal Edition Credit Card offer?",
+      "answer": "5 reward points per ₹150 eligible spend; redemption value varies. Unlimited complimentary global lounges for primary and add-on members, with Priority Pass participation. Complimentary Club Marriott membership in year one. 12,500 welcome reward points on fee realisation and activation. 2% foreign-currency markup.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "hdfc_infinia"
+    },
+    {
+      "id": "hdfc_infinia_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for INFINIA Metal Edition Credit Card?",
+      "answer": "Invitation only. HDFC selects eligible customers; no public universal minimum income threshold. Invitation only: a benefit-fit option, not an application-ready card.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "hdfc_infinia"
+    },
+    {
+      "id": "hdfc_infinia_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of INFINIA Metal Edition Credit Card?",
+      "answer": "By invitation only; Priority Pass eligibility and participating lounge rules apply; guest access is not unlimited.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "hdfc_infinia"
+    },
+    {
+      "id": "axis_magnus_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Magnus Credit Card?",
+      "answer": "Standard fee ₹12,500 joining/annual + taxes; annual waiver at ₹25 lakh eligible spend. Specific Burgundy salary account arrangements may have nil fees.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "axis_magnus"
+    },
+    {
+      "id": "axis_magnus_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Magnus Credit Card offer?",
+      "answer": "12 EDGE Reward points per ₹200 up to ₹1.5 lakh/month; 35 on qualifying incremental spend subject to caps. Unlimited international Priority Pass visits for cardholder plus 4 guest visits per card anniversary year. Unlimited participating domestic lounge visits, subject to applicable access criteria. 2% forex markup; 5X points on eligible Travel EDGE bookings. Standard Magnus transfer ratio 5 EDGE points to 2 partner miles.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "axis_magnus"
+    },
+    {
+      "id": "axis_magnus_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Magnus Credit Card?",
+      "answer": "Resident Indian primary applicant age 18–70; net annual salary or ITR income at least ₹24 lakh. Indicative, not approval. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "axis_magnus"
+    },
+    {
+      "id": "axis_magnus_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Magnus Credit Card?",
+      "answer": "International and domestic lounge access governed by programme terms; guest entitlement is capped. Burgundy variant is different.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "axis_magnus"
+    },
+    {
+      "id": "icici_emeralde_metal_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Emeralde Private Metal Credit Card?",
+      "answer": "₹12,499 joining/annual + GST; annual fee waived on qualifying spend above ₹10 lakh.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "icici_emeralde_metal"
+    },
+    {
+      "id": "icici_emeralde_metal_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Emeralde Private Metal Credit Card offer?",
+      "answer": "6 reward points per ₹200 eligible retail spend; grocery/utilities/education each capped at 1,000 points per statement cycle, insurance at 5,000. Unlimited participating international airport lounges via Priority Pass and domestic lounges for primary/add-on. Joining benefits: Taj Epicure Plus, EazyDiner Prime and 12,500 reward points. Up to two ₹750 BookMyShow discounts monthly under offer terms. 2% forex markup.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "icici_emeralde_metal"
+    },
+    {
+      "id": "icici_emeralde_metal_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Emeralde Private Metal Credit Card?",
+      "answer": "By invitation only through relationship manager. Issuer verifies identity, address and income; no reliable universal income threshold published. Invitation only: ask whether the customer has an invitation, or offer eligibility callback.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "icici_emeralde_metal"
+    },
+    {
+      "id": "icici_emeralde_metal_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Emeralde Private Metal Credit Card?",
+      "answer": "Offered by invitation; no guaranteed acceptance or guest privilege.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "icici_emeralde_metal"
+    },
+    {
+      "id": "axis_horizon_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Horizon Credit Card?",
+      "answer": "₹3,000 joining/annual + taxes; nil for specified new Burgundy savings account customers; general spend waiver not assumed.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "axis_horizon"
+    },
+    {
+      "id": "axis_horizon_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Horizon Credit Card offer?",
+      "answer": "5 EDGE Miles/₹100 eligible airline/Travel EDGE spend; 2/₹100 other eligible spend. 2 international airport lounge visits each calendar quarter. Domestic access per quarter: 8 visits Visa; 6 Mastercard, subject to participating locations. 5,000 EDGE Miles welcome on eligible first transaction of ₹1,000+ in 30 days for fee-paying cards.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "axis_horizon"
+    },
+    {
+      "id": "axis_horizon_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Horizon Credit Card?",
+      "answer": "Published card; final eligibility, credit and documentation checked by Axis. No threshold supplied in this snapshot. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "axis_horizon"
+    },
+    {
+      "id": "axis_horizon_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Horizon Credit Card?",
+      "answer": "Not unlimited. Rewards exclusions and guest fees apply. Citi PremierMiles migrated to this card; historic terms may differ.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "axis_horizon"
+    },
+    {
+      "id": "axis_olympus_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Olympus Credit Card (Citi Prestige migration)?",
+      "answer": "Standard schedule lists ₹20,000 joining and renewal + taxes; migrated customers may have individual terms.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "axis_olympus"
+    },
+    {
+      "id": "axis_olympus_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Olympus Credit Card (Citi Prestige migration) offer?",
+      "answer": "Migration converts Citi Prestige reward points to EDGE Miles at 1:1. Citi Prestige moved to Axis Olympus. Official lounge terms document unlimited participating domestic visits and 10 guest visits/year.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "axis_olympus"
+    },
+    {
+      "id": "axis_olympus_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Olympus Credit Card (Citi Prestige migration)?",
+      "answer": "Existing migrated Citi Prestige customers; no verified open new-application route. Reference for Citi Prestige migration; not pitched to a new applicant.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "axis_olympus"
+    },
+    {
+      "id": "axis_olympus_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Olympus Credit Card (Citi Prestige migration)?",
+      "answer": "Existing migrated accounts only for this catalogue; new acquisition not verified. Do not promise grandfathered terms or pitch as open for application.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "axis_olympus"
+    },
+    {
+      "id": "axis_iocl_premium_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of IndianOil Axis Bank Premium Credit Card?",
+      "answer": "₹1,000 joining/annual + GST; annual fee waiver at qualifying spend of ₹30,000 or more.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "axis_iocl_premium"
+    },
+    {
+      "id": "axis_iocl_premium_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does IndianOil Axis Bank Premium Credit Card offer?",
+      "answer": "6X EDGE Miles per ₹150 eligible IndianOil fuel purchases up to ₹15,000 per statement month; base earn 1 EDGE Mile/₹150 eligible spend. Redeem eligible miles for fuel at participating IndianOil stations. Citi IndianOil customers migrated to this variant.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "axis_iocl_premium"
+    },
+    {
+      "id": "axis_iocl_premium_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for IndianOil Axis Bank Premium Credit Card?",
+      "answer": "Issuer published indicative eligibility and verification; no specific income threshold captured. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "axis_iocl_premium"
+    },
+    {
+      "id": "axis_iocl_premium_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of IndianOil Axis Bank Premium Credit Card?",
+      "answer": "Fuel rewards restricted to eligible registered IOCL merchant category and monthly cap; tax and exclusions apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "axis_iocl_premium"
+    },
+    {
+      "id": "rbl_world_safari_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of World Safari Credit Card?",
+      "answer": "₹3,000 joining and annual membership fee + taxes. No general waiver confirmed here.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "rbl_world_safari"
+    },
+    {
+      "id": "rbl_world_safari_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does World Safari Credit Card offer?",
+      "answer": "Travel-oriented reward points and conditional ₹3,000 MakeMyTrip welcome voucher. 0% markup on eligible retail foreign currency purchases. 2 domestic lounge visits per quarter after ₹35,000 qualifying prior-quarter spend. 2 international lounge visits per calendar year plus an extra visit on ₹50,000 eligible calendar-quarter spend.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "rbl_world_safari"
+    },
+    {
+      "id": "rbl_world_safari_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for World Safari Credit Card?",
+      "answer": "Bank underwriting and product availability apply; published numeric eligibility not captured. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "rbl_world_safari"
+    },
+    {
+      "id": "rbl_world_safari_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of World Safari Credit Card?",
+      "answer": "Not unlimited; additional visits can cost up to US$35. Network exchange rates and cash fees can apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "rbl_world_safari"
+    },
+    {
+      "id": "rbl_world_safari_plus_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of World Safari Plus Credit Card?",
+      "answer": "₹6,000 joining and annual fee + taxes; general fee waiver not assumed.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "rbl_world_safari_plus"
+    },
+    {
+      "id": "rbl_world_safari_plus_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does World Safari Plus Credit Card offer?",
+      "answer": "2 points per ₹100 eligible domestic travel; 1 point per ₹100 other eligible domestic spend; eligible travel platform booking rewards up to 5%. 0% forex markup on eligible retail foreign currency spend. Two complimentary domestic lounge visits each calendar quarter; four international Priority Pass visits annually. 6,000 welcome points on first eligible purchase in 30 days and timely first-year fee. ₹1 per point on flight/hotel bookings; ₹0.10 on other redemptions. Club Marriott membership after ₹7.5 lakh eligible annual spend; Marriott/Taj voucher at ₹15 lakh. Transfer points to eligible airline/hotel partners.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "rbl_world_safari_plus"
+    },
+    {
+      "id": "rbl_world_safari_plus_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for World Safari Plus Credit Card?",
+      "answer": "Issuer assessment and application eligibility apply; income threshold not verified. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "rbl_world_safari_plus"
+    },
+    {
+      "id": "rbl_world_safari_plus_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of World Safari Plus Credit Card?",
+      "answer": "Lounge visits capped, not unlimited. Reward value is channel-dependent; spend conditions and redemption terms apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "rbl_world_safari_plus"
+    },
+    {
+      "id": "niyo_yes_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of YES BANK Niyo Credit Card?",
+      "answer": "₹0 joining and annual fee for life, no minimum spend per Niyo product FAQ. Other usage charges apply.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "niyo_yes"
+    },
+    {
+      "id": "niyo_yes_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does YES BANK Niyo Credit Card offer?",
+      "answer": "Up to 5 Niyo Coins per ₹100 domestic eligible purchase; zero markup for eligible overseas spend. Unsecured, no fixed deposit required. International lounge passes may be earned via ₹50,000 or ₹1,20,000 international-spend milestones within 12 months (₹1,20,000 Visa offer expires 31 Dec 2026), or redeem 30,000 Niyo Coins per pass. Redemptions are not capped but require sufficient coins; not unlimited unconditional free lounge use. ATM withdrawals cost greater of 2.5% or ₹650 + GST; disabled for first six months.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "niyo_yes"
+    },
+    {
+      "id": "niyo_yes_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for YES BANK Niyo Credit Card?",
+      "answer": "Resident Indian age 21+; net salary ≥₹25,000/month or ITR ≥₹7.5 lakh/year. Digital KYC and partner-bank assessment; existing YES BANK cardholders excluded. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "niyo_yes"
+    },
+    {
+      "id": "niyo_yes_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of YES BANK Niyo Credit Card?",
+      "answer": "Visa conversion rates apply; ATM charges, interest and late fees may apply. Existing YES BANK credit card holders are not eligible on published FAQ.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "niyo_yes"
+    },
+    {
+      "id": "niyo_sbm_fd_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of SBM Niyo FD-backed Credit Card?",
+      "answer": "Niyo advertises nil joining/annual fee; older schedule describes waived fees. Confirm individual terms if an absolute fee guarantee matters.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "niyo_sbm_fd"
+    },
+    {
+      "id": "niyo_sbm_fd_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does SBM Niyo FD-backed Credit Card offer?",
+      "answer": "Zero forex markup; Niyo Coins may be redeemed for lounge passes. Minimum ₹5,000 fixed deposit with SBM under published card agreement. Credit limit described as 90% of active eligible FD. Redeem Niyo Coins for global lounge passes; redemption is not free unlimited lounge access.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "niyo_sbm_fd"
+    },
+    {
+      "id": "niyo_sbm_fd_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for SBM Niyo FD-backed Credit Card?",
+      "answer": "Resident applicants subject to SBM/Niyo onboarding and FD lien. Minimum ₹5,000 FD stated in card agreement. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "niyo_sbm_fd"
+    },
+    {
+      "id": "niyo_sbm_fd_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of SBM Niyo FD-backed Credit Card?",
+      "answer": "FD is pledged; do not promise approval, release, or exact limit. Product variant, KYC and availability apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "niyo_sbm_fd"
+    },
+    {
+      "id": "amex_platinum_travel_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Platinum Travel Credit Card?",
+      "answer": "₹5,000 first year and annual renewal + taxes.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "amex_platinum_travel"
+    },
+    {
+      "id": "amex_platinum_travel_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Platinum Travel Credit Card offer?",
+      "answer": "10,000 welcome MR points subject to terms; ₹4 lakh membership-year spend earns 10,000 MR points; ₹7 lakh earns ₹20,000 Taj stay voucher under current terms. Two complimentary domestic lounges per calendar quarter, with prior-quarter qualifying spends (₹70,000 in Q3 2026 for Q4; ₹1 lakh from Q4 2026 onwards). Priority Pass annual membership fee waived, not unlimited free international visits.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "amex_platinum_travel"
+    },
+    {
+      "id": "amex_platinum_travel_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Platinum Travel Credit Card?",
+      "answer": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened. Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "amex_platinum_travel"
+    },
+    {
+      "id": "amex_platinum_travel_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Platinum Travel Credit Card?",
+      "answer": "Current new-application pause. Amex acceptance and rewards exclusions apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "amex_platinum_travel"
+    },
+    {
+      "id": "amex_mrcc_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Membership Rewards Credit Card?",
+      "answer": "₹1,000 first year and ₹4,500 renewal + taxes; full renewal waiver on ₹1.5 lakh eligible prior-year spend.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "amex_mrcc"
+    },
+    {
+      "id": "amex_mrcc_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Membership Rewards Credit Card offer?",
+      "answer": "Membership Rewards points and eligible milestone bonuses, redemption varies. 4,000 welcome points after joining fee and qualifying ₹15,000 spend in first 90 days. Base earn excludes categories such as fuel, utility and insurance per Amex terms.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "amex_mrcc"
+    },
+    {
+      "id": "amex_mrcc_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Membership Rewards Credit Card?",
+      "answer": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened. Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "amex_mrcc"
+    },
+    {
+      "id": "amex_mrcc_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Membership Rewards Credit Card?",
+      "answer": "New card applications temporarily paused in India. Existing offers and acceptance vary.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "amex_mrcc"
+    },
+    {
+      "id": "amex_platinum_charge_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of Platinum Card (Charge Card)?",
+      "answer": "₹66,000 annual membership fee + taxes.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "amex_platinum_charge"
+    },
+    {
+      "id": "amex_platinum_charge_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Platinum Card (Charge Card) offer?",
+      "answer": "Hotel and airline privileges under the Platinum programme; not a normal revolving credit card. Global Lounge Collection at participating airports. Fine Hotels & Resorts and Hotel Collection benefits subject to booking rules.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "amex_platinum_charge"
+    },
+    {
+      "id": "amex_platinum_charge_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Platinum Card (Charge Card)?",
+      "answer": "Amex official India card shop states new card applications are temporarily paused; reference only until reopened. Amex official India card shop states new card applications are temporarily paused; reference only until reopened.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "amex_platinum_charge"
+    },
+    {
+      "id": "amex_platinum_charge_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of Platinum Card (Charge Card)?",
+      "answer": "Charge card, not a conventional revolving credit card; check payment-in-full obligations. New applications paused. Do not assert unlimited global or guest access without precise terms.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "amex_platinum_charge"
+    },
+    {
+      "id": "hsbc_travelone_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver of TravelOne Credit Card?",
+      "answer": "₹4,999 joining and annual; annual waived when qualifying yearly spend exceeds ₹8 lakh, plus applicable taxes.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "hsbc_travelone"
+    },
+    {
+      "id": "hsbc_travelone_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does TravelOne Credit Card offer?",
+      "answer": "4 points per ₹100 eligible flights, travel aggregators and foreign currency; 2 per ₹100 other eligible purchases. 10,000 bonus points if qualifying annual spend exceeds ₹12 lakh. Six local and four international participating airport lounge visits per year. Transfer points to eligible airline/hotel partners, including eligible 1:1 air-mile conversion. Travel bookings and lifestyle discounts subject to offer terms.",
+      "keywords": [
+        "rewards",
+        "benefits",
+        "features",
+        "cashback",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "hsbc_travelone"
+    },
+    {
+      "id": "hsbc_travelone_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for TravelOne Credit Card?",
+      "answer": "Indian resident in supported cities; salaried age 18–65 and annual income ≥₹6 lakh; self-employed age 25–65 and income ≥₹12 lakh. Issuer checks apply. Published product; issuer approval and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "hsbc_travelone"
+    },
+    {
+      "id": "hsbc_travelone_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What are the limitations of TravelOne Credit Card?",
+      "answer": "Many categories excluded from earning, including fuel, utilities, tax, education and insurance. Rewards are points, not direct cash.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "hsbc_travelone"
+    },
+    {
+      "id": "citi_migration",
+      "group": "Exceptions & objections",
+      "question": "Can I apply for a Citi credit card in India?",
+      "answer": "Citi consumer credit cards migrated to Axis Bank. Citi Prestige became Olympus, PremierMiles became Horizon, Citi Rewards became Axis Rewards, and IndianOil Citi became IndianOil Axis Premium. We can explain successor products; do not pitch a new standalone Citi card. Existing customer terms may differ. Axis REWARDS standard fee is ₹1,000 joining and renewal, but migrated fees can differ; Mira can explain the published successor terms.",
+      "keywords": [
+        "citi",
+        "citibank",
+        "migration",
+        "prestige",
+        "premiermiles",
+        "citi rewards"
+      ],
+      "official_url": "https://www.axis.bank.in/forward-together"
+    },
+    {
+      "id": "amex_pause",
+      "group": "Exceptions & objections",
+      "question": "Can I apply for a new American Express card now?",
+      "answer": "The official India card shop says new applications are temporarily paused. Existing product facts are shown for reference only. I can compare available alternatives or arrange a simulated callback for availability.",
+      "keywords": [
+        "amex",
+        "american express",
+        "paused",
+        "applications",
+        "new card"
+      ],
+      "official_url": "https://www.americanexpress.com/in/credit-cards/all-cards/?filter=credit-cards"
+    },
+    {
+      "id": "lounge_unlimited",
+      "group": "Exceptions & objections",
+      "question": "Does unlimited lounge access cover guests and all airports?",
+      "answer": "No. Unlimited generally means cardholder visits at participating venues, not all lounges worldwide, unrestricted guests, or guaranteed admission. Check domestic versus international entitlement, guest quotas and spend conditions. We can compare verified unlimited offerings and explain the exact terms.",
+      "keywords": [
+        "unlimited",
+        "lounge",
+        "guest",
+        "airport",
+        "priority pass"
+      ]
+    },
+    {
+      "id": "lounge_membership",
+      "group": "Exceptions & objections",
+      "question": "Is a Priority Pass membership the same as unlimited free lounge visits?",
+      "answer": "No. Membership can be complimentary while each visit is charged or restricted to a quota. The distinction matters for cards such as Platinum Travel and World Safari.",
+      "keywords": [
+        "priority pass",
+        "membership",
+        "lounge",
+        "visits",
+        "unlimited"
+      ]
+    },
+    {
+      "id": "fee_objection",
+      "group": "Exceptions & objections",
+      "question": "Why should I pay an annual fee?",
+      "answer": "Compare the fee plus taxes with likely usable rewards, lounge visits and other benefits you would genuinely use. A lifetime-free card can be the better fit if incremental value is not clear. Fee waiver thresholds depend on qualifying spend; do not overspend just to waive a fee.",
+      "keywords": [
+        "annual fee",
+        "cost",
+        "expensive",
+        "pay fee",
+        "objection"
+      ]
+    },
+    {
+      "id": "unresolved_callback",
+      "group": "Exceptions & objections",
+      "question": "What if Mira cannot answer my question or find a suitable card?",
+      "answer": "Mira should explain verified facts and the specific gap, then offer a human-executive callback. Choose an invented alias and time window, review and confirm the simulation. No real executive is contacted and you may decline.",
+      "keywords": [
+        "callback",
+        "human",
+        "executive",
+        "unknown",
+        "no match",
+        "unresolved"
+      ]
+    },
+    {
+      "id": "invitation_only",
+      "group": "Exceptions & objections",
+      "question": "Can I apply for an invitation-only credit card?",
+      "answer": "An invitation-only product can meet your needs but it cannot be promised as an open application. Mira can explain its published benefits and arrange a simulated eligibility callback if you want to explore it.",
+      "keywords": [
+        "invitation",
+        "invite",
+        "eligibility",
+        "premium",
+        "apply"
+      ]
+    },
+    {
+      "id": "niyo_debit",
+      "group": "Exceptions & objections",
+      "question": "Are all Niyo cards credit cards?",
+      "answer": "No. Niyo also offers debit cards linked to bank accounts. This catalogue differentiates the YES BANK unsecured credit card and SBM FD-backed credit card; neither is a debit card.",
+      "keywords": [
+        "niyo",
+        "debit",
+        "secured",
+        "fd",
+        "credit card"
+      ],
+      "official_url": "https://goniyo.com/fd-credit-card"
+    },
+    {
+      "id": "dont_need",
+      "group": "Exceptions & objections",
+      "question": "What if I do not need a new credit card?",
+      "answer": "That is a valid outcome. If your existing card meets your needs or you would not use the benefits, keep it. Mira should respect your decision and not create a lead without consent.",
+      "keywords": [
+        "already have",
+        "not interested",
+        "no card",
+        "decline",
+        "objection"
+      ]
+    },
+    {
+      "id": "axis_rewards_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for REWARDS Credit Card?",
+      "answer": "₹1,000 joining and renewal before GST; waiver at ₹2 lakh eligible annual spend for eligible newly issued cards. Migrated and lifetime-free offers may differ.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "axis_rewards"
+    },
+    {
+      "id": "axis_rewards_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does REWARDS Credit Card offer?",
+      "answer": "2 EDGE points per ₹125 eligible spend; 20 points per ₹125 eligible apparel and departmental store purchases, accelerated on up to ₹7,000 per statement month; 1,500 milestone points for ₹30,000 net spend in a statement cycle. Two participating domestic airport lounge visits per quarter, after ₹50,000 eligible spend in previous three calendar months. Welcome and anniversary memberships for eligible paid variants; selected Swiggy discounts.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "axis_rewards"
+    },
+    {
+      "id": "axis_rewards_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for REWARDS Credit Card?",
+      "answer": "Resident Indian primary cardholder aged 18–70; individual income and credit assessment apply. Published product; issuer assessment and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "axis_rewards"
+    },
+    {
+      "id": "axis_rewards_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to REWARDS Credit Card?",
+      "answer": "Citi Rewards migrated to Axis REWARDS; migrated customers must use their migration-specific fee and benefit terms. Accelerated spend cap and eligible categories apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "axis_rewards"
+    },
+    {
+      "id": "hdfc_regalia_gold_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for Regalia Gold Credit Card?",
+      "answer": "₹2,500 joining and renewal plus applicable taxes; renewal waived at ₹4 lakh qualifying retail spend across 12 billing cycles.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "hdfc_regalia_gold"
+    },
+    {
+      "id": "hdfc_regalia_gold_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Regalia Gold Credit Card offer?",
+      "answer": "5X points on select partner brands; ₹1,500 vouchers at ₹1.5 lakh qualifying quarterly spend; travel and lifestyle redemption terms apply. Three eligible domestic lounge visits per quarter with ₹60,000 qualifying spend in preceding calendar quarter (effective 15 May 2026). Six complimentary visits outside India per calendar year via Priority Pass. 2% foreign currency markup.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "hdfc_regalia_gold"
+    },
+    {
+      "id": "hdfc_regalia_gold_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Regalia Gold Credit Card?",
+      "answer": "Indian salaried age 21–60, net income above ₹1.5 lakh/month (private sector) or ₹1 lakh (government); self-employed age 21–65, ITR above ₹18 lakh/year. Individual approval applies. Published product; issuer assessment and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "hdfc_regalia_gold"
+    },
+    {
+      "id": "hdfc_regalia_gold_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to Regalia Gold Credit Card?",
+      "answer": "Lounge quota and preceding-quarter spend requirement; this is not unlimited access. Points are not cashback; ₹99 plus tax redemption fee may apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "hdfc_regalia_gold"
+    },
+    {
+      "id": "sbi_elite_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for SBI Card ELITE?",
+      "answer": "₹4,999 initial and renewal fee before applicable taxes; annual fee reversal at qualifying annual spend of ₹10 lakh.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "sbi_elite"
+    },
+    {
+      "id": "sbi_elite_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does SBI Card ELITE offer?",
+      "answer": "10 reward points per ₹100 eligible dining, departmental store and grocery spend; 2 per ₹100 other eligible spend excluding fuel. Four points equal ₹1 for statement redemption. Six free overseas lounge visits annually, maximum two per quarter via Priority Pass; two domestic visits per quarter. 1.99% forex markup; annual movie benefit up to ₹6,000; ITC Silver membership subject to activation terms.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "sbi_elite"
+    },
+    {
+      "id": "sbi_elite_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for SBI Card ELITE?",
+      "answer": "Published retail product; individual age, income, documentation and underwriting criteria apply. No exact income threshold in the checked product page. Published product; issuer assessment and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "sbi_elite"
+    },
+    {
+      "id": "sbi_elite_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to SBI Card ELITE?",
+      "answer": "Overseas visits beyond quota and guest visits may be charged. Priority Pass membership is not unlimited free access. Reward exclusions and caps apply.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "sbi_elite"
+    },
+    {
+      "id": "icici_times_black_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for Times Black ICICI Bank Credit Card?",
+      "answer": "₹20,000 joining and renewal fee plus GST. Published renewal waiver around ₹25 lakh qualifying annual spends; issuer page uses both minimum and “over” wording, so exact boundary requires confirmation.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "icici_times_black"
+    },
+    {
+      "id": "icici_times_black_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Times Black ICICI Bank Credit Card offer?",
+      "answer": "Published earn rate 2% domestic and 2.5% international in ICICI reward points, not cash; up to ₹1 per point on select redemption, ₹0.40 per point on statement. Unlimited participating domestic and international airport lounge access for primary and Plus cardholders; Priority Pass overseas. Foreign currency markup 1.49%; luxury stay, dining and lifestyle benefits per offer conditions.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "icici_times_black"
+    },
+    {
+      "id": "icici_times_black_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Times Black ICICI Bank Credit Card?",
+      "answer": "Indian citizen over 21; salaried monthly income ₹2 lakh or self-employed annual income ₹24 lakh, subject to assessment and KYC. Published product; issuer assessment and individual offer apply.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "icici_times_black"
+    },
+    {
+      "id": "icici_times_black_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to Times Black ICICI Bank Credit Card?",
+      "answer": "Not unlimited guests. Utilities, insurance, education and government categories have 5,000-point statement-cycle cap; fuel, rent and EMI transactions excluded.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "icici_times_black"
+    },
+    {
+      "id": "amex_platinum_reserve_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for Platinum Reserve Credit Card?",
+      "answer": "Published standard variant ₹10,000 first year and renewal plus taxes; renewal waived at ₹10 lakh eligible prior-year spends. Legacy fee arrangements can differ.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "amex_platinum_reserve"
+    },
+    {
+      "id": "amex_platinum_reserve_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does Platinum Reserve Credit Card offer?",
+      "answer": "1 Membership Rewards point per eligible ₹50 spend. 11,000 welcome points conditional on ₹30,000 eligible spend in 90 days and fee payment. Accor+ Explorer, Taj Epicure and EazyDiner Prime benefits subject to terms. Priority Pass overseas: two free visits per calendar year for basic cardmember, further visits charged; enrollment required.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "amex_platinum_reserve"
+    },
+    {
+      "id": "amex_platinum_reserve_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for Platinum Reserve Credit Card?",
+      "answer": "Historical criteria: over 18, resident in supported city with Indian bank account and good credit history; personal annual income ₹6 lakh or above for salaried/self-employed. New applications paused. Official Amex India page states new applications temporarily paused; reference for existing holders only.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "amex_platinum_reserve"
+    },
+    {
+      "id": "amex_platinum_reserve_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to Platinum Reserve Credit Card?",
+      "answer": "New Amex applications temporarily paused. Rewards exclude fuel, insurance, utilities, cash and merchant EMI at point of sale. Priority Pass membership is not unlimited visits.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "amex_platinum_reserve"
+    },
+    {
+      "id": "amex_smartearn_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are the joining fee, annual fee and waiver for SmartEarn Credit Card?",
+      "answer": "₹495 joining and annual fee before applicable taxes; renewal waived at ₹40,000 eligible prior-year spend.",
+      "keywords": [
+        "fee",
+        "fees",
+        "joining",
+        "annual fee",
+        "waiver",
+        "cost"
+      ],
+      "card_id": "amex_smartearn"
+    },
+    {
+      "id": "amex_smartearn_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What benefits and rewards does SmartEarn Credit Card offer?",
+      "answer": "1 Membership Rewards point per ₹50 eligible spend; 10X on eligible partner transactions and 5X on eligible Amazon spends, subject to separate monthly accelerated caps. ₹500 welcome statement credit after qualifying ₹10,000 spend in first 90 days and annual fee payment. ₹500 vouchers at qualifying annual spend milestones of ₹1.2 lakh, ₹1.8 lakh and ₹2.4 lakh.",
+      "keywords": [
+        "reward",
+        "rewards",
+        "benefits",
+        "features",
+        "lounge",
+        "points",
+        "travel",
+        "forex"
+      ],
+      "card_id": "amex_smartearn"
+    },
+    {
+      "id": "amex_smartearn_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for SmartEarn Credit Card?",
+      "answer": "Historical published criteria: over 18, resident in a supported city, good credit history, Indian bank account, annual income ≥₹4.5 lakh salaried or ≥₹6 lakh self-employed. New applications paused. Official Amex India page says new applications temporarily paused; reference only.",
+      "keywords": [
+        "eligibility",
+        "income",
+        "salary",
+        "apply",
+        "application",
+        "age",
+        "available"
+      ],
+      "card_id": "amex_smartearn"
+    },
+    {
+      "id": "amex_smartearn_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "What conditions apply to SmartEarn Credit Card?",
+      "answer": "New Amex applications temporarily paused. Fuel, insurance, utilities, cash and point-of-sale EMI excluded from base points. Points are not cash.",
+      "keywords": [
+        "conditions",
+        "exclusions",
+        "exceptions",
+        "caps",
+        "limitations",
+        "guest",
+        "restrictions"
+      ],
+      "card_id": "amex_smartearn"
+    },
+    {
+      "id": "sbi_aurum_fees",
+      "group": "Card-specific FAQs",
+      "question": "What are AURUM joining fee, renewal fee and waiver?",
+      "answer": "₹9,999 joining and renewal plus applicable taxes; renewal waived at ₹12 lakh qualifying annual spend.",
+      "keywords": [
+        "fee",
+        "fees",
+        "waiver",
+        "cost",
+        "joining"
+      ],
+      "card_id": "sbi_aurum"
+    },
+    {
+      "id": "sbi_aurum_benefits",
+      "group": "Card-specific FAQs",
+      "question": "What are AURUM rewards and features?",
+      "answer": "4 AURUM points per eligible ₹100; 40,000 welcome points on joining fee payment. Published welcome redemption illustration: ₹0.25 per point. Unlimited participating international lounges through DreamFolks; one complimentary guest visit per quarter. Four complimentary domestic lounge visits per quarter, including applicable add-on cardholder benefits. 1.99% forex markup, Club Marriott one-year membership, golf and movie benefits subject to terms.",
+      "keywords": [
+        "benefits",
+        "rewards",
+        "lounge",
+        "travel",
+        "points",
+        "forex"
+      ],
+      "card_id": "sbi_aurum"
+    },
+    {
+      "id": "sbi_aurum_eligibility",
+      "group": "Card-specific FAQs",
+      "question": "Can I apply for AURUM?",
+      "answer": "SBI AURUM published terms state ITR above ₹24 lakh or ₹2 lakh net monthly take-home; underwriting and documentation apply. Official apply page is published; eligibility and individual issuer assessment apply.",
+      "keywords": [
+        "eligibility",
+        "apply",
+        "income",
+        "salary",
+        "age"
+      ],
+      "card_id": "sbi_aurum"
+    },
+    {
+      "id": "sbi_aurum_exceptions",
+      "group": "Card-specific FAQs",
+      "question": "Is AURUM lounge access unlimited everywhere?",
+      "answer": "Domestic lounge access is capped, not unlimited. Additional visits and guests may be charged. Rent, fuel, cash, wallet loading and specified gaming spends are excluded from rewards.",
+      "keywords": [
+        "conditions",
+        "exceptions",
+        "unlimited",
+        "guest",
+        "restrictions",
+        "caps"
+      ],
+      "card_id": "sbi_aurum"
+    },
+    {
+      "id": "approval_objection",
+      "question": "Can you guarantee instant approval or a particular credit limit?",
+      "answer": "No. Mira can explain published eligibility and prepare a fictional application; approval, limit, individual pricing and decision time are determined by issuer underwriting. If you want specialist help, request a simulated callback.",
+      "keywords": [
+        "approval",
+        "guarantee",
+        "limit",
+        "instant approval",
+        "credit limit"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "interest_objection",
+      "question": "Will I pay interest if I pay the minimum due?",
+      "answer": "Paying only the minimum due generally avoids an immediate missed payment but leaves a balance that incurs finance charges under issuer terms. Paying the entire statement balance by the due date is the usual way to avoid purchase finance charges if no exceptions apply; cash advances are different. For exact charges use card-specific MITC or a callback.",
+      "keywords": [
+        "minimum due",
+        "interest",
+        "finance charge",
+        "repay",
+        "minimum payment"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "forex_objection",
+      "question": "Does zero forex mean foreign purchases and cash withdrawals are always free?",
+      "answer": "No. Zero forex refers to issuer foreign currency markup on qualifying transactions, not cash withdrawal fees, interest or other usage charges. Pay in the local currency rather than accepting an unfamiliar conversion offer; the exact rate and other charges depend on the card.",
+      "keywords": [
+        "forex",
+        "zero forex",
+        "foreign currency",
+        "cash withdrawal",
+        "dcc"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "guest_objection",
+      "question": "Can I bring my family into an airport lounge for free?",
+      "answer": "A cardholder visit benefit does not automatically cover guests. Add-on cardholders, children and guests may face different rules or charges. Ask about the exact card and whether it is a domestic or overseas lounge, then compare the published guest rules.",
+      "keywords": [
+        "guest",
+        "family",
+        "children",
+        "add on",
+        "supplementary",
+        "lounge"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "waiver_objection",
+      "question": "If a card has a fee waiver, is it lifetime free?",
+      "answer": "No. A fee waiver normally depends on meeting eligible spend or offer conditions during a specified period. Lifetime-free means the ordinary joining and annual fees are zero, although usage charges may still apply. Do not increase spending simply to get a waiver.",
+      "keywords": [
+        "fee waiver",
+        "lifetime free",
+        "annual fee",
+        "spend requirement"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "network_objection",
+      "question": "What if Amex or Diners is not accepted at a merchant?",
+      "answer": "Acceptance varies by merchant and network. A backup card on another widely accepted network may help; do not promise universal acceptance or an exact acceptance rate. Ask which spending situations matter.",
+      "keywords": [
+        "acceptance",
+        "merchant",
+        "network",
+        "diners",
+        "amex"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "application_objection",
+      "question": "What documents will I need and when will the card arrive?",
+      "answer": "Typical issuer KYC and income evidence may include identity/address and income documents. The issuer sets actual checks and delivery time; do not send any real documents or personal identifiers to this interview demo. A fictional application or callback can be prepared.",
+      "keywords": [
+        "documents",
+        "kyc",
+        "delivery",
+        "arrival",
+        "application status"
+      ],
+      "group": "Exceptions & objections"
+    },
+    {
+      "id": "privacy_objection",
+      "question": "Why do you need my number or PAN?",
+      "answer": "This prototype does not collect phone numbers, PAN, Aadhaar, OTP, CVV, or real documents. Use an invented alias and preferred callback window; approval and actual contact are outside the demo.",
+      "keywords": [
+        "privacy",
+        "phone",
+        "pan",
+        "aadhaar",
+        "otp",
+        "cvv",
+        "security"
+      ],
+      "group": "Exceptions & objections"
     }
   ]
 }

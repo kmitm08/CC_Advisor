@@ -11,7 +11,7 @@ class HTTPTests(unittest.IsolatedAsyncioTestCase):
         async with TestClient(TestServer(create_app(api_key=""))) as client:
             self.assertEqual((await client.get("/")).status,200)
             cat=await (await client.get("/api/catalogue")).json()
-            self.assertFalse(cat["voice_configured"]);self.assertEqual(len(cat["cards"]),11)
+            self.assertFalse(cat["voice_configured"]);self.assertEqual(len(cat["cards"]),33)
             p=await (await client.get("/api/preview/digital")).json()
             self.assertEqual(p["recommendation"]["best_id"],"sbi_cashback")
             self.assertEqual((await client.get("/api/preview/unknown")).status,404)

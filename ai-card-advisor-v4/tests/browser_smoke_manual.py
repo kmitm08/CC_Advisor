@@ -12,13 +12,30 @@ with sync_playwright() as p:
     page.locator("#recommendation").get_by_role("heading",name="CASHBACK SBI Card").wait_for()
     page.screenshot(path="/tmp/aster-demo.png",full_page=True)
     page.locator('[data-persona="premium"]').click()
+    page.locator("#recommendation h3").get_by_text("Diners Club Black Metal Edition Credit Card",exact=True).wait_for()
+    page.locator('[data-persona="gap"]').click()
     page.locator("#matchBadge").get_by_text("No verified match",exact=True).wait_for()
+    page.locator("#acknowledge").check()
+    page.locator("#leadAlias").fill("Sam")
+    page.locator("#leadSlot").select_option("weekend")
+    page.locator("#prepareLead").click()
+    page.locator("#followup").get_by_text("General card / eligibility query",exact=False).wait_for()
+    page.locator("#confirmLead").click()
+    page.locator("#followup").get_by_text("Simulated callback confirmed",exact=False).wait_for()
+    page.locator('[data-persona="digital"]').click()
+    page.locator("#recommendation h3").get_by_text("CASHBACK SBI Card",exact=True).wait_for()
+    page.locator("#leadKind").select_option("application")
+    page.locator("#leadAlias").fill("Sam")
+    page.locator("#prepareLead").click()
+    page.locator("#followup").get_by_text("Review your simulated application request",exact=False).wait_for()
+    page.locator("#confirmLead").click()
+    page.locator("#followup").get_by_text("Simulated application confirmed",exact=False).wait_for()
     page.locator('[data-tab="products"]').click()
-    assert page.locator(".product-card").count()==11
-    assert page.locator("#faqList details").count()==70
+    assert page.locator(".product-card").count()==33
+    assert page.locator("#faqList details").count()==175
     page.locator("#faqSearch").fill("lost")
     assert page.locator("#faqList details").count()>=1
-    assert page.locator("#faqList details").count()<70
+    assert page.locator("#faqList details").count()<175
     page.locator("#faqSearch").clear()
     page.locator("#calcCard").select_option("sbi_cashback")
     page.locator('[name="online"]').fill("60000")
@@ -28,13 +45,14 @@ with sync_playwright() as p:
     page.locator("#faqList summary").first.click()
     assert page.locator("#faqList details[open]").count()==1
     page.locator('[data-tab="evaluator"]').click()
-    assert page.locator("#toolLog details").count()==2
+    assert page.locator("#toolLog details").count()>=4
     with page.expect_download() as d:page.locator("#downloadBtn").click()
     assert d.value.suggested_filename=="aster-session-summary.json"
     page.screenshot(path="/tmp/aster-eval.png",full_page=True)
     page.locator('[data-tab="conversation"]').click()
     page.locator('[data-persona="budget"]').click()
     page.locator("#recommendation h3").get_by_text("Amazon Pay ICICI Bank Credit Card",exact=True).wait_for()
+    page.locator("#acknowledge").uncheck()
     page.locator("#startBtn").click()
     assert "acknowledge" in page.locator("#toast").inner_text()
     page.locator("#acknowledge").check()

@@ -5,8 +5,8 @@ from app import SessionState, setup_message, DECLARATIONS, Limits
 
 class EngineTests(unittest.TestCase):
     def test_source_coverage(self):
-        self.assertEqual(len(CARDS),11);self.assertEqual(len({c["bank"] for c in CARDS.values()}),11)
-        self.assertEqual(len(CATALOGUE["faq"]),70)
+        self.assertEqual(len(CARDS),33);self.assertEqual(len({c["bank"] for c in CARDS.values()}),14)
+        self.assertEqual(len(CATALOGUE["faq"]),175)
         for c in CARDS.values():
             self.assertTrue(c["sources"]);self.assertEqual(urlparse(c["official_url"]).scheme,"https")
             self.assertTrue(c["eligibility_note"]);self.assertTrue(c["caveats"])
@@ -96,7 +96,7 @@ class EngineTests(unittest.TestCase):
     def test_limits(self):
         l=Limits(2,1);self.assertIsNone(l.acquire("a"));self.assertIsNotNone(l.acquire("b"));l.release();self.assertIsNone(l.acquire("b"));l.release();self.assertIsNotNone(l.acquire("c"))
     def test_setup_schema(self):
-        s=setup_message("gemini-4-live")["setup"];self.assertEqual(s["model"],"models/gemini-4-live");self.assertEqual(s["generationConfig"]["responseModalities"],["AUDIO"]);self.assertEqual(len(s["tools"][0]["functionDeclarations"]),9)
-        self.assertIn("small talk",s["systemInstruction"]["parts"][0]["text"])
+        s=setup_message("gemini-4-live")["setup"];self.assertEqual(s["model"],"models/gemini-4-live");self.assertEqual(s["generationConfig"]["responseModalities"],["AUDIO"]);self.assertEqual(len(s["tools"][0]["functionDeclarations"]),12)
+        self.assertIn("casual conversation",s["systemInstruction"]["parts"][0]["text"])
 
 if __name__=="__main__":unittest.main()

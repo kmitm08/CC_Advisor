@@ -38,3 +38,5 @@
 .routing-panel{margin-bottom:16px}
 .routing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:690px){.routing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.text-mode{display:flex;justify-content:center;padding:0 16px 12px}.text-mode .secondary-btn{color:#dce7ed;background:transparent;border-color:rgba(255,255,255,.23);font-size:12px}
+.followup-form{display:grid;gap:8px;margin-top:12px}.followup-form label{font-size:12px;font-weight:600;color:var(--muted,#536476)}.followup-form input,.followup-form select{padding:10px 12px;border-radius:8px;border:1px solid #d3dce2;font:inherit;background:white;width:100%;box-sizing:border-box}.handoff-required{background:#fff4df;border:1px solid #f2d7a4;border-radius:10px;padding:12px}.handoff-neutral{color:#526574}.handoff-required p,.handoff-neutral p{font-size:13px;margin:6px 0 0}.followup-actions{flex-wrap:wrap}

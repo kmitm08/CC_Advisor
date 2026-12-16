@@ -34,6 +34,7 @@ function harness({voice=false}={}){
  const fakeFetch=async (url,options={})=>{
    if(url==="/api/catalogue")return {ok:true,json:async()=>({...fixture.catalogue,voice_configured:voice})};
    if(url.startsWith("/api/preview/"))return {ok:true,json:async()=>fixture.previews[url.split("/").pop()]};
+   if(url==="/api/demo-followup"){const v=py("import json,sys; from engine import prepare_lead, confirm_lead, PERSONAS, recommend; x=json.loads(sys.argv[1]); p=PERSONAS.get(x.get('persona'),{}); lead=prepare_lead(x['request'],p,recommend(p)); print(json.dumps(confirm_lead(lead,True) if x.get('confirm') else lead))",[options.body]);return {ok:true,json:async()=>v};}
    if(url==="/api/calculate"){const v=py("import json,sys; from engine import calculate_rewards; x=json.loads(sys.argv[1]); print(json.dumps(calculate_rewards(x['card_id'],x['buckets'],x.get('prime'),x.get('qualified_annual_spend'))))",[options.body]);return {ok:true,json:async()=>v};}
    throw Error("Unexpected fetch "+url);
  };
@@ -58,28 +59,28 @@ function harness({voice=false}={}){
  run(app);
  return {context,get,pick,run,createdSockets,createdTracks,downloads,navigator,media,getBlob:()=>storedBlob,ready:async()=>{await new Promise(resolve=>setImmediate(resolve));}};
 }
-test("catalogue loads all 11 issuer cards and 70 FAQs, official links, source date",async()=>{
+test("catalogue loads all 33 card records and 175 FAQs, official links, source date",async()=>{
  const h=harness();await h.ready();
- assert.equal((h.get("productGrid").innerHTML.match(/class="panel product-card"/g)||[]).length,11);
- assert.match(h.get("productGrid").innerHTML,/https:\/\//);assert.equal(h.get("faqCount").textContent,"70 of 70");
- assert.match(h.get("sourceDate").textContent,/2026-12-15/);
+ assert.equal((h.get("productGrid").innerHTML.match(/class="panel product-card"/g)||[]).length,33);
+ assert.match(h.get("productGrid").innerHTML,/https:\/\//);assert.equal(h.get("faqCount").textContent,"175 of 175");
+ assert.match(h.get("sourceDate").textContent,/2026-12-16/);
 });
 test("every sample scenario renders expected recommendation / no verified match and export",async()=>{
  const h=harness();await h.ready();
- for(const [k,title] of [["digital","CASHBACK SBI Card"],["travel","ixigo AU Credit Card"],["budget","Amazon Pay ICICI Bank Credit Card"],["premium","No verified match"]]){
+ for(const [k,title] of [["digital","CASHBACK SBI Card"],["travel","ixigo AU Credit Card"],["budget","Amazon Pay ICICI Bank Credit Card"],["premium","Diners Club Black Metal Edition"],["gap","No verified match"]]){
    await h.pick(k).fire("click");assert.ok(h.get("recommendation").innerHTML.toLowerCase().includes(title.toLowerCase()),k);
  }
- assert.match(h.get("requirementBlock").innerHTML,/Unlimited international lounge access/);
+ assert.match(h.get("requirementBlock").innerHTML,/Unlimited domestic and international lounge access/);
  assert.equal(h.get("matchBadge").textContent,"No verified match");
  await h.get("downloadBtn").fire("click");const exported=JSON.parse(await h.getBlob().text());
  assert.equal(exported.mode,"sample");assert.equal(exported.recommendation.status,"no_verified_match");assert.equal("messages" in exported,false);
 });
 test("FAQ search and category filtering render matching results",async()=>{
  const h=harness();await h.ready();h.get("faqSearch").value="lost";await h.get("faqSearch").fire("input");
- assert.notEqual(h.get("faqCount").textContent,"70 of 70");assert.match(h.get("faqList").innerHTML,/lost|stolen/i);
+ assert.notEqual(h.get("faqCount").textContent,"175 of 175");assert.match(h.get("faqList").innerHTML,/lost|stolen/i);
  h.get("faqSearch").value="abcdefghnotfound";await h.get("faqSearch").fire("input");assert.match(h.get("faqList").innerHTML,/No match/);
  h.get("faqSearch").value="";h.get("faqCategory").value=fixture.catalogue.faq[0].group;await h.get("faqCategory").fire("change");
- assert.notEqual(h.get("faqCount").textContent,"70 of 70");
+ assert.notEqual(h.get("faqCount").textContent,"175 of 175");
 });
 test("manual calculator sends eligible amounts to actual backend calculator, renders capped result",async()=>{
  const h=harness();await h.ready();h.get("calcCard").value="sbi_cashback";await h.get("calcCard").fire("change");
@@ -127,4 +128,53 @@ test("PCM clipping, mute and partial-frame discard",()=>{
  const {p,posted}=pcm(16000);p.process([[new Float32Array(320).fill(1)]],[]);
  p.port.onmessage({data:{enabled:false}});p.process([[new Float32Array(640).fill(1)]],[]);assert.equal(posted.length,0);
  p.port.onmessage({data:{enabled:true}});p.process([[new Float32Array(640).fill(-2)]],[]);assert.equal(posted.length,1);assert.ok(posted[0].pcm.every(x=>x===-32768));
+});
+test("sample gap automatically displays callback form and confirms general callback without Gemini",async()=>{
+ const h=harness();await h.ready();await h.pick("gap").fire("click");
+ assert.match(h.get("followup").innerHTML,/human specialist/i);
+ h.get("acknowledge").checked=true;h.get("leadAlias").value="Sam";h.get("leadSlot").value="weekend";
+ await h.get("followupForm").fire("submit");assert.match(h.get("followup").innerHTML,/Review your simulated callback/);assert.match(h.get("followup").innerHTML,/General card/);
+ await h.get("confirmLead").fire("click");assert.match(h.get("followup").innerHTML,/Simulated callback confirmed/);
+ await h.get("downloadBtn").fire("click");const summary=JSON.parse(await h.getBlob().text());assert.equal(summary.simulated_lead.consent,true);
+});
+test("sample application review and confirmation uses selected matching card",async()=>{
+ const h=harness();await h.ready();await h.pick("digital").fire("click");h.get("acknowledge").checked=true;
+ h.get("leadKind").value="application";h.get("leadAlias").value="Sam";await h.get("followupForm").fire("submit");
+ assert.match(h.get("followup").innerHTML,/CASHBACK SBI Card/);
+ await h.get("confirmLead").fire("click");assert.match(h.get("followup").innerHTML,/Simulated application confirmed/);
+});
+test("text-only start bypasses microphone and supports live typed input",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;h.navigator.mediaDevices.getUserMedia=()=>{throw Error("No mic");};
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];assert.ok(ws);assert.equal(h.createdTracks.length,0);
+ ws.open();ws.receive({type:"ready",model:"gemini-4-live",max_seconds:360});assert.equal(h.get("muteBtn").disabled,true);
+ h.get("textInput").value="What is the annual fee for Diners Black?";await h.get("textForm").fire("submit");assert.match(ws.sent.at(-1).text,/annual fee/);
+ await h.get("endBtn").fire("click");assert.equal(ws.readyState,3);
+});
+test("live unresolved state prompts callback before ending; explicit decline ends without booking",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"state",profile:{},handoff:{status:"offered",reason:"product_not_covered",reason_label:"Requested product is not in the catalogue."}});
+ assert.match(h.get("followup").innerHTML,/human specialist/i);
+ await h.get("endBtn").fire("click");assert.equal(ws.readyState,1);assert.match(h.get("followup").innerHTML,/End without callback/);
+ await h.get("skipHandoff").fire("click");assert.ok(ws.sent.some(x=>x.type==="handoff_decline"));
+ await h.ready();assert.equal(ws.readyState,3);
+});
+test("search cards by issuer or lounge benefits",async()=>{
+ const h=harness();await h.ready();h.get("productSearch").value="niyo";await h.get("productSearch").fire("input");
+ assert.equal(h.get("productCount").textContent,"2 of 33");assert.match(h.get("productGrid").innerHTML,/FD-backed/);
+ h.get("productSearch").value="unlimited";await h.get("productSearch").fire("input");assert.match(h.get("productGrid").innerHTML,/INFINIA/);
+});
+test("connection loss preserves voice-captured callback details for fallback review",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"state",profile:{},pending:{kind:"callback",alias:"Sam",card_id:null,card_name:"General card",preferred_slot:"weekday_afternoon",reason:"unresolved_objection",reason_label:"Unresolved objection"},handoff:{status:"pending",reason:"unresolved_objection"}});
+ ws.close();await h.ready();
+ assert.equal(h.get("leadAlias").value,"Sam");assert.equal(h.get("leadSlot").value,"weekday_afternoon");
+ await h.get("followupForm").fire("submit");assert.match(h.get("followup").innerHTML,/Review your simulated callback/);
+ await h.get("confirmLead").fire("click");assert.match(h.get("followup").innerHTML,/Simulated callback confirmed/);
+});
+test("sample customer can select an alternative eligible card for application",async()=>{
+ const h=harness();await h.ready();await h.pick("digital").fire("click");h.get("acknowledge").checked=true;
+ h.get("leadKind").value="application";h.get("leadCard").value="hdfc_millennia";h.get("leadAlias").value="Sam";await h.get("followupForm").fire("submit");
+ assert.match(h.get("followup").innerHTML,/Millennia Credit Card/);await h.get("confirmLead").fire("click");assert.match(h.get("followup").innerHTML,/Simulated application confirmed/);
 });

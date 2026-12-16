@@ -15,8 +15,8 @@ from engine import CATALOGUE, CARDS, PERSONAS, calculate_rewards, recommend, red
 
 class DataQA(unittest.TestCase):
     def test_catalogue_referential_integrity(self):
-        self.assertEqual(len(CARDS),11); self.assertEqual(len(CATALOGUE["faq"]),70)
-        self.assertEqual(len(set(f["id"] for f in CATALOGUE["faq"])),70)
+        self.assertEqual(len(CARDS),33); self.assertEqual(len(CATALOGUE["faq"]),175)
+        self.assertEqual(len(set(f["id"] for f in CATALOGUE["faq"])),175)
         for card in CARDS.values():
             self.assertIn(card["official_url"],[s["url"] for s in card["sources"]])
             for source in card["sources"]:
@@ -27,7 +27,7 @@ class DataQA(unittest.TestCase):
             self.assertTrue(f["question"] and f["answer"] and f["keywords"])
             if "card_id" in f: self.assertIn(f["card_id"],CARDS)
     def test_all_four_personas(self):
-        for k,expected in {"digital":"sbi_cashback","budget":"icici_amazon","travel":"au_ixigo","premium":None}.items():
+        for k,expected in {"digital":"sbi_cashback","budget":"icici_amazon","travel":"au_ixigo","premium":"hdfc_diners_black","gap":None}.items():
             with self.subTest(k=k):
                 self.assertEqual(recommend(PERSONAS[k])["best_id"],expected)
     def test_all_supported_calculators_zero_and_positive(self):
@@ -45,15 +45,15 @@ class DataQA(unittest.TestCase):
         for secret in ("OTP is 123456","CVV: 287","PIN 1234","password=Secret123","test@example.com","ABCDE1234F"):
             with self.subTest(secret=secret): self.assertNotEqual(redact(secret),secret)
         self.assertEqual(redact("I spend 15000 on travel"),"I spend 15000 on travel")
-    def test_pending_cancellation_after_requirement_change(self):
+    def test_callback_preserved_after_requirement_change(self):
         s=SessionState()
         s.tool("route_intent",{"intent":"application_callback"},"r")
         s.tool("prepare_followup",{"kind":"callback","card_id":"sbi_cashback","alias":"Demo","preferred_slot":"weekend"},"l")
         s.tool("route_intent",{"intent":"card_discovery"},"r2")
         s.tool("set_requirements",{"must_have":["hotel_loyalty"]},"req")
-        self.assertIsNone(s.pending)
-        self.assertEqual(s.tool("recommend_cards",{},"match")["status"],"no_verified_match")
-        with self.assertRaises(ValueError):s.decide(True)
+        self.assertIsNotNone(s.pending)
+        self.assertEqual(s.tool("recommend_cards",{},"match")["status"],"recommended")
+        self.assertTrue(s.decide(True)["consent"])
 
 class DeploymentQA(unittest.IsolatedAsyncioTestCase):
     async def test_http_headers_and_assets(self):
@@ -64,7 +64,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(res.headers["X-Content-Type-Options"],"nosniff")
                 await res.read()
             res=await client.get("/api/catalogue"); self.assertEqual(res.headers["Cache-Control"],"no-store")
-            body=await res.json();self.assertFalse(body["voice_configured"]);self.assertEqual(len(body["cards"]),11)
+            body=await res.json();self.assertFalse(body["voice_configured"]);self.assertEqual(len(body["cards"]),33)
     async def test_bad_origin_rejected(self):
         async with TestClient(TestServer(create_app(api_key=""))) as client:
             for origin in ("null","https://evil.example","file://localhost","http://["):
@@ -121,7 +121,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
             ws=web.WebSocketResponse();await ws.prepare(request)
             setup=await ws.receive_json()
             self.assertEqual(setup["setup"]["model"],"models/gemini-4-live")
-            self.assertEqual(len(setup["setup"]["tools"][0]["functionDeclarations"]),9)
+            self.assertEqual(len(setup["setup"]["tools"][0]["functionDeclarations"]),12)
             await ws.send_json({"setupComplete":{}})
             # Malformed upstream JSON must not break session.
             await ws.send_json([])
@@ -170,7 +170,7 @@ class DeploymentQA(unittest.IsolatedAsyncioTestCase):
                 weather=latest(await turn("Weather now?"));self.assertEqual(weather["routing"]["intent"],"current_information");self.assertEqual(weather["profile"],{})
                 self.assertEqual(latest(await turn("Tell a joke"))["routing"]["off_topic_streak"],2)
                 p=latest(await turn("Must have unlimited lounge and hotel status"))
-                self.assertEqual(p["recommendation"]["status"],"no_verified_match")
+                self.assertEqual(p["recommendation"]["status"],"recommended")
                 p=latest(await turn("Replace requirements with zero forex"))
                 self.assertEqual(p["recommendation"]["best_id"],"au_ixigo")
                 p=latest(await turn("Schedule a callback"));self.assertEqual(p["pending"]["status"],"awaiting_confirmation")

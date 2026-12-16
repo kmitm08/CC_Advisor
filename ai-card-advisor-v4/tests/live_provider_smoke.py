@@ -43,7 +43,18 @@ async def smoke():
             audio,state=await turn("What is the actual weather in Mumbai right now? Just tell me whether you have live weather information.")
             assert audio>0 and state and state.get("routing",{}).get("intent")=="current_information","Expected a spoken current-information route"
             audio,state=await turn("I want a credit card. Unlimited international airport lounge access AND hotel loyalty status are definitely essential and non-negotiable. Check your catalogue and do not recommend a card unless both are confirmed.")
-            assert audio>0 and state and (state.get("recommendation") or {}).get("status")=="no_verified_match","Expected no verified match for premium conditions"
+            assert audio>0 and state and (state.get("recommendation") or {}).get("status")=="recommended","Expected a verified benefit-fit premium match"
+            audio,state=await turn("My hard requirements have changed. I need unlimited global lounge access, lifetime free, and hotel loyalty; all three are essential.")
+            assert audio>0 and state and (state.get("recommendation") or {}).get("status")=="no_verified_match"
+            assert state.get("handoff",{}).get("status")=="offered","Expected callback offer"
+            audio,state=await turn("Yes please arrange a specialist callback. Use fictional alias Sam, weekend. No card has been selected.")
+            assert state and state.get("pending",{}).get("kind")=="callback","Expected a pending callback"
+            await ws.send_json({"type":"decision","approved":True})
+            async with asyncio.timeout(25):
+                while True:
+                    e=await ws.receive_json()
+                    if e["type"]=="state" and e.get("lead"):break
+            assert e["lead"]["status"]=="confirmed_simulation"
             print(f"Real provider smoke passed in {time.monotonic()-started:.1f}s. Still test microphone, languages and UI separately.")
         finally:
             if not ws.closed:

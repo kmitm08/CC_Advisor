@@ -38,8 +38,8 @@ class RoutingAndConstraints(unittest.TestCase):
     def test_account_safety_blocks_sales(self):
         self.route("account_safety")
         with self.assertRaises(ValueError):self.s.tool("recommend_cards",{},"r")
-    def test_premium_no_match(self):
-        r=recommend(PERSONAS["premium"])
+    def test_impossible_gap_no_match(self):
+        r=recommend(PERSONAS["gap"])
         self.assertEqual(r["status"],"no_verified_match")
         self.assertIsNone(r["best_id"])
         self.assertFalse(any(x["shortlisted"] for x in r["cards"]))
@@ -60,7 +60,7 @@ class RoutingAndConstraints(unittest.TestCase):
         self.assertEqual(r[0]["status"],"unverified")
     def test_explicit_requirement_revision(self):
         self.route("card_discovery")
-        self.s.tool("set_requirements",{"must_have":["hotel_loyalty","zero_forex"]},"m")
+        self.s.tool("set_requirements",{"must_have":["unlimited_global_lounge","zero_forex"]},"m")
         self.assertEqual(self.s.tool("recommend_cards",{},"r")["status"],"no_verified_match")
         self.s.tool("set_requirements",{"must_have":["zero_forex"]},"m2")
         self.assertEqual(self.s.tool("recommend_cards",{},"r2")["best_id"],"au_ixigo")

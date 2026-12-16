@@ -1,3 +1,15 @@
+# V6 upgrade — existing GitHub + Render deployment
+The public repository checked on 16 Dec 2026 is https://github.com/kmitm08/CC_Advisor, branch main, containing ai-card-advisor-v4. The existing deployed app is https://aster-card-advisor.onrender.com/. Its older UI shows 11 issuers and describes unlimited lounges as a catalogue gap.
+
+1. Download and extract V6, open the inner ai-card-advisor-v6 folder.
+2. Sign into GitHub and navigate to https://github.com/kmitm08/CC_Advisor/tree/main/ai-card-advisor-v4. Select Add file > Upload files. Upload the **contents** of the extracted V6 folder (including public/ and tests/) directly into the existing ai-card-advisor-v4 folder. Do not upload the ZIP or create another enclosing folder.
+3. Commit the replacements to main. Keep any .env/private key out of GitHub. The repo should contain app.py, engine.py, routing.py, catalogue.json, requirements.txt, public/ and tests/ inside ai-card-advisor-v4.
+4. In Render, keep the already-working service, branch, root directory and environment variables. Choose Manual Deploy > Deploy latest commit. Existing build command pip install -r requirements.txt; start command python app.py.
+5. When Live, hard refresh https://aster-card-advisor.onrender.com/. Open Card catalogue: version V6.0, 33 records, 175 FAQs. https://aster-card-advisor.onrender.com/health should report version 6.0. If not, check root directory and deployment commit; do not submit the old version.
+6. Run the live release gate in TEST_REPORT.md. No API key or new service required if existing configuration works.
+
+The older general setup instructions below are for reference only, not a second service.
+
 # Deployment guide — V4 | GitHub + Render
 No extra tool subscription needed for the intended free-tier prototype. Google API billing is separate from ChatGPT. Gemini 4 Live was listed with free-tier input and output in official pricing on the QA date; availability and usage limits depend on your project. Render offers a free Python web service. Keep paid billing disabled if zero cost is mandatory; do not enable paid upgrades. Free resources may be paused or exhausted; the demo's process-local limits are not a billing guarantee.
 
@@ -31,7 +43,7 @@ Extract the ZIP and open the inner folder ai-card-advisor-v4. You should see app
 10. Open the assigned onrender.com URL; confirm /health reports ok. On a cold free instance idle spin-down may require about a minute to wake. No purchased domain required.
 
 ## 4. Final live validation
-Do the hosted acceptance checklist in TEST_REPORT.md. Key model status "Configured · test live" means the server has a key, NOT that Google authentication has succeeded. Start voice in Chrome/Edge, acknowledge fictional details notice and give microphone access. Hear Mira. Try the weather question, Hindi/Marathi, premium no-match, cashback estimate, objections, callback and consent. Check the actual evaluator log.
+Do the hosted acceptance checklist in TEST_REPORT.md. Key model status "Configured · test live" means the server has a key, NOT that Google authentication has succeeded. Start voice in Chrome/Edge, acknowledge fictional details notice and give microphone access. Hear Mira. Try the weather question, Hindi/Marathi, premium verified match and complex no-match, cashback estimate, objections, callback and consent. Check the actual evaluator log.
 
 If model connection fails:
 - Render Environment: verify GEMINI_API_KEY entered on server, no leading/trailing whitespace or quotes and correct model ID; redeploy after changes.

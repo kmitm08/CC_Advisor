@@ -4,9 +4,9 @@ Only bounded labels are recorded; never user utterances/private reasoning.
 """
 ROUTES = {
     "card_discovery": ("Card discovery", "Ask focused questions, record only confirmed fictional needs. Evaluate must-haves before suggesting products."),
-    "card_faq": ("Product information", "Use the catalogue and FAQ tools. State dated facts, uncertainty and official links."),
-    "objection": ("Objection handling", "Acknowledge concern; answer honestly, compare trade-offs, no pressure. Allow no-card outcome."),
-    "application_callback": ("Application or callback", "Only if explicitly requested and the card meets known must-haves; pending simulation needs UI confirmation."),
+    "card_faq": ("Product information", "Answer the actual question with verified rates, fees, thresholds and conditions. Links are supporting evidence only. Flag and offer an executive callback for any unresolved card detail."),
+    "objection": ("Objection handling", "Acknowledge concern, answer with facts and compare trade-offs without pressure. If unresolved, flag it and offer an executive callback; allow no-card outcome."),
+    "application_callback": ("Application or callback", "Only with explicit customer consent. Applications require a verified acquisition-ready matching card; executive callbacks do not require any selected card. Pending simulation needs UI confirmation."),
     "general_chat": ("General conversation", "Answer naturally using general knowledge; do not demand profile or pitch. Avoid claims needing current data."),
     "current_information": ("Live information unavailable", "Clearly say you cannot check live data here, e.g. current weather, news or market prices. Offer a general answer or a trusted source to check; never invent a current value."),
     "account_safety": ("Account safety", "Prioritize official issuer support for fraud or lost card. Do not ask for OTP, PIN, CVV, account credentials or real ID. No sales pitch."),
@@ -16,7 +16,7 @@ ROUTES = {
 }
 OFF_TOPIC={"general_chat","current_information"}
 CARD_REQUEST={"card_discovery","card_faq","application_callback"}
-SALES_TOOLS={"update_profile","set_requirements","recommend_cards","prepare_followup"}
+SALES_TOOLS={"update_profile","set_requirements","recommend_cards","prepare_followup","flag_unresolved"}
 
 class ConversationPolicy:
     def __init__(self):
