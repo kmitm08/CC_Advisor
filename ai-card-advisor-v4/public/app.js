@@ -25,8 +25,8 @@ function controls(){const busy=active||starting;
  $("pauseCall").textContent=callPaused?"Resume":"Pause";
  $("pauseCall").setAttribute("aria-pressed",String(callPaused));
  $("muteBtn").classList.toggle("hidden",!stream);
- $("callGuide").textContent=callPaused?"Call paused. Choose Resume to continue or End call to finish.":closingCall?"Ending the call…":"Pause stops listening and playback. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.";
- $("voiceBackup").disabled=busy;$("startName").hidden=busy;$("firstName").disabled=busy;$("startBtn").disabled=busy;$("textStartBtn").disabled=busy;$("endBtn").disabled=!busy;$("muteBtn").disabled=!ready||!stream||callPaused||closingCall;$("textInput").disabled=!ready||awaitingReply||callPaused||closingCall;$("sendBtn").disabled=!ready||awaitingReply||callPaused||closingCall;const turnBtn=$("turnActionBtn");if(turnBtn){const playback=nextAudioSources.size>0||synthSpeaking;const show=ready&&!callPaused&&!closingCall&&(playback||micSpeechActive||(!awaitingReply&&stream&&!muted));turnBtn.classList.toggle("hidden",!show);turnBtn.disabled=!show;turnBtn.textContent=playback?"Interrupt Mira":micSpeechActive?"Finish speaking":"Tap to speak";}$("language").disabled=callPaused||closingCall||starting||awaitingReply||micSpeechActive;all("[data-persona]").forEach(b=>b.disabled=busy);$("acknowledge").disabled=busy;$("muteBtn").textContent=muted?"🔇":"🎙";$("muteBtn").title=muted?"Unmute microphone":"Mute microphone";$("muteBtn").setAttribute("aria-label",$("muteBtn").title);document.querySelector(".voice-panel").classList.toggle("live",ready);}
+ $("callGuide").textContent=callPaused?"Call paused. Choose Resume to continue or End call to finish.":closingCall?"Ending the call…":"Speak naturally. I’ll detect pauses automatically. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.";
+ $("voiceBackup").disabled=busy;$("startName").hidden=busy;$("firstName").disabled=busy;$("startBtn").disabled=busy;$("textStartBtn").disabled=busy;$("endBtn").disabled=!busy;$("muteBtn").disabled=!ready||!stream||callPaused||closingCall;$("textInput").disabled=!ready||awaitingReply||callPaused||closingCall;$("sendBtn").disabled=!ready||awaitingReply||callPaused||closingCall;const turnBtn=$("turnActionBtn");if(turnBtn){const playback=nextAudioSources.size>0||synthSpeaking;const show=ready&&!callPaused&&!closingCall&&(playback||micSpeechActive||(!awaitingReply&&stream&&!muted));turnBtn.classList.toggle("hidden",!show);turnBtn.classList.toggle("manual-help",!playback);turnBtn.disabled=!show;turnBtn.textContent=playback?"Interrupt Mira":micSpeechActive?"Finish speaking":"Tap to speak";}$("language").disabled=callPaused||closingCall||starting||awaitingReply||micSpeechActive;all("[data-persona]").forEach(b=>b.disabled=busy);$("acknowledge").disabled=busy;$("muteBtn").textContent=muted?"🔇":"🎙";$("muteBtn").title=muted?"Unmute microphone":"Mute microphone";$("muteBtn").setAttribute("aria-label",$("muteBtn").title);document.querySelector(".voice-panel").classList.toggle("live",ready);}
 function timeText(sec){return `${Math.floor(sec/60).toString().padStart(2,"0")}:${(sec%60).toString().padStart(2,"0")}`;}
 function elapsed(){return startTime?Math.max(0,Math.floor(((endTime||Date.now())-startTime)/1000)):0;}
 let listenSince=0,idlePaused=false,endedAt=0;
@@ -70,7 +70,7 @@ function renderRecommendation(){const el=$("recommendation"),badge=$("matchBadge
   badge.textContent=c.availability==="invitation_only"?"Benefit fit · invitation only":currentMode==="sample"?"Sample match":"Lifestyle match";
   el.innerHTML=`<div class="recommend-top">${cardArt(c)}<div class="recommend-info"><h3>${esc(c.name)}</h3><p>${esc(c.bank)} · ${esc(c.tag)}</p><p class="reward-copy">${esc(c.reward_summary)}</p></div></div><p class="fee-copy">${esc(c.fee_note)}</p><p class="smallprint">${esc(c.eligibility_note)} Not an approval.</p><p class="smallprint">${esc(c.availability_note||"")}</p><div class="source-links">${sourceLinks(c)}</div>${best.requirement_checks?.length?`<div class="requirement-block"><b>Confirmed requirements</b><ul>${best.requirement_checks.map(x=>`<li>✓ ${esc(x.requirement)} · ${esc(x.evidence)}</li>`).join("")}</ul></div>`:""}<p class="compare-title">OTHER POSSIBLE MATCHES</p><div class="mini-compare">${alternatives.map(r=>`<div class="alt-match"><b>${esc(r.card.name)}</b><span>${esc(r.fit)}${r.card.availability==="invitation_only"?" · invitation only":""}</span></div>`).join("")}</div><p class="smallprint">${esc(recommendation.note)}</p>${calculation?'<h4>Latest calculation</h4>'+calcResult(calculation):""}`;
 }
-function renderProfile(){const fields=[["First name",profile.name||"—"],["Age",profile.age_range?profile.age_range.join("–")+" years (approx.)":profile.age==null?"—":profile.age+" years"],["Monthly income",profile.income_declined?"Not shared":rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"],["Spending focus",profile.focus?.length?profile.focus.map(pretty).join(", "):"—"]];
+function renderProfile(){const fields=[["First name",profile.name||"—"],["Age",profile.age_range?profile.age_range.join("–")+" years (approx.)":profile.age==null?"—":profile.age+" years"],profile.employment==="student"?["Monthly stipend",profile.stipend==="no"?"None":profile.stipend==="declined"?"Not shared":rupee(profile.stipend_amount)]:["Monthly income",profile.income_declined?"Not shared":rupee(profile.income)],["Employment",profile.employment?pretty(profile.employment):"—"],["Preference",profile.preference?pretty(profile.preference):"—"],["Spending focus",profile.focus?.length?profile.focus.map(pretty).join(", "):"—"]];
   $("profileGrid").innerHTML=fields.map(([k,v])=>`<div class="field"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
   const labels=requirementLabels(profile.requirements);$("requirementBlock").classList.toggle("hidden",!labels.length);
   $("requirementBlock").innerHTML=labels.length?`<b>Non-negotiable requirements</b><ul>${labels.map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`:"";
@@ -143,10 +143,8 @@ async function decide(approved){
   }catch(err){toast(err.message||"Could not confirm request.");if($("confirmLead"))$("confirmLead").disabled=false;if($("declineLead"))$("declineLead").disabled=false;}
 }
 function requestEnd(){
-  if((handoff?.status==="offered"||handoff?.status==="pending"||pending)&&lead?.kind!=="callback"&&!routing?.sales_paused){
-    endRequested=true;setTab("conversation");renderFollowup();$("followupPanel").scrollIntoView?.({block:"center"});toast("Review the pending request or cancel it before ending. You can end without booking.");
-    return;
-  }
+  pending=null;handoff=null;followupDraft=null;endRequested=false;endingAfterDecision=false;
+  routing={...(routing||{}),sales_paused:true};
   return cleanup({notify:true});
 }
 function renderMetrics(){const calls=log.filter(e=>e.kind==="tool"),successful=calls.filter(e=>e.ok).length;const cells=[["Session mode",currentMode==="live"?"Live AI":currentMode==="sample"?"Sample":"Idle"],["Voice elapsed",timeText(elapsed())],["Tool calls",`${successful}/${calls.length}`],["Consent outcome",lead?"Confirmed":pending?"Pending":handoff?.status==="declined"?"Declined":handoff?.status==="offered"?"Callback offered":"—"]];$("metrics").innerHTML=cells.map(([l,v])=>`<div class="metric"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");}
@@ -228,26 +226,34 @@ function micFrame(data){
   if(callPaused||closingCall||!ready||muted||socket?.readyState!==WebSocket.OPEN||awaitingReply||nextAudioSources.size||synthSpeaking||Date.now()<micCooldownUntil){return;}
   if(socket.bufferedAmount>250000)return;
   const level=Number(data.level)||0;
-  const threshold=Math.max(.009,Math.min(.045,noiseFloor*2.6));
+  const threshold=Math.max(.006,Math.min(.035,noiseFloor*2.1));
   const voiced=level>=threshold;
   if(!micSpeechActive){
     if(!voiced)noiseFloor=.98*noiseFloor+.02*Math.min(.02,level);
     preRoll.push(data.pcm);if(preRoll.length>8)preRoll.shift();
-    speechFrames=voiced?speechFrames+1:0;
+    speechFrames=voiced?speechFrames+1:Math.max(0,speechFrames-1);
     if(speechFrames>=3){
       micSpeechActive=true;turnFrames=preRoll.length;quietFrames=0;
       socket.send(JSON.stringify({type:"activity_start"}));
       for(const pcm of preRoll)socket.send(JSON.stringify({type:"audio",data:toB64(pcm)}));
-      preRoll=[];status("Listening","Go ahead, I'm listening…","Pause when you're finished, or choose Finish speaking.");controls();
+      preRoll=[];status("Listening","Go ahead, I'm listening…","I’ll detect when you finish automatically.");controls();
     }
   }else{
     socket.send(JSON.stringify({type:"audio",data:toB64(data.pcm)}));
     turnFrames++;quietFrames=voiced?0:quietFrames+1;
-    if(quietFrames>=25||turnFrames>=900)finishMicTurn();
+    if(quietFrames>=(turnFrames<52?21:23)||turnFrames>=900)finishMicTurn();
   }
   animateWave(level);
 }
-function playAudio(b64,mime){if(!audioCtx||audioCtx.state!=="running")return;let data;try{data=atob(b64);}catch{return;}if(data.length<2||data.length%2)return;const rate=Number(/rate=(\d+)/.exec(mime||"")?.[1]||24000);if(rate<8000||rate>96000)return;
+function playAudio(b64,mime){
+ if(!audioCtx||audioCtx.state==="closed"){eventLog("audio_context_unavailable",{});return;}
+ if(audioCtx.state!=="running"&&!callPaused){
+   const ctx=audioCtx;
+   ctx.resume().catch(()=>{if(ctx===audioCtx)toast("Audio paused by browser. Press Enable sound.");});
+   $("enableSound").classList.remove("hidden");
+   eventLog("audio_context_suspended",{state:ctx.state});
+ }
+ let data;try{data=atob(b64);}catch{return;}if(data.length<2||data.length%2)return;const rate=Number(/rate=(\d+)/.exec(mime||"")?.[1]||24000);if(rate<8000||rate>96000)return;
   const count=Math.floor(data.length/2),buf=audioCtx.createBuffer(1,count,rate),arr=buf.getChannelData(0);
   for(let i=0;i<count;i++){let v=data.charCodeAt(i*2)|(data.charCodeAt(i*2+1)<<8);if(v>=32768)v-=65536;arr[i]=v/32768;}
   const src=audioCtx.createBufferSource();src.buffer=buf;src.connect(audioCtx.destination);
@@ -255,7 +261,7 @@ function playAudio(b64,mime){if(!audioCtx||audioCtx.state!=="running")return;let
   status("Speaking","Mira is speaking","Use Interrupt Mira if you need to speak.");animateWave(0,true);
   src.onended=()=>{nextAudioSources.delete(src);src.disconnect();resumeListening();};controls();
 }
-async function cleanup({notify=false,keepStatus=false}={}){if(callPaused&&synthSpeaking){try{window.speechSynthesis?.resume?.();}catch{}}callPaused=false;closingCall=false;heldEvents=[];voiceGeneration++;const old=socket;socket=null;active=false;starting=false;ready=false;muted=false;awaitingReply=false;resetSpeechGate();if(startTime&&!endTime)endTime=Date.now();clearInterval(timer);timer=null;stopAudio();if(worklet){worklet.port.onmessage=null;worklet.disconnect();worklet=null;}if(micNode){micNode.disconnect();micNode=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(audioCtx){const oldCtx=audioCtx;audioCtx=null;try{await oldCtx.close();}catch{}}if(old&&old.readyState===WebSocket.OPEN){try{old.send(JSON.stringify({type:"stop"}));old.close();}catch{}}else if(old&&old.readyState===WebSocket.CONNECTING)old.close();if(!fallbackMode&&pending){
+async function cleanup({notify=false,keepStatus=false}={}){if(callPaused&&synthSpeaking){try{window.speechSynthesis?.resume?.();}catch{}}callPaused=false;closingCall=false;heldEvents=[];voiceGeneration++;const old=socket;socket=null;active=false;starting=false;ready=false;muted=false;awaitingReply=false;resetSpeechGate();if(startTime&&!endTime)endTime=Date.now();clearInterval(timer);timer=null;stopAudio();if(worklet){worklet.port.onmessage=null;worklet.disconnect();worklet=null;}if(micNode){micNode.disconnect();micNode=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(audioCtx){const oldCtx=audioCtx;audioCtx=null;try{oldCtx.close().catch(()=>{});}catch{}}if(old&&old.readyState===WebSocket.OPEN){try{old.send(JSON.stringify({type:"stop"}));old.close();}catch{}}else if(old&&old.readyState===WebSocket.CONNECTING)old.close();if(!fallbackMode&&pending){
  if(pending.kind==="callback"){
    followupDraft={kind:"callback",name:pending.name||pending.alias,alias:pending.name||pending.alias,preferred_slot:pending.preferred_slot,card_id:pending.card_id};
    handoff={status:"offered",reason:pending.reason||"customer_requested",reason_label:pending.reason_label||"Complete your specialist callback after the connection ended.",card_id:pending.card_id};
@@ -296,7 +302,7 @@ async function startVoice(textOnly=false){
         case "verified_reply":transcript("agent",d.text,true);const backup=readVerified(d);if(!backup)toast("Audio unavailable. The reply is in the transcript.");eventLog("verified_reply",{reason:d.reason,backup});break;
         case "audio":if(endedAt){eventLog("browser_first_audio",{ms:Date.now()-endedAt});endedAt=0;}playAudio(d.data,d.mime);break;
         case "interrupted":stopAudio();interruptedCount++;currentBubble.agent=null;break;
-        case "turn_timing":if(d.timeout)toast("Response delayed. Mira used the available transcript.");conversationLanguage=d.language||conversationLanguage;eventLog("turn_latency",{language:d.language,mode:d.mode,diagnostic:d.diagnostic,timeout:!!d.timeout,provider_ms:d.provider_ms,render_ms:d.render_ms,first_audio_ms:d.first_audio_ms});break;
+        case "turn_timing":if(d.timeout&&d.mode==="verified_text")toast("Audio timed out. See the transcript.");conversationLanguage=d.language||conversationLanguage;eventLog("turn_latency",{language:d.language,mode:d.mode,diagnostic:d.diagnostic,timeout:!!d.timeout,provider_ms:d.provider_ms,render_ms:d.render_ms,first_audio_ms:d.first_audio_ms});break;
         case "language_changed":listenSince=Date.now();conversationLanguage=d.language||"Auto";toast("Language: "+conversationLanguage+". Continue speaking; your profile is retained.");break;
         case "idle_cancelled":awaitingReply=false;idlePaused=true;resumeListening();controls();break;
         case "turn_complete":
@@ -322,6 +328,9 @@ async function startVoice(textOnly=false){
 $("firstName").addEventListener("input",()=>{$("firstName").setAttribute("aria-invalid","false");$("nameHint").textContent="Enter it here to skip the name question, or tell Mira when you start.";});
 $("language").addEventListener("change",()=>{conversationLanguage=$("language").value;if(ready&&socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"language",language:conversationLanguage}));});
 $("startBtn").addEventListener("click",()=>startVoice(false));$("textStartBtn").addEventListener("click",()=>startVoice(true));$("endBtn").addEventListener("click",requestEnd);$("muteBtn").addEventListener("click",()=>{if(!ready)return;muted=!muted;worklet?.port.postMessage({enabled:!muted});stream?.getAudioTracks().forEach(t=>t.enabled=!muted);if(muted){finishMicTurn();resetSpeechGate();}controls();toast(muted?"Microphone muted.":"Microphone active.");});
+$("enableSound")?.addEventListener("click",async()=>{
+ if(audioCtx&&!callPaused){await audioCtx.resume();if(audioCtx.state==="running")$("enableSound").classList.add("hidden");}
+});
 $("pauseCall").addEventListener("click",async()=>{
  if(!ready||closingCall)return;
  const ws=socket;

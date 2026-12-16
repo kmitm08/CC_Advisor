@@ -1,4 +1,4 @@
-# Aster Card Advisor — architecture (V6.9)
+# Aster Card Advisor — architecture (V7.0)
 
 ```mermaid
 flowchart TD
@@ -32,11 +32,11 @@ This replaces rigid dependence on a single route tool, not the catalogue or grou
 
 ## Voice turn recovery
 
-The browser starts a speech turn after three qualifying frames or a tap. It holds a short pre-roll and ends after a second of quiet. A ten-second listening timer sends an idle event when the microphone is active and the customer is neither speaking nor typing. The relay allows 450 ms for late input when a turn ends without a transcript. A seven-second provider deadline recovers the available transcript on stalled turns. Verified repeated prompts can reuse session audio. A separate speech pass can add up to 4.5 seconds before a text fallback. Timing events report server and browser delays separately. After two consecutive misses the callback question pauses idle reminders. A slot and name are collected for review. No external call is placed.
+The browser starts a speech turn after three qualifying frames or a tap. It holds a short pre-roll and ends after a second of quiet. A ten-second listening timer sends an idle event when the microphone is active and the customer is neither speaking nor typing. The relay allows 450 ms for late input when a turn ends without a transcript. A seven-second provider deadline recovers the available transcript on stalled turns. Verified repeated prompts can reuse session audio. A separate speech pass can add up to nine seconds before a text fallback. Timing events report server and browser delays separately. After two consecutive misses the callback question pauses idle reminders. A slot and name are collected for review. No external call is placed.
 
 ## Timing and audio delivery
 
-A completed greeting or profile prompt can begin playing once its transcript matches the current verified question. Card pitches and financial answers retain the final verification step. Recommendation and FAQ tool responses sent to Gemini omit duplicate rows when an approved script exists. Full catalogue data remains on the server and in the UI. Up to eight short verified replies are cached in memory per session, keyed by language and script. When the provider is slow, the second speech request has a shorter budget of 1.25 to 4.5 seconds. This does not bound total latency. No additional service credentials are needed.
+A completed greeting or profile prompt can begin playing once its transcript matches the current verified question. Card pitches and financial answers retain the final verification step. Recommendation and FAQ tool responses sent to Gemini omit duplicate rows when an approved script exists. Full catalogue data remains on the server and in the UI. Up to eight short verified replies are cached in memory per session, keyed by language and script. The backup voice request has its own nine-second deadline. This does not bound total latency. No additional service credentials are needed.
 
 Evaluator events distinguish primary failures, renderer error codes, script mismatches, missing audio, device speech and timeouts. Browser first audio measures packet arrival. Device audio start measures the browser speech start event. Neither is a measurement of audible speaker output.
 

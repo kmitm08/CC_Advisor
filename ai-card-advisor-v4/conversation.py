@@ -24,6 +24,9 @@ QUESTIONS = {
 def next_question(profile):
     declined=set(profile.get("declined_fields",[]))
     for field in ("name","need","employment","income","age"):
+        if field=="income" and profile.get("employment")=="student":
+            if profile.get("stipend") in ("no","declined") or profile.get("stipend_amount") is not None:continue
+            return "income",discovery_prompt("income",profile)
         if field in declined or (field=="income" and profile.get("income_declined")): continue
         if field=="need":
             req=profile.get("requirements",{})
@@ -53,7 +56,7 @@ def recover_profile(field,text):
         options=[
             ("self_employed",r"\b(?:self[ -]?employed|own (?:a |my )?business|business owner|freelancer|freelancing)\b|स्वरोजगार|अपना (?:व्यवसाय|बिजनेस|बिज़नेस|काम)|खुद का (?:काम|बिजनेस|बिज़नेस)|स्वतःचा व्यवसाय|स्वयंरोजगार|apna (?:business|kaam)|self employed"),
             ("salaried",r"\b(?:salaried|salary employee|employed full[ -]?time|full[ -]?time employee|i (?:have|do) a job|i work (?:for|at) |i am employed)\b|नौकरी|नोकरी|सैलरीड|वेतनभोगी|naukri|job karta|job karti"),
-            ("student",r"\bstudent\b|विद्यार्थी|छात्र"),
+            ("student",r"\bstudent\b|विद्यार्थी|छात्र|स्टूडेंट|स्टुडंट|स्टूडेन्ट|विद्यार्थिनी"),
             ("retired",r"\bretired\b|सेवानिवृत्त|रिटायर्ड"),
             ("other",r"\b(?:unemployed|homemaker|housewife|between jobs)\b"),
         ]
@@ -67,7 +70,7 @@ def recover_profile(field,text):
         return result
     if field=="name":
         # Preserve Indian script names, including combining marks.
-        local=re.fullmatch(r"(?:मेरा नाम|माझं नाव|माझे नाव|माझं नांव|माझे नांव|mera naam|majha naav|मुझे|என் பெயர்|నా పేరు|আমার নাম|મારું નામ|ನನ್ನ ಹೆಸರು|എന്റെ പേര്|ਮੇਰਾ ਨਾਮ|میرا نام)\s+(.{1,40}?)(?:\s+(?:है|आहे|hai|ahe|aahe))?[.!। ]*",text,re.I)
+        local=re.fullmatch(r"(?:मेरा नाम|माझं नाव|माझे नाव|माझं नांव|माझे नांव|mera naam|majha naav|என் பெயர்|నా పేరు|আমার নাম|મારું નામ|ನನ್ನ ಹೆಸರು|എന്റെ പേര്|ਮੇਰਾ ਨਾਮ|میرا نام)\s+(.{1,40}?)(?:\s+(?:है|आहे|hai|ahe|aahe))?[.!। ]*",text,re.I)
         if local:
             name=re.sub(r"\s+(?:है|आहे|hai|ahe|aahe)$","",local.group(1).strip(),flags=re.I)
             try:return {"name":clean_name(name)}
@@ -128,6 +131,7 @@ def recover_profile(field,text):
     return {}
 
 def discovery_prompt(field,profile):
+    if field=="income" and profile.get("employment")=="student":return AMOUNT if profile.get("stipend")=="yes" else STIPEND
     if field=="need" and profile.get("name"):
         return "Lovely to meet you, "+profile["name"]+"! What matters most to you — cashback, travel rewards, low fees, or something else?"
     if field=="employment" and not (profile.get("age") or profile.get("age_range") or "age" in profile.get("declined_fields",[])):
@@ -350,6 +354,8 @@ def frequent_local_pitch(text,language):
 
 INTRO="Hi, I'm Mira from Aster Card Advisor. "
 def localized_discovery(text,language):
+    if text in STUDENT_TEXT and language in ("Hindi","Marathi","Hinglish"):
+        return STUDENT_TEXT[text][("Hindi","Marathi","Hinglish").index(language)],LOCALES[language]
     if text.startswith(INTRO+"Lovely to meet you,"):
         prefix={"Hindi":"नमस्ते, मैं Aster Card Advisor से मीरा हूँ। ","Marathi":"नमस्कार, मी Aster Card Advisor मधून मीरा बोलतेय. ","Hinglish":"Hi, main Aster Card Advisor se Mira hoon. "}.get(language,INTRO)
         rest,locale=localized_discovery(text[len(INTRO):],language)
@@ -376,3 +382,19 @@ def localized_discovery(text,language):
             why={"Hindi":"मैं आपको सही क्रेडिट कार्ड चुनने में मदद करने के लिए हूँ। कोई दबाव नहीं है, हम किसी और विषय पर बात कर सकते हैं या रुक सकते हैं।","Marathi":"योग्य क्रेडिट कार्ड निवडायला मदत करणं हे माझं काम आहे. कोणताही दबाव नाही, आपण दुसऱ्या विषयावर बोलू शकतो किंवा थांबू शकतो.","Hinglish":"Main aapko sahi credit card choose karne mein help karne ke liye hoon. Koi pressure nahi, hum kisi aur topic par baat kar sakte hain."}.get(language)
             if why:return why,lang
     return text,LOCALES.get(language,"en-IN")
+
+STIPEND="Thanks. Do you receive a stipend?"
+AMOUNT="Got it. How much is your monthly stipend?"
+STUDENT_TEXT={
+ STIPEND:("धन्यवाद। क्या आपको स्टाइपेंड मिलता है?","धन्यवाद. तुम्हाला स्टायपेंड मिळतं का?","Thanks. Kya aapko stipend milta hai?"),
+ AMOUNT:("ठीक है। आपको हर महीने कितना स्टाइपेंड मिलता है?","समजलं. दर महिन्याला किती स्टायपेंड मिळतं?","Got it. Aapka monthly stipend kitna hai?")}
+def stipend_answer(text):
+    t=normalize_digits(text).strip(" .!।").replace("’","'")
+    if "?" in t or re.search(r"annual|yearly|per year|सालाना|वार्षिक",t):return {}
+    if re.search(r"\b(?:skip|private|prefer not|rather not)\b|नहीं बताना|सांगायचं नाही",t):return {"stipend":"declined"}
+    if re.search(r"\b(?:no|none|nope|don't|do not|nahi|nahin|nhi|zero)\b|नही|नहीं|नाही",t):return {"stipend":"no"}
+    amount=recover_profile("income",text)
+    if "income" in amount:return {"stipend":"yes" if amount["income"] else "no","stipend_amount":amount["income"]}
+    if re.fullmatch(r"\d{1,3}",t):return {"stipend":"yes" if int(t) else "no","stipend_amount":int(t)}
+    if re.search(r"\b(?:yes|yeah|yep|haan|han|i do)\b|हाँ|हां|मिलता है|होय|^हो$|मिळतं",t):return {"stipend":"yes"}
+    return {}

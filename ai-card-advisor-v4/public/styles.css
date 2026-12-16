@@ -76,3 +76,5 @@
 @media(max-width:610px){#callPanel{padding:14px 10px}#callPanel .controls{gap:5px}#callPanel .controls button{padding:0 8px;font-size:12px}#callPanel .transcript-panel{padding:10px}#callPanel .section-header p{display:none}#callPanel .transcript{height:clamp(135px,30dvh,295px)}}
 
 #callPanel{scroll-margin-top:110px}#callPanel .transcript-panel h2{color:var(--ink)}#callPanel .transcript-panel .text-entry input{color:var(--ink)}
+
+#callPanel #turnActionBtn.manual-help{order:5;background:transparent;color:#cee4e7;font-size:12px;border:1px solid #537080;font-weight:400}#callPanel #endBtn{order:6}

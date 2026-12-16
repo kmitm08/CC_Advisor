@@ -1,4 +1,4 @@
-# Aster Card Advisor — V6.9
+# Aster Card Advisor — V7.0
  
 Customers may enter a first name before starting. Mira then asks about card preferences. If the field is blank, she asks for a name aloud.
 
@@ -27,7 +27,7 @@ python app.py
 Open http://localhost:8000 in Chrome/Edge. Optional `GEMINI_VOICE` defaults to Aoede. If no key is configured, sample profiles, catalogue/FAQ search, reward calculators and manual simulated requests still work.
 
 ## Deploy
-See DEPLOYMENT.md. Existing Render configuration and repository root are unchanged. /health must show version 6.9. Frontend asset URL version is 69.
+See DEPLOYMENT.md. Existing Render configuration and repository root are unchanged. /health must show version 7.0. Frontend asset URL version is 70.
 
 ## Repository
 - `app.py`: WebSocket relay, native audio and verified rendering, session state and tools.
@@ -37,14 +37,14 @@ See DEPLOYMENT.md. Existing Render configuration and repository root are unchang
 - `engine.py`, `catalogue.json`: product matching, eligibility, FAQ retrieval, calculations, consent validation and source facts.
 - `public/`: UI, microphone worklet and audio playback.
 - `tests/`: executable local tests and optional real provider/browser smoke tests.
-- `ARCHITECTURE.md`, `SOURCE_CATALOGUE.md`, `MIRA_V6_9_QA.md`: current submission documentation.
+- `ARCHITECTURE.md`, `SOURCE_CATALOGUE.md`, `MIRA_V7_0_QA.md`: current submission documentation.
 
 ## Testing
 ```sh
 python -m unittest discover -s tests -q
 node --test tests/frontend.test.cjs
 ```
-Local automated suite: 131 Python tests and 30 frontend tests. The Evaluator records provider time, separate render time and first audio time by turn and language.
+Local automated suite: 133 Python tests and 30 frontend tests. The Evaluator records provider time, separate render time and first audio time by turn and language.
 
 For the final real-provider smoke test, set your own private API key and run `python tests/live_provider_smoke.py`. This consumes provider quota. The local mock provider tests do not certify hosted microphone quality, real model connectivity or voice fidelity. See the current QA report.
 

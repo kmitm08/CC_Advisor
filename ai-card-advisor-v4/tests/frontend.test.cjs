@@ -150,14 +150,15 @@ test("text-only start bypasses microphone and supports live typed input",async()
  h.get("textInput").value="What is the annual fee for Diners Black?";await h.get("textForm").fire("submit");assert.match(ws.sent.at(-1).text,/annual fee/);
  await h.get("endBtn").fire("click");assert.equal(ws.readyState,3);
 });
-test("live unresolved state prompts callback before ending; explicit decline ends without booking",async()=>{
+test("end immediately with unresolved handoff and restart without refresh",async()=>{
  const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
  await h.get("textStartBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
  ws.receive({type:"state",profile:{},handoff:{status:"offered",reason:"product_not_covered",reason_label:"Requested product is not in the catalogue."}});
  assert.match(h.get("followup").innerHTML,/human specialist/i);
- await h.get("endBtn").fire("click");assert.equal(ws.readyState,1);assert.match(h.get("followup").innerHTML,/End without callback/);
- await h.get("skipHandoff").fire("click");assert.ok(ws.sent.some(x=>x.type==="handoff_decline"));
- await h.ready();assert.equal(ws.readyState,3);
+ await h.get("endBtn").fire("click");assert.equal(ws.readyState,3);
+ assert.equal(h.run("pending===null && handoff===null"),true);
+ h.get("acknowledge").checked=true;
+ await h.get("textStartBtn").fire("click");assert.equal(h.createdSockets.length,2);
 });
 test("search cards by issuer or lounge benefits",async()=>{
  const h=harness();await h.ready();h.get("productSearch").value="niyo";await h.get("productSearch").fire("input");
@@ -205,7 +206,7 @@ test("explicit speech turn waits for sustained speech, preserves pauses and bloc
  for(let i=0;i<20;i++)frame(.002); // 800 ms pause is not end of turn
  assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,0);
  frame(.12);
- for(let i=0;i<24;i++)frame(.002);
+ for(let i=0;i<20;i++)frame(.002);
  assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,0);
  frame(.002);assert.equal(ws.sent.filter(m=>m.type==="activity_end").length,1);
  for(let i=0;i<15;i++)frame(.12); // don't send speech or speaker echo while waiting

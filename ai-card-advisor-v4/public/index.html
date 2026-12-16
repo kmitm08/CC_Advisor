@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101f32">
   <title>Aster • AI Card Advisor</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=69">
+  <link rel="stylesheet" href="/assets/styles.css?v=70">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
   </header>
   <main>
     <section class="intro">
-      <div><p class="eyebrow">INDEPENDENT ADVISOR · 33 CARD PRODUCTS &amp; REFERENCES</p><h1>Find the card that fits you.</h1><p>Mira will ask about your spending, age, work and monthly income. She’ll suggest a card, explain its fees and rewards, and help you start an application or request a callback.</p></div>
+      <div><p class="eyebrow">INDEPENDENT ADVISOR · 33 CARD PRODUCTS &amp; REFERENCES</p><h1>Find the card that fits you.</h1><p>Mira will ask about your spending, age, work and monthly income or student stipend. She’ll suggest a card, explain its fees and rewards, and help you start an application or request a callback.</p></div>
       <div class="model-chip"><span class="connection-dot" id="modelDot"></span><div><b>Gemini Live</b><small id="modelLabel">Checking voice availability</small></div></div>
     </section>
     <section id="conversation" class="tab-panel">
@@ -44,6 +44,7 @@
           </section>
             <div class="call-dock">
             <div class="controls">
+              <button id="enableSound" type="button" class="secondary-btn hidden">Enable sound</button>
               <button id="pauseCall" class="secondary-btn hidden" type="button" aria-pressed="false">Pause</button>
               <button id="turnActionBtn" class="secondary-btn hidden" type="button">Finish speaking</button>
               <button class="circle-button" id="muteBtn" disabled aria-label="Mute microphone" title="Mute microphone">🎙</button>
@@ -51,7 +52,7 @@
               <button id="endBtn" class="circle-button end-button" disabled aria-label="End conversation" title="End conversation">End call</button>
             </div>
             <div class="text-mode"><button id="textStartBtn" class="secondary-btn">Start without microphone</button></div><div class="voice-bottom"><label for="language">Language</label><select id="language"><option value="Auto">Auto / switch naturally</option><option>English</option><option>Hindi</option><option>Hinglish</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option></select><span id="sessionTimer">00:00</span></div>
-            <div class="call-guide" id="callGuide">Pause stops listening and playback. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.</div>
+            <div class="call-guide" id="callGuide">Speak naturally. Tap to speak and Finish speaking are optional backups. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.</div>
             </div>
             <label class="voice-backup"><input type="checkbox" id="voiceBackup" checked> Use a local backup voice if Mira’s audio is unavailable</label>
           </section>
@@ -98,6 +99,6 @@
     <footer><span>✳ Aster Card Advisor · Independent interview prototype</span><span>Real products · Dated source snapshot · No real financial transactions</span></footer>
   </main>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script type="module" src="/assets/app.js?v=69"></script>
+  <script type="module" src="/assets/app.js?v=70"></script>
 </body>
 </html>
