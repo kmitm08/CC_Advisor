@@ -78,3 +78,7 @@
 #callPanel{scroll-margin-top:110px}#callPanel .transcript-panel h2{color:var(--ink)}#callPanel .transcript-panel .text-entry input{color:var(--ink)}
 
 #callPanel #turnActionBtn.manual-help{order:5;background:transparent;color:#cee4e7;font-size:12px;border:1px solid #537080;font-weight:400}#callPanel #endBtn{order:6}
+
+.replay-row { display:flex; justify-content:center; }
+.replay-row button { font-size:.82rem; min-height:34px; margin:8px 0 2px; }
+.pending-fields:not([hidden]) { margin:10px 0; padding:9px 12px; color:#115851; background:#e8f5f1; border-radius:8px; font-size:.86rem; line-height:1.5; }
