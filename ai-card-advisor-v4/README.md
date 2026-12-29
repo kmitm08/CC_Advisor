@@ -1,4 +1,4 @@
-# Aster Card Advisor | Mira 7.1
+# Aster Card Advisor | Mira 7.0 Voice
 
 Mira is a multilingual voice assistant for choosing a credit card. Gemini Live handles speech and dialogue. Python checks product claims against 33 catalogue records and retrieves answers from 175 FAQs. Applications and callbacks are demonstrations. No information is sent to a bank.
 
@@ -12,9 +12,7 @@ Mira is a multilingual voice assistant for choosing a credit card. Gemini Live h
 5. Answer common questions from the 175-entry FAQ knowledge base.
 
 ## Conversation approach
-Gemini can acknowledge a harmless tangent in a short sentence. Python checks the proposed reply, uses the current profile to supply the next question and keeps explicit refusals separate from missing details. The browser shows remaining fields. A brief social remark does not count as missing audio. These checks use heuristics. Ambiguous wording can require another question, particularly when the provider transcribes mixed-language amounts or names.
-
-For approved speech the updated browser prioritises Gemini, including cached audio and an isolated same-voice render. A bounded retry can recover selected rendering failures. Compatible local voices are a last resort when enabled. Replay uses the latest response in memory. No new paid service is required. Read DEPLOYMENT.md and MIRA_V7_1_QA.md before the live demo.
+The native Gemini model handles natural dialogue; missing routing or profile tool calls are not fatal. Clear confirmed speech falls back to backend interpretation, and ordinary safe conversation can keep the model's native audio. Recommendations and product facts remain catalogue-backed. Language is selected per turn from the input transcript or via the live selector; the same profile persists when switching. Hindi, Marathi and Hinglish have local discovery templates and common verified card pitches; other supported languages use native Gemini translation. The translation guard checks product identity, numerical facts and important terms, not complete semantic equivalence. A verified script can be read in the same configured Gemini voice by a separate speech-only session, rather than polluting the main conversational context. When native speech fails verification, the optional backup reads verified text with a compatible installed local voice, preferring the curated list. It is enabled by default and may sound different. If no compatible local voice is available, Mira attempts a separate Gemini speech pass. Text remains visible if both routes fail. A silent turn prompts a repeat, then a callback time after two misses. Microphone and playback are mutually gated with 840–920 ms of silence and an explicit interruption button.
 
 ## Run locally
 Python 3.12 (see .python-version). In this directory:
@@ -29,10 +27,9 @@ python app.py
 Open http://localhost:8000 in Chrome/Edge. Optional `GEMINI_VOICE` defaults to Aoede. If no key is configured, sample profiles, catalogue/FAQ search, reward calculators and manual simulated requests still work.
 
 ## Deploy
-See DEPLOYMENT.md. Use the directory containing app.py as the service root. /health must show version 7.1. Frontend asset URL version is 71.
+See DEPLOYMENT.md. Use the directory containing app.py as the service root. /health must show version 7.0-voice. Frontend asset URL version is 70voice.
 
 ## Repository
-- `dialogue_guard.py` checks proposed profile edits, derives pending fields and builds brief redirects.
 - `app.py`: WebSocket relay, native audio and verified rendering, session state and tools.
 - `conversation.py`: profile progression, targeted transcript recovery, grounded reply generation and validation.
 - `languages.py`: script detection, language switching and translation validation.
@@ -40,14 +37,14 @@ See DEPLOYMENT.md. Use the directory containing app.py as the service root. /hea
 - `engine.py`, `catalogue.json`: product matching, eligibility, FAQ retrieval, calculations, consent validation and source facts.
 - `public/`: UI, microphone worklet and audio playback.
 - `tests/`: executable local tests and optional real provider/browser smoke tests.
-- `ARCHITECTURE.md`, `SOURCE_CATALOGUE.md`, `MIRA_V7_1_QA.md`: current submission documentation.
+- `ARCHITECTURE.md`, `SOURCE_CATALOGUE.md`, `MIRA_V7_0_QA.md`: current submission documentation.
 
 ## Testing
 ```sh
 python -m unittest discover -s tests -q
 node --test tests/frontend.test.cjs
 ```
-Local automated suite: 143 Python tests and 34 frontend tests. The Evaluator records provider time, separate render time and first audio time by turn and language.
+Local automated suite: 133 Python tests and 33 frontend tests. The Evaluator records provider time, separate render time and first audio time by turn and language.
 
 For an optional live provider test, set your own private API key and run `python tests/live_provider_smoke.py`. This consumes provider quota. The local mock provider tests do not certify hosted microphone quality, real model connectivity or voice fidelity. See the current QA report.
 

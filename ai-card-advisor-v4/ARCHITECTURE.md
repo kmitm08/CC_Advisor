@@ -1,4 +1,4 @@
-# Aster Card Advisor — architecture (V7.1)
+# Aster Card Advisor — architecture (V7.0)
 
 ```mermaid
 flowchart TD
@@ -12,9 +12,9 @@ flowchart TD
     F --> H
     D --> I[Grounded response and native audio validation]
     C --> I
-    I -->|Reuse or regenerate verified speech| J[Same voice render]
+    I -->|Approved local voice available| L[Local device speech]
     L --> A
-    J -->|No usable audio| L[Optional local voice]
+    I -->|Other mismatches| J[Isolated Gemini speech-only render, same voice]
     I -->|Validated audio / text| A
     J -->|Validated audio or verified text| A
     G -->|Explicit on-screen confirmation| K[Session-only recorded request]
@@ -22,7 +22,7 @@ flowchart TD
 
 ## Design
 - Gemini Live is the speech understanding and generation provider. The main conversation is not contaminated by internal speech rendering instructions. Native conversational speech is allowed for safe ordinary chat and validated variations of discovery questions. Product facts must agree with the authoritative script before audio is released. Localized speech can pass when product identity, numeric amounts, percentages and important qualifiers are preserved; the checks are not a proof of full semantic equivalence. Native audio is reused when it passes validation.
-- The browser sends mono microphone PCM, uses local 1-second quiet endpoint detection and prevents microphone/playback overlap. Explicit Interrupt Mira stops playback. The same pinned Gemini voice (Aoede by default) is requested for both conversational and isolated rendering sessions. The 7.1 browser sets prefer_native. After a mismatch it prefers cached verified audio or a separate same-voice Gemini render. Certain transient output failures get one more attempt within the same time budget. If needed, the optional device voice reads verified text and may sound different. Text remains visible if both routes fail.
+- The browser sends mono microphone PCM, uses local 1-second quiet endpoint detection and prevents microphone/playback overlap. Explicit Interrupt Mira stops playback. The same pinned Gemini voice (Aoede by default) is requested for both conversational and isolated rendering sessions. When native speech fails verification, the optional backup reads verified text with a recognised on-device female voice. It is enabled by default and may sound different. If no compatible local voice is available, Mira attempts a separate Gemini speech pass. Text remains visible if both routes fail.
 - The relay uses a deterministic conversation profile with known/declined fields, approximate age interval, travel focus and spending preferences. Explicit answers and recognizable requests can be recovered from the input transcript even if the model omits a route/profile tool; independent known-card and FAQ recovery prevents repeated apologies. Missing input triggers a repeat prompt, followed by a callback question after two misses.
 - Recommendations require verified hard requirements, product availability and known published eligibility constraints. Broad travel needs are clarified before a pitch. A qualitative ranking uses confirmed lifestyle and benefit priorities without inventing spend. Dated structured facts and source links are visible. No live issuer underwriting, no individualized eligibility guarantee.
 - Unresolved card questions and objections produce a callback offer. The customer may decline; application/callback requests are reviewed and explicitly confirmed. A first name and approximate profile are optional; no phone, PAN, Aadhaar, OTP or actual documents are required. Requests are recorded in the demo session, not sent to an actual bank or executive.
@@ -32,7 +32,7 @@ This replaces rigid dependence on a single route tool, not the catalogue or grou
 
 ## Voice turn recovery
 
-The browser starts a speech turn after three qualifying frames or a tap. It holds a short pre-roll and ends after a second of quiet. A ten-second listening timer sends an idle event when the microphone is active and the customer is neither speaking nor typing. The relay allows 450 ms for late input when a turn ends without a transcript. A seven-second provider deadline recovers the available transcript on stalled turns. Verified repeated prompts can reuse session audio. The separate speech stage can add up to nine seconds before a text fallback. Timing events report server and browser delays separately. After two consecutive misses the callback question pauses idle reminders. A slot and name are collected for review. No external call is placed.
+The browser starts a speech turn after three qualifying frames or a tap. It holds a short pre-roll and ends after a second of quiet. A ten-second listening timer sends an idle event when the microphone is active and the customer is neither speaking nor typing. The relay allows 450 ms for late input when a turn ends without a transcript. A seven-second provider deadline recovers the available transcript on stalled turns. Verified repeated prompts can reuse session audio. A separate speech pass can add up to nine seconds before a text fallback. Timing events report server and browser delays separately. After two consecutive misses the callback question pauses idle reminders. A slot and name are collected for review. No external call is placed.
 
 ## Timing and audio delivery
 
@@ -43,10 +43,3 @@ Evaluator events distinguish primary failures, renderer error codes, script mism
 ## Call decisions
 
 Before interpreting a profile answer or a callback slot, the relay checks the customer transcript for an explicit end request. It restores the pre-turn state, drops pending requests and sends one final reply plus an end_call signal. The client shuts off microphone capture, lets the farewell finish and disconnects. Confirmed session records remain in the summary. A fee objection or a declined callback alone does not end a call. Explicit human requests and two consecutive misses lead to time selection. Application preparation requires a specific available match, while recording either request needs on-screen confirmation. These actions are confined to the demo.
-
-
-## Changes in 7.1
-
-The 7.1 client requests native-first rendering. Legacy clients without prefer_native can still use the earlier local-first protocol. A failed verification never authorises an incorrect product script. Replay uses in-memory frames for the most recent reply. The local reader accepts only localService voices, matches the language and ranks preferred names first.
-
-The server checks update_profile evidence and explicit skips, recomputes pending_fields, and restricts recommendation output while essential information remains unresolved. A short checked social acknowledgement can be combined with a question selected by Python. The separate audio-miss counter only increments for missing speech. Account safety, opt-out and explicit close take priority.
