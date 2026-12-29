@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101f32">
   <title>Aster • AI Card Advisor</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=70">
+  <link rel="stylesheet" href="/assets/styles.css?v=71">
 </head>
 <body>
   <header class="topbar">
@@ -54,7 +54,8 @@
             <div class="text-mode"><button id="textStartBtn" class="secondary-btn">Start without microphone</button></div><div class="voice-bottom"><label for="language">Language</label><select id="language"><option value="Auto">Auto / switch naturally</option><option>English</option><option>Hindi</option><option>Hinglish</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Urdu</option></select><span id="sessionTimer">00:00</span></div>
             <div class="call-guide" id="callGuide">Speak naturally. Tap to speak and Finish speaking are optional backups. Say “I’m done” or “मुझे और मदद नहीं चाहिए” to end.</div>
             </div>
-            <label class="voice-backup"><input type="checkbox" id="voiceBackup" checked> Use a local backup voice if Mira’s audio is unavailable</label>
+            <div class="replay-row"><button class="secondary-btn hidden" type="button" id="replayVoice">Replay reply</button></div>
+            <label class="voice-backup"><input type="checkbox" id="voiceBackup" checked> Use an on-device voice if Mira’s own voice fails</label>
           </section>
           <div class="notice" id="demoNotice"><div class="notice-icon">i</div><div><b>Privacy &amp; demo notice</b><p>Your first name, if provided, and conversation are shared with Gemini. Do not share real contact details, ID numbers, card numbers, passwords or OTPs. No real application or callback is sent.</p><label class="consent"><input type="checkbox" id="acknowledge"> I understand. I will not share contact or account details.</label></div></div>
           <section class="panel hidden" id="answerPanel"><div class="section-header"><div><h2>Verified product information</h2><p>Facts retrieved by Mira from the dated catalogue.</p></div></div><div id="answerFacts"></div></section>
@@ -67,6 +68,7 @@
           </section>
           <section class="panel profile-panel">
             <div class="section-header"><div><h2>Customer profile</h2><p>Updates as Mira learns about you.</p></div><span class="subtle-badge" id="profileBadge">Not started</span></div>
+            <p class="pending-fields" id="pendingFields" aria-live="polite" hidden></p>
             <div class="profile-grid" id="profileGrid"></div>
             <div class="spend-block" id="spendBlock"></div><div id="requirementBlock" class="requirement-block hidden"></div>
           </section>
@@ -99,6 +101,6 @@
     <footer><span>✳ Aster Card Advisor · Independent interview prototype</span><span>Real products · Dated source snapshot · No real financial transactions</span></footer>
   </main>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script type="module" src="/assets/app.js?v=70"></script>
+  <script type="module" src="/assets/app.js?v=71"></script>
 </body>
 </html>

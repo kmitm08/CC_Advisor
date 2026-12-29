@@ -303,3 +303,54 @@ test("spoken goodbye finishes playback then disconnects without asking for a cal
  assert.equal(ws.readyState,3);assert.equal(h.createdTracks[0].stopped,true);
  assert.equal(h.run("messages.length"),1);assert.equal(h.get("startBtn").disabled,false);
 });
+
+test("Mira 7.1 requests native speech first and replays audio without another provider turn",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();
+ assert.equal(ws.sent[0].prefer_native,true);ws.receive({type:"ready"});
+ ws.receive({type:"transcript",who:"agent",text:"Hello!",finished:true});
+ ws.receive({type:"audio",data:"YABgAA==",mime:"audio/pcm;rate=24000"});
+ ws.receive({type:"turn_timing",locale:"en-IN",mode:"native"});
+ ws.receive({type:"turn_complete"});
+ h.run("[...nextAudioSources][0].onended()");
+ const count=ws.sent.length;
+ await h.get("replayVoice").fire("click");
+ assert.equal(h.run("nextAudioSources.size"),1);
+ assert.equal(ws.sent.length,count);
+ assert.equal(h.run("playback.frames.length"),1);
+ await h.get("endBtn").fire("click");assert.equal(h.run("playback"),null);
+});
+
+test("Silent PCM falls back to a local language voice, including voices outside the original list",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;h.get("voiceBackup").checked=true;
+ h.run(`let utter=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return [{name:"Remote",lang:"en-IN",localService:false},{name:"Installed A",lang:"en-IN",localService:true},{name:"Installed B",lang:"en-IN",localService:true}]},speak(u){utter.push(u)}}`);
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"transcript",who:"agent",text:"Tell me about your travel.",finished:true});
+ ws.receive({type:"audio",data:"AAAAAA==",mime:"audio/pcm"});
+ ws.receive({type:"turn_timing",mode:"native",locale:"en-IN"});
+ ws.receive({type:"turn_complete"});
+ assert.equal(h.run("utter[0].voice.name"),"Installed A");
+ h.run("utter[0].onerror()");assert.equal(h.run("utter[1].voice.name"),"Installed B");
+ h.run("utter[1].onstart();utter[1].onend()");assert.equal(h.run("synthSpeaking"),false);
+ assert.equal(h.run("utter.length"),2);
+});
+
+test("Text recovery can be read manually without auto-enabling local speech",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;h.get("voiceBackup").checked=false;
+ h.run(`let utter=[];window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};window.speechSynthesis={cancel(){},getVoices(){return [{name:"Samantha",lang:"en-US",localService:true}]},speak(u){utter.push(u)}}`);
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"verified_reply",text:"What matters most?",lang:"en-IN",allow_device:false});
+ ws.receive({type:"turn_complete"});assert.equal(h.run("utter.length"),0);
+ await h.get("replayVoice").fire("click");assert.equal(h.run("utter[0].text"),"What matters most?");
+ h.run("utter[0].onend()");
+});
+
+test("Verified missing details are visible until completed or explicitly skipped",async()=>{
+ const h=harness({voice:true});await h.ready();h.get("acknowledge").checked=true;
+ await h.get("startBtn").fire("click");const ws=h.createdSockets[0];ws.open();ws.receive({type:"ready"});
+ ws.receive({type:"state",profile:{employment:"student"},pending_fields:["income","age"]});
+ assert.match(h.get("pendingFields").textContent,/stipend, age/);
+ ws.receive({type:"state",profile:{declined_fields:["age"]},pending_fields:[]});
+ assert.equal(h.get("pendingFields").hidden,true);
+ assert.match(h.get("profileBadge").textContent,/skips/);
+});
